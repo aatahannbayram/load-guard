@@ -1,0 +1,40 @@
+{
+  "common": {
+    "brand": "See Well",
+    "tagline": "Göz Kliniği & Oküloplastik Cerrahi",
+    "bookAppointment": "Randevu Al",
+    "ourServices": "Hizmetlerimiz",
+    "learnMore": "Daha fazla",
+    "trustLine": "13+ yıl deneyim · Türk uzman ekip · Blloku, Tiran"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "about": "Hakkımızda",
+    "services": "Hizmetler",
+    "doctors": "Doktorlar",
+    "healthTourism": "Sağlık Turizmi",
+    "blog": "Blog",
+    "contact": "İletişim"
+  },
+  "hero": {
+    "titleStart": "Dünyayı yeniden",
+    "titleAccent": "net",
+    "titleEnd": "görün.",
+    "subtitle": "Tiran'ın kalbinde ileri göz sağlığı ve oküloplastik cerrahi — deneyimli Türk ve Arnavut uzman ekibiyle."
+  },
+  "footer": {
+    "address": "Rruga Ibrahim Rugova, Bllok (Cioccolatitaliani yanı), 1019 Tiran, Arnavutluk",
+    "phone": "+355 42 337777",
+    "mobile": "+355 67 600 8778",
+    "email": "info@seewell.com.al",
+    "hoursWeekdays": "Pazartesi – Cuma: 09:00 – 19:30",
+    "hoursSaturday": "Cumartesi: 09:00 – 15:00",
+    "rights": "Tüm hakları saklıdır."
+  },
+  "languageSwitcher": {
+    "label": "Dil",
+    "en": "English",
+    "sq": "Shqip",
+    "tr": "Türkçe"
+  }
+}

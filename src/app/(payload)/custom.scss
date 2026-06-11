@@ -1,0 +1,81 @@
+/* ============================================================
+   See Well — Payload admin brand theme (teal / cream)
+   Aligns the admin UI with the public design system.
+   ============================================================ */
+
+:root {
+  /* Surfaces — warm cream instead of stark white */
+  --theme-bg: #f7f4ee;
+  --theme-input-bg: #fdfcfa;
+  --theme-elevation-0: #f7f4ee;
+  --theme-elevation-50: #f1ede4;
+  --theme-elevation-100: #efeae0;
+  --theme-elevation-150: #e8e2d5;
+  --theme-elevation-200: #e3dccc;
+  --theme-elevation-300: #d2c8b2;
+  --theme-elevation-400: #a4aeac;
+  --theme-elevation-500: #7d8a87;
+  --theme-elevation-600: #5c6b68;
+  --theme-elevation-700: #34453f;
+  --theme-elevation-800: #1d2b29;
+  --theme-elevation-900: #15201e;
+  --theme-elevation-1000: #0c1413;
+
+  /* Text */
+  --theme-text: #15201e;
+
+  /* Success = brand teal */
+  --theme-success-50: #eef6f5;
+  --theme-success-100: #d8ebe9;
+  --theme-success-200: #b2d6d3;
+  --theme-success-300: #84bcb8;
+  --theme-success-400: #4f9c97;
+  --theme-success-500: #2a7c77;
+  --theme-success-600: #196a67;
+  --theme-success-700: #0e5b5b;
+  --theme-success-800: #0a4646;
+  --theme-success-900: #073333;
+
+  --color-accent: #e8927c;
+}
+
+html[data-theme="light"] {
+  --theme-bg: #f7f4ee;
+  --theme-input-bg: #fdfcfa;
+  --theme-text: #15201e;
+}
+
+/* Primary action buttons → deep teal */
+.btn--style-primary {
+  background-color: #0e5b5b;
+  border-color: #0e5b5b;
+
+  &:hover,
+  &:focus {
+    background-color: #0a4646;
+    border-color: #0a4646;
+  }
+}
+
+/* Links and active nav items */
+.nav__link--active,
+a {
+  &:where(.nav a) {
+    color: #0e5b5b;
+  }
+}
+
+/* Card & table surfaces slightly lifted off the cream background */
+.card,
+.table {
+  background-color: #fdfcfa;
+  border-radius: 12px;
+}
+
+/* Login screen flourish */
+.login {
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(232, 146, 124, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 90%, rgba(14, 91, 91, 0.1) 0%, transparent 55%),
+    #f7f4ee;
+}

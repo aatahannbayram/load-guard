@@ -1,0 +1,40 @@
+{
+  "common": {
+    "brand": "See Well",
+    "tagline": "Eye Clinic & Oculoplastic Surgery",
+    "bookAppointment": "Book an Appointment",
+    "ourServices": "Our Services",
+    "learnMore": "Learn more",
+    "trustLine": "13+ years of experience · Turkish specialist team · Blloku, Tirana"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "doctors": "Doctors",
+    "healthTourism": "Health Tourism",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "titleStart": "See the world",
+    "titleAccent": "clearly",
+    "titleEnd": "again.",
+    "subtitle": "Advanced eye care and oculoplastic surgery in the heart of Tirana — delivered by an experienced Turkish and Albanian specialist team."
+  },
+  "footer": {
+    "address": "Rruga Ibrahim Rugova, Bllok (next to Cioccolatitaliani), 1019 Tirana, Albania",
+    "phone": "+355 42 337777",
+    "mobile": "+355 67 600 8778",
+    "email": "info@seewell.com.al",
+    "hoursWeekdays": "Monday – Friday: 09:00 – 19:30",
+    "hoursSaturday": "Saturday: 09:00 – 15:00",
+    "rights": "All rights reserved."
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "sq": "Shqip",
+    "tr": "Türkçe"
+  }
+}

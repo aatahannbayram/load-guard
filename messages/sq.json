@@ -1,0 +1,40 @@
+{
+  "common": {
+    "brand": "See Well",
+    "tagline": "Klinikë Sysh & Kirurgji Okuloplastike",
+    "bookAppointment": "Rezervo një Takim",
+    "ourServices": "Shërbimet Tona",
+    "learnMore": "Mëso më shumë",
+    "trustLine": "13+ vite përvojë · Ekip specialistësh turq · Blloku, Tiranë"
+  },
+  "nav": {
+    "home": "Kreu",
+    "about": "Rreth Nesh",
+    "services": "Shërbimet",
+    "doctors": "Mjekët",
+    "healthTourism": "Turizmi Shëndetësor",
+    "blog": "Blog",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "titleStart": "Shihe botën",
+    "titleAccent": "qartë",
+    "titleEnd": "sërish.",
+    "subtitle": "Kujdes i avancuar për sytë dhe kirurgji okuloplastike në zemër të Tiranës — nga një ekip me përvojë specialistësh turq dhe shqiptarë."
+  },
+  "footer": {
+    "address": "Rruga Ibrahim Rugova, Bllok (pranë Cioccolatitaliani), 1019 Tiranë, Shqipëri",
+    "phone": "+355 42 337777",
+    "mobile": "+355 67 600 8778",
+    "email": "info@seewell.com.al",
+    "hoursWeekdays": "E hënë – E premte: 09:00 – 19:30",
+    "hoursSaturday": "E shtunë: 09:00 – 15:00",
+    "rights": "Të gjitha të drejtat e rezervuara."
+  },
+  "languageSwitcher": {
+    "label": "Gjuha",
+    "en": "English",
+    "sq": "Shqip",
+    "tr": "Türkçe"
+  }
+}

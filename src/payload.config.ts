@@ -1,0 +1,75 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import { buildConfig } from "payload";
+import { postgresAdapter } from "@payloadcms/db-postgres";
+import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import sharp from "sharp";
+
+import { Users } from "@/collections/Users";
+import { Media } from "@/collections/Media";
+import { Doctors } from "@/collections/Doctors";
+import { Services } from "@/collections/Services";
+import { Departments } from "@/collections/Departments";
+import { Gallery } from "@/collections/Gallery";
+import { BlogPosts } from "@/collections/BlogPosts";
+import { Pages } from "@/collections/Pages";
+import { Appointments } from "@/collections/Appointments";
+import { HealthTourismRequests } from "@/collections/HealthTourismRequests";
+import { TeamSchedule } from "@/collections/TeamSchedule";
+import { AuditLogs } from "@/collections/AuditLogs";
+import { Settings } from "@/globals/Settings";
+
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    meta: {
+      titleSuffix: " — See Well Admin",
+    },
+    avatar: "default",
+  },
+  localization: {
+    locales: [
+      { code: "en", label: "English" },
+      { code: "sq", label: "Shqip" },
+      { code: "tr", label: "Türkçe" },
+    ],
+    defaultLocale: "en",
+    fallback: true,
+  },
+  collections: [
+    // Content
+    Services,
+    Doctors,
+    Departments,
+    BlogPosts,
+    Pages,
+    Gallery,
+    Media,
+    TeamSchedule,
+    // Requests (patient data)
+    Appointments,
+    HealthTourismRequests,
+    // System
+    Users,
+    AuditLogs,
+  ],
+  globals: [Settings],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || "",
+  typescript: {
+    outputFile: path.resolve(dirname, "payload-types.ts"),
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URI || "",
+    },
+    // Schema changes are applied via migrations (npm run migrate),
+    // never via interactive dev push — predictable for Supabase/Vercel.
+    push: false,
+    migrationDir: path.resolve(dirname, "migrations"),
+  }),
+  sharp,
+});

@@ -1,26 +1,176 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   SEE WELL — Design Tokens
+   Deep teal + warm cream + soft coral. Editorial serif display
+   (Newsreader) paired with Inter body. No pure white / pure black.
+   ============================================================ */
+
+@theme {
+  /* --- Brand: deep teal (primary) --- */
+  --color-primary-50: #eef6f5;
+  --color-primary-100: #d8ebe9;
+  --color-primary-200: #b2d6d3;
+  --color-primary-300: #84bcb8;
+  --color-primary-400: #4f9c97;
+  --color-primary-500: #2a7c77;
+  --color-primary-600: #196a67;
+  --color-primary-700: #0e5b5b;
+  --color-primary-800: #0a4646;
+  --color-primary-900: #073333;
+  --color-primary-950: #042222;
+
+  /* --- Accent: soft coral --- */
+  --color-accent-50: #fdf3f0;
+  --color-accent-100: #fae4dd;
+  --color-accent-200: #f4c9bd;
+  --color-accent-300: #eead9a;
+  --color-accent-400: #e8927c;
+  --color-accent-500: #dd7259;
+  --color-accent-600: #c9573d;
+  --color-accent-700: #a84430;
+  --color-accent-800: #873828;
+  --color-accent-900: #6e3024;
+
+  /* --- Surface: warm cream --- */
+  --color-cream-50: #fdfcfa;
+  --color-cream-100: #f7f4ee;
+  --color-cream-200: #efeae0;
+  --color-cream-300: #e3dccc;
+  --color-cream-400: #d2c8b2;
+  --color-cream-500: #bcaf94;
+
+  /* --- Text: dark ink (never pure black) --- */
+  --color-ink-950: #15201e;
+  --color-ink-900: #1d2b29;
+  --color-ink-700: #34453f;
+  --color-ink-500: #5c6b68;
+  --color-ink-400: #7d8a87;
+  --color-ink-300: #a4aeac;
+
+  /* --- Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-card: 16px;
+
+  /* --- Soft layered shadows --- */
+  --shadow-soft:
+    0 1px 2px rgb(21 32 30 / 0.04), 0 4px 12px rgb(21 32 30 / 0.05);
+  --shadow-card:
+    0 1px 2px rgb(21 32 30 / 0.05), 0 6px 16px rgb(21 32 30 / 0.06),
+    0 16px 40px rgb(21 32 30 / 0.07);
+  --shadow-lift:
+    0 2px 4px rgb(21 32 30 / 0.06), 0 12px 28px rgb(21 32 30 / 0.1),
+    0 24px 56px rgb(21 32 30 / 0.08);
+
+  /* --- Fluid type scale (modular 1.25) --- */
+  --text-display: clamp(2.75rem, 1.8rem + 4vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.6rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.075rem, 1rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.6;
+
+  /* --- Easing --- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
+  /* Fonts injected by next/font in the locale layout */
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-inter);
+
+  /* shadcn/ui semantic tokens mapped onto the brand palette */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: var(--color-cream-100);
+  --foreground: var(--color-ink-950);
+  --card: var(--color-cream-50);
+  --card-foreground: var(--color-ink-950);
+  --popover: var(--color-cream-50);
+  --popover-foreground: var(--color-ink-950);
+  --primary: var(--color-primary-700);
+  --primary-foreground: var(--color-cream-50);
+  --secondary: var(--color-cream-200);
+  --secondary-foreground: var(--color-ink-900);
+  --muted: var(--color-cream-200);
+  --muted-foreground: var(--color-ink-500);
+  --accent: var(--color-accent-400);
+  --accent-foreground: var(--color-ink-950);
+  --destructive: #b3372b;
+  --destructive-foreground: var(--color-cream-50);
+  --border: var(--color-cream-300);
+  --input: var(--color-cream-300);
+  --ring: var(--color-primary-500);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent-200);
+    color: var(--color-ink-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
 }
