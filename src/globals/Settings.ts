@@ -1,10 +1,12 @@
 import type { GlobalConfig } from "payload";
 import { anyone, isAdmin } from "@/access/roles";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 export const Settings: GlobalConfig = {
   slug: "settings",
+  label: "Site ayarları",
   admin: {
-    group: "System",
+    group: CMS_GROUPS.system,
   },
   access: {
     read: anyone,
@@ -60,6 +62,47 @@ export const Settings: GlobalConfig = {
           type: "text",
           localized: true,
           defaultValue: "Saturday: 09:00 – 15:00",
+        },
+      ],
+    },
+    {
+      name: "analytics",
+      type: "group",
+      label: "Web analitik entegrasyonları",
+      admin: {
+        description:
+          "GA4, GTM, Meta Pixel ve Google Ads kimlikleri. API anahtarları .env dosyasında tutulur.",
+      },
+      fields: [
+        {
+          name: "ga4MeasurementId",
+          type: "text",
+          label: "GA4 Measurement ID",
+          admin: { placeholder: "G-XXXXXXXXXX" },
+        },
+        {
+          name: "gtmContainerId",
+          type: "text",
+          label: "Google Tag Manager Container ID",
+          admin: { placeholder: "GTM-XXXXXXX" },
+        },
+        {
+          name: "googleAdsCustomerId",
+          type: "text",
+          label: "Google Ads Customer ID",
+          admin: { placeholder: "123-456-7890" },
+        },
+        {
+          name: "metaPixelId",
+          type: "text",
+          label: "Meta Pixel ID",
+          admin: { placeholder: "123456789012345" },
+        },
+        {
+          name: "searchConsoleProperty",
+          type: "text",
+          label: "Search Console property",
+          admin: { placeholder: "https://seewell.com.al/" },
         },
       ],
     },

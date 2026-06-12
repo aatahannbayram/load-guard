@@ -26,9 +26,18 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: {
-      titleSuffix: " — See Well Admin",
+      titleSuffix: " | See Well CMS",
     },
     avatar: "default",
+    components: {
+      beforeNav: ["@/components/admin/AdminBeforeNav#AdminBeforeNav"],
+      beforeDashboard: [
+        "@/components/admin/AdminDashboardBanner#AdminDashboardBanner",
+      ],
+      graphics: {
+        Icon: "@/components/admin/AdminIcon#AdminIcon",
+      },
+    },
   },
   localization: {
     locales: [
@@ -65,9 +74,11 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || "",
+      max: 3,
+      idleTimeoutMillis: 10_000,
     },
     // Schema changes are applied via migrations (npm run migrate),
-    // never via interactive dev push — predictable for Supabase/Vercel.
+    // never via interactive dev push, predictable for Supabase/Vercel.
     push: false,
     migrationDir: path.resolve(dirname, "migrations"),
   }),

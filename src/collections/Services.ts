@@ -1,12 +1,17 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
 import { seoField, slugField } from "@/fields/seo";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 export const Services: CollectionConfig = {
   slug: "services",
+  labels: {
+    singular: "Hizmet",
+    plural: "Hizmetler",
+  },
   admin: {
     useAsTitle: "title",
-    group: "Content",
+    group: CMS_GROUPS.content,
     defaultColumns: ["title", "category", "order", "_status"],
   },
   versions: { drafts: true },

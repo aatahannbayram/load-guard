@@ -1,16 +1,18 @@
 import type { CollectionConfig } from "payload";
 import { isAdmin } from "@/access/roles";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 /**
  * Immutable audit trail for patient-data access (GDPR/KVKK).
- * Created internally by hooks — never via the public API.
+ * Created internally by hooks, never via the public API.
  */
 export const AuditLogs: CollectionConfig = {
   slug: "audit-logs",
+  labels: { singular: "Denetim kaydı", plural: "Denetim kayıtları" },
   admin: {
-    group: "System",
+    group: CMS_GROUPS.system,
     defaultColumns: ["collectionName", "operation", "userEmail", "createdAt"],
-    description: "Read-only access log for patient data.",
+    description: "Hasta verisi erişim günlüğü (salt okunur).",
   },
   access: {
     read: isAdmin,

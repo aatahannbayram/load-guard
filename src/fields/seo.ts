@@ -1,6 +1,6 @@
 import type { Field } from "payload";
 
-/** Reusable SEO group — attached to every public-facing collection. */
+/** Reusable SEO group, attached to every public-facing collection. */
 export const seoField: Field = {
   name: "seo",
   label: "SEO",
@@ -33,6 +33,28 @@ export const seoField: Field = {
       name: "focusKeyphrase",
       type: "text",
       localized: true,
+    },
+    {
+      name: "aeoSummary",
+      type: "textarea",
+      localized: true,
+      maxLength: 320,
+      admin: {
+        description:
+          "AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.",
+      },
+    },
+    {
+      name: "faqItems",
+      type: "array",
+      localized: true,
+      admin: {
+        description: "SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.",
+      },
+      fields: [
+        { name: "question", type: "text", required: true },
+        { name: "answer", type: "textarea", required: true },
+      ],
     },
   ],
 };

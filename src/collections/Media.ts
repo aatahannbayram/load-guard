@@ -1,10 +1,12 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdminOrEditor, isAdmin } from "@/access/roles";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 export const Media: CollectionConfig = {
   slug: "media",
+  labels: { singular: "Medya", plural: "Medya" },
   admin: {
-    group: "Content",
+    group: CMS_GROUPS.content,
   },
   access: {
     read: anyone,
@@ -60,7 +62,7 @@ export const Media: CollectionConfig = {
     {
       name: "replaceNote",
       type: "checkbox",
-      label: "Low-resolution placeholder — replace with a high-res photo",
+      label: "Low-resolution placeholder, replace with a high-res photo",
       defaultValue: false,
       admin: { position: "sidebar" },
     },

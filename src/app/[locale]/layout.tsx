@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { Newsreader, Inter } from "next/font/google";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { Inter } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
-
-const newsreader = Newsreader({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -21,7 +14,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "See Well — Eye Clinic & Oculoplastic Surgery in Tirana",
+    default: "See Well | Eye Clinic & Oculoplastic Surgery in Tirana",
     template: "%s | See Well",
   },
   description:
@@ -44,15 +37,14 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
+  const messages = await getMessages();
 
   return (
-    <html
-      lang={locale}
-      className={`${newsreader.variable} ${inter.variable}`}
-      data-scroll-behavior="smooth"
-    >
-      <body className="antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+    <html lang={locale} className={inter.variable} data-scroll-behavior="smooth">
+      <body className="site-app antialiased">
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

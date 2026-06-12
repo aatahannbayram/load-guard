@@ -94,11 +94,11 @@ iki-font kontrastı · ritmik whitespace
 |---|---|---|
 | 1 | Proje iskeleti + tasarım sistemi (tokens) + i18n | ✅ Tamamlandı |
 | 2 | Payload koleksiyonları + Supabase + roller + audit + seed | ✅ Tamamlandı |
-| 3 | Public site bileşenleri + ana sayfa (bento grid, sayaçlar, yorumlar) | ⬜ Sırada |
-| 4 | İç sayfa şablonları (dinamik route, Payload'dan beslenir) | ⬜ |
-| 5 | Formlar (randevu + sağlık turizmi → DB + Resend) | ⬜ |
-| 6 | Özel `/panel` dashboard (recharts, takvim, metrik kartları) | ⬜ |
-| 7 | AI araçları (içerik/çeviri/SEO asistanı) + public chatbot | ⬜ |
+| 3 | Public site bileşenleri + ana sayfa (bento grid, sayaçlar, yorumlar) | ✅ Tamamlandı |
+| 4 | İç sayfa şablonları (dinamik route, Payload'dan beslenir) | ✅ Tamamlandı |
+| 5 | Formlar (randevu + sağlık turizmi → DB + Resend) | ✅ Tamamlandı |
+| 6 | Özel `/panel` dashboard (recharts, takvim, metrik kartları) | ✅ Tamamlandı |
+| 7 | AI araçları (içerik/çeviri/SEO asistanı) + public chatbot | ✅ Tamamlandı |
 | 8 | SEO teknik (schema.org, sitemap, hreflang) + GA4/GTM + 301'ler | ⬜ |
 | 9 | Performans (CWV 90+) + Vercel dağıtımı | ⬜ |
 
@@ -118,4 +118,11 @@ iki-font kontrastı · ritmik whitespace
 - `DATABASE_URI` — Supabase Postgres (yerel/migration: 5432 direkt; Vercel: 6543 pooler)
 - `PAYLOAD_SECRET` — uzun rastgele dize
 - `RESEND_API_KEY`, `ADMIN_NOTIFICATION_EMAIL` — bildirim e-postaları
+- `ANTHROPIC_API_KEY` — chatbot + panel AI araçları (Vercel AI SDK)
+- `FORM_ENCRYPTION_KEY` — form PII şifreleme (opsiyonel, yoksa PAYLOAD_SECRET)
 - `NEXT_PUBLIC_SITE_URL` — canonical/OG URL üretimi
+
+## 9. Gelecek iyileştirmeler
+
+Planlanan özellikler (Instagram DM + CRM, WhatsApp API, AI, turizm maliyetleri vb.):
+**[FUTURE-ROADMAP.md](./FUTURE-ROADMAP.md)**

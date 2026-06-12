@@ -2,20 +2,28 @@ import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrReception } from "@/access/roles";
 import { createNotifyHook } from "@/hooks/notify";
 import { createAuditHook } from "@/hooks/audit";
+import {
+  APPOINTMENT_PII_FIELDS,
+  createPiiDecryptHook,
+  createPiiEncryptHook,
+} from "@/hooks/pii-encryption";
+import { crmFields, financialFields } from "@/collections/shared/clinic-request-fields";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 /**
  * PATIENT DATA (KVKK/GDPR):
- * - Public can only CREATE (form submission) — never read.
+ * - Public can only CREATE (form submission), never read.
  * - Read/update restricted to admin + reception; all access is audit-logged.
  * - Excluded from any public-facing API usage by access control.
  */
 export const Appointments: CollectionConfig = {
   slug: "appointments",
+  labels: { singular: "Randevu", plural: "Randevular" },
   admin: {
     useAsTitle: "lastName",
-    group: "Requests",
-    defaultColumns: ["firstName", "lastName", "phone", "service", "preferredDate", "status"],
-    description: "Patient data — access is logged for GDPR/KVKK compliance.",
+    group: CMS_GROUPS.requests,
+    defaultColumns: ["firstName", "lastName", "phone", "service", "preferredDate", "source", "status"],
+    description: "Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.",
   },
   access: {
     create: anyone,
@@ -25,10 +33,13 @@ export const Appointments: CollectionConfig = {
   },
   disableDuplicate: true,
   hooks: {
+    beforeChange: [createPiiEncryptHook(APPOINTMENT_PII_FIELDS)],
+    afterRead: [createPiiDecryptHook(APPOINTMENT_PII_FIELDS)],
     afterChange: [
       createNotifyHook({
-        subject: "New appointment request — See Well",
+        subject: "New appointment request | See Well",
         heading: "New appointment request",
+        piiFields: APPOINTMENT_PII_FIELDS,
       }),
     ],
     afterOperation: [createAuditHook("appointments")],
@@ -50,6 +61,71 @@ export const Appointments: CollectionConfig = {
     },
     { name: "preferredDate", type: "date" },
     { name: "message", type: "textarea" },
+    {
+      name: "source",
+      type: "select",
+      defaultValue: "web",
+      options: [
+        { label: "Website form", value: "web" },
+        { label: "Phone", value: "phone" },
+        { label: "Walk-in", value: "walk-in" },
+      ],
+      admin: { position: "sidebar" },
+    },
+    {
+      name: "assignedDoctor",
+      type: "relationship",
+      relationTo: "doctors",
+      admin: { position: "sidebar" },
+    },
+    {
+      name: "panelNotes",
+      type: "textarea",
+      admin: {
+        position: "sidebar",
+        description: "Internal notes, not visible to patients.",
+      },
+    },
+    {
+      name: "scheduledTime",
+      type: "text",
+      admin: {
+        description: "Planned arrival time (e.g. 09:30).",
+        position: "sidebar",
+      },
+    },
+    {
+      name: "carePhase",
+      type: "select",
+      defaultValue: "intake",
+      options: [
+        { label: "Intake / Kayıt", value: "intake" },
+        { label: "Pre-op / Hazırlık", value: "pre-op" },
+        { label: "Operation / Operasyon", value: "operation" },
+        { label: "Post-op / Taburcu öncesi", value: "post-op" },
+        { label: "Follow-up / Kontrol", value: "follow-up" },
+        { label: "Completed / Tamamlandı", value: "completed" },
+      ],
+      admin: { position: "sidebar" },
+    },
+    { name: "operationReason", type: "text", admin: { description: "Procedure / indication." } },
+    {
+      name: "allergies",
+      type: "textarea",
+      admin: { description: "Known allergies, KVKK protected." },
+    },
+    {
+      name: "clinicalNotes",
+      type: "textarea",
+      admin: { description: "Clinical notes for care team." },
+    },
+    {
+      name: "clinicalOutcome",
+      type: "textarea",
+      admin: { description: "Results / outcome summary." },
+    },
+    ...financialFields,
+    ...crmFields,
     {
       name: "status",
       type: "select",

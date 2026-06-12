@@ -41,6 +41,7 @@ npm run migrate
 npm run dev
 #    Site:  http://localhost:3000  (/, /sq, /tr)
 #    Admin: http://localhost:3000/admin  (ilk girişte admin kullanıcısı oluşturulur)
+#    Panel: http://localhost:3000/panel  (admin/resepsiyon — operasyon dashboard)
 
 # 5) Örnek içerik (19 hizmet + 5 ekip üyesi + haftalık program)
 npm run seed
@@ -65,6 +66,7 @@ npm run seed
 src/
 ├── app/
 │   ├── [locale]/          # Public site (en/sq/tr)
+│   ├── (panel)/           # Operations dashboard (/panel)
 │   └── (payload)/         # Payload admin (/admin) + REST/GraphQL API (/api)
 │       └── custom.scss    # Admin paneli marka teması (teal/krem)
 ├── collections/           # Payload koleksiyonları

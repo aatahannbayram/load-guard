@@ -1,12 +1,16 @@
 import type { CollectionConfig } from "payload";
 import { isAdmin, isAdminField } from "@/access/roles";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 export const Users: CollectionConfig = {
   slug: "users",
-  auth: true,
+  auth: {
+    tokenExpiration: 60 * 60 * 24 * 30,
+  },
+  labels: { singular: "Kullanıcı", plural: "Kullanıcılar" },
   admin: {
     useAsTitle: "name",
-    group: "System",
+    group: CMS_GROUPS.system,
   },
   access: {
     create: isAdmin,
@@ -39,7 +43,7 @@ export const Users: CollectionConfig = {
         { label: "Editor", value: "editor" },
         { label: "Reception", value: "reception" },
       ],
-      // Only admins can change roles — prevents privilege escalation
+      // Only admins can change roles, prevents privilege escalation
       access: {
         create: isAdminField,
         update: isAdminField,

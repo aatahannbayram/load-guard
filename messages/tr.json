@@ -3,6 +3,7 @@
     "brand": "See Well",
     "tagline": "Göz Kliniği & Oküloplastik Cerrahi",
     "bookAppointment": "Randevu Al",
+    "bookShort": "Randevu",
     "ourServices": "Hizmetlerimiz",
     "learnMore": "Daha fazla",
     "trustLine": "13+ yıl deneyim · Türk uzman ekip · Blloku, Tiran"
@@ -14,27 +15,546 @@
     "doctors": "Doktorlar",
     "healthTourism": "Sağlık Turizmi",
     "blog": "Blog",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "mobileMenu": "Ana menü"
   },
   "hero": {
     "titleStart": "Dünyayı yeniden",
     "titleAccent": "net",
     "titleEnd": "görün.",
-    "subtitle": "Tiran'ın kalbinde ileri göz sağlığı ve oküloplastik cerrahi — deneyimli Türk ve Arnavut uzman ekibiyle."
+    "subtitle": "Tiran'ın kalbinde ileri göz sağlığı ve oküloplastik cerrahi, deneyimli Türk ve Arnavut uzman ekibiyle."
+  },
+  "home": {
+    "metaTitle": "See Well | Tiran Göz Kliniği & Oküloplastik Cerrahi",
+    "metaDescription": "Tiran'da ileri göz bakımı, göz cerrahisi ve oküloplastik estetik. 13+ yıllık deneyim, Türk uzman kadro.",
+    "photoPlaceholder": "Yüksek çözünürlüklü klinik fotoğraf ile değiştirin",
+    "stats": {
+      "years": "Yıllık deneyim",
+      "yearsValue": "13+",
+      "yearsHint": "2011'den beri Tiran'da güvenilir göz bakımı",
+      "services": "Tedavi & prosedür",
+      "servicesHint": "Muayeneden ileri cerrahi ve estetiğe",
+      "specialists": "Uzman ekip üyesi",
+      "specialistsHint": "Türk ve Arnavut oftalmoloji uzmanları",
+      "countries": "Hasta kabul ettiğimiz ülke",
+      "countriesValue": "20+",
+      "countriesHint": "Her yıl koordine edilen uluslararası hastalar"
+    },
+    "services": {
+      "eyebrow": "Tedavi alanlarımız",
+      "title": "Eksiksiz göz sağlığı,",
+      "titleAccent": "tek güvenilir klinik.",
+      "subtitle": "Rutin muayeneden ileri cerrahiye ve okülofasiyal estetiğe, modern teknoloji ve Türk uzman ekibiyle.",
+      "viewAll": "Tüm hizmetleri gör",
+      "categoryCounts": "{examination} muayene · {surgery} cerrahi · {oculofacial} estetik tedavi",
+      "categories": {
+        "examination": "Muayene & Testler",
+        "surgery": "Göz Cerrahileri",
+        "oculofacial": "Okülofasiyal & Estetik"
+      }
+    },
+    "doctors": {
+      "eyebrow": "Ekibimiz",
+      "title": "Detayı gören",
+      "titleAccent": "uzmanlar.",
+      "subtitle": "Dr. Rubin Topi liderliğinde Türk ve Arnavut ekibimiz, bakımınızın her aşamasını kapsar.",
+      "viewAll": "Ekibi tanıyın",
+      "viewProfile": "Profili görüntüle"
+    },
+    "testimonials": {
+      "eyebrow": "Hasta hikayeleri",
+      "title": "Tiran'da ve",
+      "titleAccent": "ötesinde güvenilen.",
+      "ratingValue": "4.9",
+      "ratingSuffix": "/ 5",
+      "ratingSummary": "Hastalar net iletişim, modern olanaklar ve ilgili takibi takdir ediyor.",
+      "viewAll": "Randevu alın",
+      "carouselLabel": "Hasta yorumları",
+      "items": [
+        {
+          "quote": "İlk aramadan kontrole kadar profesyonel bir süreç. Ekip katarakt ameliyatımın her adımını net bir şekilde anlattı.",
+          "author": "Tiran'dan hasta",
+          "detail": "Katarakt ameliyatı · 2024"
+        },
+        {
+          "quote": "Konsültasyon için yurt dışından geldim. Klinik modern, düzenli ve ekip süreç boyunca kendimi güvende hissettirdi.",
+          "author": "Uluslararası hasta",
+          "detail": "Sağlık turizmi · 2024"
+        },
+        {
+          "quote": "Dr. Topi ve ekibi ilgili ve titizdi. Baskı olmadan dürüst yönlendirme yapılmasını takdir ettim.",
+          "author": "Arnavutluk'tan hasta",
+          "detail": "Göz muayenesi · 2025"
+        }
+      ]
+    },
+    "healthTourism": {
+      "badge": "Uluslararası hastalar",
+      "title": "Göz sağlığı için Arnavutluk'a mı geliyorsunuz?",
+      "subtitle": "Tiran'a gelen hastalar için konsültasyon, tedavi planlaması ve takip koordinasyonu, İngilizce konuşan ekip ve Blloku'da merkezi konum.",
+      "cta": "Ekibimizle iletişime geçin"
+    },
+    "location": {
+      "eyebrow": "Bizi ziyaret edin",
+      "title": "Blloku'nun kalbinde",
+      "subtitle": "Tiran merkezinden yürüyerek kolayca ulaşılabilir, Ibrahim Rugova caddesinde Cioccolatitaliani yanı.",
+      "directions": "Google Maps'te aç",
+      "bloku": "Blloku · Tiran"
+    },
+    "video": {
+      "eyebrow": "See Well içinden",
+      "title": "Kliniğimize ve bakım anlayışımıza bir bakış",
+      "subtitle": "Muayene odalarımızı, uzman ekibimizi ve Tiran merkezinde hastaların deneyimlediği sakin, modern ortamı keşfedin.",
+      "play": "Klinik videosunu izle",
+      "posterAlt": "See Well Göz Kliniği video önizlemesi, Tiran'da muayene ve hasta bakımı"
+    },
+    "galleryStrip": {
+      "ariaLabel": "Klinik galerisi",
+      "photos": [
+        { "alt": "See Well'de hasta göz muayenesi" },
+        { "alt": "Modern oftalmoloji muayene odası" },
+        { "alt": "See Well uzman tıbbi ekibi" }
+      ]
+    },
+    "storyParallax": {
+      "slides": [
+        {
+          "subheading": "Uzmanlık",
+          "heading": "Her göz için",
+          "headingAccent": "özenli bakım.",
+          "contentTitle": "2011'den beri Tiran'da güvenilir oftalmoloji",
+          "contentP1": "Dr. Rubin Topi liderliğindeki Türk ve Arnavut ekibimiz; muayeneden katarakt, glokom ve refraktif cerrahiye kadar tüm tedavi yolculuğunuzu tek çatı altında yönetir.",
+          "contentP2": "Her konsültasyonda net açıklama, dürüst yönlendirme ve baskısız karar süreci, hastalarımızın en çok takdir ettiği üç şey.",
+          "cta": "Hizmetlerimizi keşfedin"
+        },
+        {
+          "subheading": "Teknoloji",
+          "heading": "Modern teşhis,",
+          "headingAccent": "güvenli cerrahi.",
+          "contentTitle": "Güncel cihazlar ve kanıta dayalı protokoller",
+          "contentP1": "Excimer lazer, ileri görüntüleme ve ameliyathane altyapımız; tanıdan operasyona kadar her adımda hassasiyet ve güvenlik sağlar.",
+          "contentP2": "Tedavi planınız kişiselleştirilir, gereksiz prosedür önerilmez, ihtiyacınız olan bakım zamanında ve şeffaf biçimde sunulur.",
+          "cta": "Randevu alın"
+        },
+        {
+          "subheading": "Uluslararası",
+          "heading": "Dünyadan gelen",
+          "headingAccent": "hastalara özel.",
+          "contentTitle": "Sağlık turizmi koordinasyonu",
+          "contentP1": "Yurt dışından gelen hastalar için İngilizce iletişim, seyahat planlaması, tedavi takvimi ve operasyon sonrası destek, Blloku'nun merkezindeki kliniğimizden.",
+          "contentP2": "Her yıl 20'den fazla ülkeden hastayı koordine ediyoruz; ilk mesajdan taburcu sonrası takibe kadar yanınızdayız.",
+          "cta": "Sağlık turizmi"
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "Süreç",
+      "title": "İlk mesajdan takibe kadar",
+      "subtitle": "Randevu talebinden konsültasyona ve tedavi sonrası desteğe, her adımda yanınızdayız.",
+      "steps": [
+        {
+          "title": "İhtiyaçlarınızı paylaşın",
+          "description": "Tedavi ilginizi, seyahat tarihlerinizi ve tıbbi özetinizi iletin, koordinatörlerimiz kısa sürede dönüş yapar."
+        },
+        {
+          "title": "Ziyaretinizi planlayın",
+          "description": "Konsültasyon ve muayene randevunuzu planlarız; seyahat öncesi belgeleri birlikte hazırlarız."
+        },
+        {
+          "title": "Tiran'da tedavi",
+          "description": "Türk–Arnavut uzman ekibimiz ve modern tanı cihazlarımızla See Well'de bakımınızı sürdürürüz."
+        },
+        {
+          "title": "Koordineli takip",
+          "description": "Taburcu sonrası rehberlik ve gerekirse partner tesis koordinasyonu ile süreci tamamlarız."
+        }
+      ]
+    },
+    "healthTourismProcess": {
+      "eyebrow": "Sağlık turizmi",
+      "title": "Sağlık turizmi süreci",
+      "subtitle": "Tiran'daki muayeneden Türkiye'deki ikinci görüşe ve kişisel tedavi planına kadar adım adım yanınızdayız.",
+      "cta": "Sağlık turizmi hakkında",
+      "imageAlt": "See Well'de HUVITZ ile ileri tanı görüntüleme",
+      "imageCaption": "Detaylı tanı ve tedavi planı, kişisel sağlık turizmi paketinizin temelini oluşturur.",
+      "steps": [
+        {
+          "title": "See Well'de göz muayenesi",
+          "description": "Hastalarımız Dr. Topi tarafından kapsamlı göz muayenesinden geçirilir; görme keskinliği ve gerekli tanı testleri uygulanır."
+        },
+        {
+          "title": "Türk doktorlardan ikinci görüş",
+          "description": "Bulgular, partner tesislerimizdeki Türk uzman hekimlerle paylaşılır; uluslararası standartlarda ikinci görüş alınır."
+        },
+        {
+          "title": "Tedavi belirleme ve teklif",
+          "description": "Kesin tanı ve en uygun tedavi yöntemi belirlendikten sonra detaylı sağlık turizmi paketi hazırlanır ve hastamızla paylaşılır."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "SSS",
+      "title": "Sık sorulan sorular",
+      "subtitle": "Randevu, tedavi ve uluslararası hasta süreci hakkında en çok merak edilenler.",
+      "items": [
+        {
+          "question": "Randevu almak için ne yapmalıyım?",
+          "answer": "İletişim formunu doldurmanız veya +355 42 337777 numarasını aramanız yeterli. Ekibimiz uygun saat için sizinle iletişime geçer."
+        },
+        {
+          "question": "İlk muayenede neler olur?",
+          "answer": "Göz sağlığı öykünüz alınır, görme keskinliği ve gerekli tanı testleri uygulanır. Sonuçlar açık bir dille anlatılır ve tedavi seçenekleri birlikte değerlendirilir."
+        },
+        {
+          "question": "Yurt dışından gelen hastalar için destek var mı?",
+          "answer": "Evet. İngilizce iletişim, seyahat planlaması, tedavi takvimi ve operasyon sonrası takip koordinasyonu sunuyoruz."
+        },
+        {
+          "question": "Hangi dillerde hizmet veriyorsunuz?",
+          "answer": "Türkçe, Arnavutça ve İngilizce. Ekibimiz uluslararası hastalarla düzenli çalışmaktadır."
+        },
+        {
+          "question": "Sigorta veya ödeme seçenekleri nelerdir?",
+          "answer": "Konsültasyon sırasında tedavi planınız ve ödeme seçenekleri şeffaf biçimde paylaşılır. Detaylar için randevu öncesinde bize ulaşabilirsiniz."
+        }
+      ]
+    }
+  },
+  "pages": {
+    "services": {
+      "metaTitle": "Göz Sağlığı Hizmetleri",
+      "metaDescription": "See Well Göz Kliniği'nde muayene, göz cerrahisi ve okülofasiyal tedaviler, Tiran, Arnavutluk.",
+      "title": "Hizmetlerimiz",
+      "subtitle": "Kapsamlı oftalmoloji ve oküloplastik bakım, tanıdan cerrahiye ve estetiğe.",
+      "back": "Tüm hizmetler",
+      "ctaTitle": "Konsültasyon randevusu almaya hazır mısınız?",
+      "ctaSubtitle": "Uzman ekibimizle randevu planlamak için bizimle iletişime geçin.",
+      "procedureCaption": "See Well'de prosedür ve teknoloji, klinik ortam görseli"
+    },
+    "doctors": {
+      "metaTitle": "Doktorlarımız & Ekibimiz",
+      "metaDescription": "See Well Göz Kliniği oftalmologları ve uzmanlarıyla tanışın.",
+      "title": "Doktorlar & ekip",
+      "subtitle": "Göz cerrahisi, tanı ve hasta koordinasyonunda deneyimli uzmanlar.",
+      "back": "Tüm ekip üyeleri",
+      "schedule": "Haftalık program"
+    },
+    "healthTourismVisual": {
+      "gallery": {
+        "eyebrow": "Hedef kliniğiniz",
+        "title": "Tiran merkezinde modern tesisler",
+        "tirana": "See Well kliniği, muayene ünitesi",
+        "partner": "Partner cerrahi tesis, koordineli bakım",
+        "journey": "Uluslararası hasta yolculuğu desteği",
+        "exterior": "Merkezi Blloku konumu, Tiran"
+      },
+      "process": {
+        "eyebrow": "Süreç",
+        "title": "İlk mesajdan takibe kadar"
+      },
+      "steps": [
+        {
+          "title": "İhtiyaçlarınızı paylaşın",
+          "description": "Tedavi ilginizi, seyahat tarihlerinizi ve tıbbi özetinizi iletin, koordinatörlerimiz İngilizce yanıtlar."
+        },
+        {
+          "title": "Ziyaretinizi planlayın",
+          "description": "Konsültasyonları planlar, süreçleri açıklar ve seyahat öncesi belgelerinizi hazırlamanıza yardımcı oluruz."
+        },
+        {
+          "title": "Tiran'da tedavi",
+          "description": "Türk–Arnavut uzman ekibimiz ve modern tanı cihazlarıyla See Well'de muayene ve prosedürler."
+        },
+        {
+          "title": "Koordineli takip",
+          "description": "Gerekli durumlarda partner tesis koordinasyonu dahil, ziyaret sonrası rehberlik ve iletişim."
+        }
+      ],
+      "reasons": {
+        "eyebrow": "Neden Arnavutluk",
+        "title": "Kaliteli göz bakımı, erişilebilir seyahat",
+        "badge": "Uluslararası hastalar"
+      },
+      "reasonsList": [
+        {
+          "title": "Merkezi Tiran konumu",
+          "description": "See Well Blloku'da, yürünebilir, ulaşımı kolay ve Tiran Havalimanı'ndan erişilebilir."
+        },
+        {
+          "title": "Deneyimli uzman ekip",
+          "description": "13+ yıllık oftalmoloji deneyimi, Türk cerrahlar ve uluslararası hastalar için İngilizce koordinatörler."
+        },
+        {
+          "title": "Koordineli cerrahi yollar",
+          "description": "Karmaşık vakalar partner tesislerle planlanabilir; konsültasyon ve takip See Well'de devam eder."
+        }
+      ],
+      "locationNote": "Rruga Ibrahim Rugova, Blloku (Cioccolatitaliani yanı), 1019 Tiran, Arnavutluk",
+      "cta": "Konsültasyon randevusu alın"
+    },
+    "contactVisual": {
+      "map": {
+        "eyebrow": "Bizi bulun",
+        "title": "Merkezi Blloku, kolay ulaşım",
+        "subtitle": "See Well, Ibrahim Rugova caddesinde Cioccolatitaliani yanında, Tiran merkezinden kısa yürüyüş mesafesinde.",
+        "iframeTitle": "See Well Göz Kliniği konumu, Google Maps",
+        "openMaps": "Google Maps'te yol tarifi al"
+      },
+      "hours": {
+        "title": "Çalışma saatleri"
+      },
+      "contact": {
+        "title": "İletişim"
+      },
+      "photos": {
+        "exteriorAlt": "See Well Göz Kliniği dış cephe, Blloku, Tiran",
+        "interiorAlt": "See Well kliniği resepsiyon ve bekleme alanı",
+        "examAlt": "See Well kliniğinde göz muayene odası"
+      }
+    },
+    "blog": {
+      "metaTitle": "Blog",
+      "metaDescription": "See Well'den göz sağlığı makaleleri, tedavi rehberleri ve klinik haberleri.",
+      "title": "Blog & makaleler",
+      "subtitle": "Göz sağlığı, tedaviler ve Tiran'daki kliniğimizi ziyaret hakkında pratik rehberler.",
+      "back": "Tüm makaleler",
+      "readArticle": "Makaleyi oku",
+      "empty": "Henüz yayınlanmış makale yok.",
+      "categories": {
+        "eye-health": "Göz Sağlığı",
+        "treatments": "Tedaviler",
+        "aesthetics": "Estetik",
+        "health-tourism": "Sağlık Turizmi",
+        "news": "Klinik Haberleri"
+      }
+    },
+    "departments": {
+      "metaTitle": "Bölümler",
+      "metaDescription": "See Well'de muayene, cerrahi ve okülofasiyal bölümler.",
+      "title": "Bölümler",
+      "subtitle": "Tanı, göz cerrahisi ve okülofasiyal estetiği kapsayan uzman birimler.",
+      "relatedServices": "İlgili hizmetler"
+    },
+    "detail": {
+      "ctaTitle": "Randevu almaya hazır mısınız?",
+      "ctaSubtitle": "Talep gönderin, ekibimiz randevunuzu onaylasın.",
+      "relatedServices": "İlgili hizmetler",
+      "relatedDoctors": "Diğer uzmanlar",
+      "relatedPosts": "İlgili yazılar",
+      "readMore": "Devamını oku"
+    }
+  },
+  "forms": {
+    "appointment": {
+      "title": "Randevu talebi",
+      "subtitle": "Bilgilerinizi doldurun; ekibimiz uygun bir saat için sizinle iletişime geçecek.",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "phone": "Telefon",
+      "email": "E-posta (isteğe bağlı)",
+      "service": "İlgilendiğiniz hizmet",
+      "servicePlaceholder": "Hizmet seçin (isteğe bağlı)",
+      "preferredDate": "Tercih edilen tarih",
+      "message": "Mesaj",
+      "messagePlaceholder": "Belirtileriniz veya sorularınız hakkında bilgi verin…",
+      "privacyNote": "Bilgileriniz güvenle saklanır ve yalnızca talebinize yanıt vermek için kullanılır.",
+      "privacyConsent": "Kişisel verilerimin işlenmesini kabul ediyorum:",
+      "privacyLink": "Gizlilik Politikası",
+      "submit": "Talebi gönder",
+      "submitting": "Gönderiliyor…",
+      "stepContact": "İletişim bilgileri",
+      "stepDetails": "Randevu detayları",
+      "stepConfirm": "Onay ve gönder",
+      "stepOf": "Adım {current} / {total}",
+      "next": "Devam",
+      "back": "Geri",
+      "sidebarTitle": "Neden See Well?",
+      "sidebar1": "Türk ve Arnavut uzman oftalmolog ekibi",
+      "sidebar2": "Merkezi Blloku konumu, Tiran",
+      "sidebar3": "Net iletişim, baskısız yönlendirme",
+      "callUs": "Hemen arayın",
+      "responseTime": "Taleplere genellikle 1 iş günü içinde dönüş yapılır.",
+      "success": "Teşekkürler, talebinizi aldık, en kısa sürede sizinle iletişime geçeceğiz.",
+      "error": "Bir sorun oluştu. Lütfen tekrar deneyin veya doğrudan arayın.",
+      "rateLimit": "Çok fazla istek gönderildi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+      "errors": {
+        "firstName": "Lütfen adınızı girin.",
+        "lastName": "Lütfen soyadınızı girin.",
+        "phone": "Lütfen geçerli bir telefon numarası girin.",
+        "email": "Lütfen geçerli bir e-posta adresi girin.",
+        "country": "Lütfen ülkenizi girin.",
+        "service": "Lütfen geçerli bir hizmet seçin.",
+        "preferredDate": "Lütfen geçerli bir tarih girin.",
+        "message": "Mesaj çok uzun.",
+        "privacyConsent": "Devam etmek için gizlilik politikasını kabul etmelisiniz."
+      }
+    },
+    "healthTourism": {
+      "title": "Uluslararası hasta başvurusu",
+      "subtitle": "Seyahat planlarınızı ve tedavi ihtiyaçlarınızı paylaşın, koordinatörlerimiz sonraki adımlarla dönüş yapacak.",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "country": "İkamet ülkesi",
+      "phone": "Telefon / WhatsApp",
+      "email": "E-posta (isteğe bağlı)",
+      "service": "İlgilendiğiniz tedavi",
+      "servicePlaceholder": "Hizmet seçin (isteğe bağlı)",
+      "preferredDate": "Tercih edilen ziyaret tarihi",
+      "message": "Mesaj",
+      "messagePlaceholder": "Seyahat tarihleri, tıbbi özet veya sorularınız…",
+      "privacyNote": "Bilgileriniz güvenle saklanır ve yalnızca bakım koordinasyonu için kullanılır.",
+      "privacyConsent": "Kişisel verilerimin işlenmesini kabul ediyorum:",
+      "privacyLink": "Gizlilik Politikası",
+      "submit": "Başvuruyu gönder",
+      "submitting": "Gönderiliyor…",
+      "success": "Teşekkürler, uluslararası hasta ekibimiz en kısa sürede sizinle iletişime geçecek.",
+      "error": "Bir sorun oluştu. Tekrar deneyin veya info@seewell.com.al adresine yazın.",
+      "rateLimit": "Çok fazla istek gönderildi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+      "errors": {
+        "firstName": "Lütfen adınızı girin.",
+        "lastName": "Lütfen soyadınızı girin.",
+        "phone": "Lütfen geçerli bir telefon numarası girin.",
+        "email": "Lütfen geçerli bir e-posta adresi girin.",
+        "country": "Lütfen ülkenizi girin.",
+        "service": "Lütfen geçerli bir hizmet seçin.",
+        "preferredDate": "Lütfen geçerli bir tarih girin.",
+        "message": "Mesaj çok uzun.",
+        "privacyConsent": "Devam etmek için gizlilik politikasını kabul etmelisiniz."
+      }
+    }
+  },
+  "a11y": {
+    "skipToContent": "Ana içeriğe geç",
+    "mainNav": "Ana menü",
+    "breadcrumb": "Sayfa yolu",
+    "clinicStory": "Klinik hikayesi"
   },
   "footer": {
     "address": "Rruga Ibrahim Rugova, Bllok (Cioccolatitaliani yanı), 1019 Tiran, Arnavutluk",
     "phone": "+355 42 337777",
     "mobile": "+355 67 600 8778",
     "email": "info@seewell.com.al",
+    "hoursTitle": "Çalışma saatleri",
     "hoursWeekdays": "Pazartesi – Cuma: 09:00 – 19:30",
     "hoursSaturday": "Cumartesi: 09:00 – 15:00",
-    "rights": "Tüm hakları saklıdır."
+    "rights": "Tüm hakları saklıdır.",
+    "disclaimer": "Bu sitedeki bilgiler tıbbi konsültasyonun yerini almaz.",
+    "socialFacebook": "Facebook",
+    "socialInstagram": "Instagram"
   },
   "languageSwitcher": {
     "label": "Dil",
     "en": "English",
     "sq": "Shqip",
     "tr": "Türkçe"
+  },
+  "panel": {
+    "login": {
+      "metaTitle": "See Well | Panel girişi",
+      "metaDescription": "See Well Göz Kliniği operasyon paneli güvenli giriş.",
+      "eyebrow": "Klinik yönetim paneli",
+      "heroTitle": "See Well operasyonlarını tek merkezden yönetin",
+      "heroSubtitle": "Randevular, sağlık turizmi talepleri, hasta kayıtları ve finans, güvenli kurumsal erişim.",
+      "features": {
+        "appointments": {
+          "title": "Randevu & talep takibi",
+          "text": "Web formu ve telefon kayıtları tek ekranda."
+        },
+        "operations": {
+          "title": "Operasyon özeti",
+          "text": "Doktor kapasitesi ve günlük klinik akışı."
+        },
+        "assistant": {
+          "title": "AI klinik asistan",
+          "text": "Hızlı yanıt taslağı ve rapor önerileri."
+        }
+      },
+      "title": "Panele giriş",
+      "subtitle": "Klinik hesabınızla giriş yapın, yönetici veya resepsiyon.",
+      "email": "E-posta",
+      "password": "Şifre",
+      "emailPlaceholder": "ornek@seewell.com.al",
+      "rememberMe": "Beni hatırla",
+      "rememberHintDefault": "Oturum yaklaşık 12 saat sonra sona erer.",
+      "rememberHintExtended": "Seçtiğiniz süre boyunca bu cihazda oturum açık kalır.",
+      "sessionDuration": "Oturum süresi",
+      "sessionDurationOptions": {
+        "1d": "1 gün",
+        "7d": "7 gün",
+        "30d": "30 gün"
+      },
+      "submit": "Panele giriş",
+      "submitting": "Giriş yapılıyor…",
+      "cmsPrompt": "CMS erişimi mi?",
+      "cmsLink": "Payload admin",
+      "copyright": "© {year} See Well Eye Clinic",
+      "copyrightMobile": "© {year} See Well Eye Clinic · Tiran",
+      "errors": {
+        "missingCredentials": "E-posta ve şifre gereklidir.",
+        "noPanelAccess": "Hesabınızın panel erişimi bulunmuyor.",
+        "invalidCredentials": "E-posta veya şifre hatalı.",
+        "rateLimited": "Çok fazla giriş denemesi. Lütfen birkaç dakika bekleyin."
+      }
+    },
+    "nav": {
+      "general": "Genel",
+      "content": "İçerik",
+      "tools": "Araçlar",
+      "dashboard": "Dashboard",
+      "booking": "Randevu Merkezi",
+      "leads": "Lead CRM",
+      "operations": "Operasyonlar",
+      "appointments": "Randevular",
+      "healthTourism": "Sağlık Turizmi",
+      "requests": "Talepler",
+      "patients": "Hasta listesi",
+      "revenue": "Gelir",
+      "doctors": "Doktorlar",
+      "blog": "Blog",
+      "cms": "CMS",
+      "ai": "AI Araçları",
+      "seo": "SEO & AEO",
+      "analytics": "Web Analitik",
+      "settings": "Ayarlar",
+      "pendingBadge": "{count} talep onay bekliyor"
+    },
+    "shell": {
+      "panel": "Panel",
+      "clinicManagement": "Klinik yönetimi",
+      "mobileTitle": "See Well Panel",
+      "logout": "Çıkış",
+      "openMenu": "Menüyü aç",
+      "closeMenu": "Menüyü kapat",
+      "welcome": "Hoş geldiniz, {name}",
+      "roles": {
+        "admin": "Yönetici",
+        "reception": "Resepsiyon",
+        "editor": "Editör"
+      }
+    },
+    "analytics": {
+      "previewBanner": "Örnek trafik verisi gösteriliyor. Canlı analitik için Ayarlar'dan GA4 bağlayın."
+    }
+  },
+  "chatbot": {
+    "open": "See Well'e sor",
+    "title": "See Well Asistan",
+    "subtitle": "Klinik bilgisi ve randevu rehberi",
+    "close": "Sohbeti kapat",
+    "disclaimer": "Bu asistan tıbbi teşhis koymaz. Acil durumlarda derhal acil servisi arayın.",
+    "welcome": "Merhaba, hizmetler, çalışma saatleri ve randevu alma konusunda yardımcı olabilirim.",
+    "placeholder": "Sorunuzu yazın…",
+    "send": "Mesaj gönder",
+    "footer": "Muayene mi istiyorsunuz?",
+    "bookLink": "Randevu talebi",
+    "quickAppointment": "Randevu al",
+    "quickServices": "Hizmetlerimiz",
+    "quickServicesPrompt": "Hangi göz bakım hizmetlerini sunuyorsunuz?",
+    "quickTourism": "Sağlık turizmi",
+    "quickTourismPrompt": "Yurt dışından geliyorum, sağlık turizmi süreci nasıl işliyor?",
+    "error": "Üzgünüz, bir sorun oluştu. Lütfen +355 42 337777 numarasını arayın.",
+    "rateLimit": "Çok fazla mesaj, lütfen kısa süre bekleyin veya bizi arayın."
   }
 }

@@ -2,51 +2,50 @@
 
 /* ============================================================
    SEE WELL — Design Tokens
-   Deep teal + warm cream + soft coral. Editorial serif display
-   (Newsreader) paired with Inter body. No pure white / pure black.
+   Logo palette: charcoal + coral · MedTrust-inspired clean UI
    ============================================================ */
 
 @theme {
-  /* --- Brand: deep teal (primary) --- */
-  --color-primary-50: #eef6f5;
-  --color-primary-100: #d8ebe9;
-  --color-primary-200: #b2d6d3;
-  --color-primary-300: #84bcb8;
-  --color-primary-400: #4f9c97;
-  --color-primary-500: #2a7c77;
-  --color-primary-600: #196a67;
-  --color-primary-700: #0e5b5b;
-  --color-primary-800: #0a4646;
-  --color-primary-900: #073333;
-  --color-primary-950: #042222;
+  /* --- Brand: charcoal (logo text) --- */
+  --color-primary-50: #f7f7f7;
+  --color-primary-100: #ececec;
+  --color-primary-200: #d9d9d9;
+  --color-primary-300: #b8b8b8;
+  --color-primary-400: #8a8a8a;
+  --color-primary-500: #6b6b6b;
+  --color-primary-600: #4a4a4a;
+  --color-primary-700: #3d3d3d;
+  --color-primary-800: #333333;
+  --color-primary-900: #2a2a2a;
+  --color-primary-950: #1a1a1a;
 
-  /* --- Accent: soft coral --- */
-  --color-accent-50: #fdf3f0;
-  --color-accent-100: #fae4dd;
-  --color-accent-200: #f4c9bd;
-  --color-accent-300: #eead9a;
-  --color-accent-400: #e8927c;
-  --color-accent-500: #dd7259;
-  --color-accent-600: #c9573d;
-  --color-accent-700: #a84430;
-  --color-accent-800: #873828;
-  --color-accent-900: #6e3024;
+  /* --- Accent: coral heart (logo mark) --- */
+  --color-accent-50: #fef2f2;
+  --color-accent-100: #fee2e2;
+  --color-accent-200: #fecaca;
+  --color-accent-300: #fca5a5;
+  --color-accent-400: #f87171;
+  --color-accent-500: #ef4444;
+  --color-accent-600: #e8554e;
+  --color-accent-700: #dc2626;
+  --color-accent-800: #b91c1c;
+  --color-accent-900: #991b1b;
 
-  /* --- Surface: warm cream --- */
-  --color-cream-50: #fdfcfa;
-  --color-cream-100: #f7f4ee;
-  --color-cream-200: #efeae0;
-  --color-cream-300: #e3dccc;
-  --color-cream-400: #d2c8b2;
-  --color-cream-500: #bcaf94;
+  /* --- Surface: warm clinic neutrals --- */
+  --color-cream-50: #ffffff;
+  --color-cream-100: #fafafa;
+  --color-cream-200: #f5f5f4;
+  --color-cream-300: #e7e5e4;
+  --color-cream-400: #a8a29e;
+  --color-cream-500: #78716c;
 
-  /* --- Text: dark ink (never pure black) --- */
-  --color-ink-950: #15201e;
-  --color-ink-900: #1d2b29;
-  --color-ink-700: #34453f;
-  --color-ink-500: #5c6b68;
-  --color-ink-400: #7d8a87;
-  --color-ink-300: #a4aeac;
+  /* --- Text: warm ink --- */
+  --color-ink-950: #1a1a1a;
+  --color-ink-900: #2a2a2a;
+  --color-ink-700: #444444;
+  --color-ink-500: #6b6b6b;
+  --color-ink-400: #9ca3af;
+  --color-ink-300: #d1d5db;
 
   /* --- Radius --- */
   --radius-sm: 8px;
@@ -57,16 +56,17 @@
 
   /* --- Soft layered shadows --- */
   --shadow-soft:
-    0 1px 2px rgb(21 32 30 / 0.04), 0 4px 12px rgb(21 32 30 / 0.05);
+    0 1px 2px rgb(15 23 42 / 0.04), 0 4px 12px rgb(15 23 42 / 0.05);
   --shadow-card:
-    0 1px 2px rgb(21 32 30 / 0.05), 0 6px 16px rgb(21 32 30 / 0.06),
-    0 16px 40px rgb(21 32 30 / 0.07);
+    0 1px 2px rgb(15 23 42 / 0.05), 0 6px 16px rgb(15 23 42 / 0.06),
+    0 16px 40px rgb(15 23 42 / 0.07);
   --shadow-lift:
-    0 2px 4px rgb(21 32 30 / 0.06), 0 12px 28px rgb(21 32 30 / 0.1),
-    0 24px 56px rgb(21 32 30 / 0.08);
+    0 2px 4px rgb(15 23 42 / 0.06), 0 12px 28px rgb(15 23 42 / 0.1),
+    0 24px 56px rgb(15 23 42 / 0.08);
+  --shadow-glow-brand: 0 4px 24px rgb(232 85 78 / 0.28);
 
   /* --- Fluid type scale (modular 1.25) --- */
-  --text-display: clamp(2.75rem, 1.8rem + 4vw, 5rem);
+  --text-display: clamp(2.85rem, 1.75rem + 4.5vw, 5.25rem);
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.02em;
   --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.6rem);
@@ -82,11 +82,33 @@
 
   /* --- Easing --- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Panel: cool blue (operations dashboard only) --- */
+  --color-panel-bg: #eef2f9;
+  --color-panel-surface: #ffffff;
+  --color-panel-50: #eff6ff;
+  --color-panel-100: #dbeafe;
+  --color-panel-200: #bfdbfe;
+  --color-panel-300: #93c5fd;
+  --color-panel-400: #60a5fa;
+  --color-panel-500: #3b82f6;
+  --color-panel-600: #2563eb;
+  --color-panel-700: #1d4ed8;
+  --color-panel-800: #1e40af;
+  --color-panel-900: #1e3a8a;
+  --color-panel-muted: #64748b;
+  --color-panel-border: #e2e8f0;
+  --color-panel-ink: #0f172a;
+  --color-panel-ink-muted: #64748b;
+  --shadow-panel:
+    0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.06);
+  --shadow-panel-lg:
+    0 4px 24px rgb(15 23 42 / 0.08), 0 12px 48px rgb(15 23 42 / 0.06);
 }
 
 @theme inline {
-  /* Fonts injected by next/font in the locale layout */
-  --font-display: var(--font-newsreader);
+  /* Inter — single family for headings and body */
+  --font-display: var(--font-inter);
   --font-sans: var(--font-inter);
 
   /* shadcn/ui semantic tokens mapped onto the brand palette */
@@ -118,19 +140,19 @@
   --card-foreground: var(--color-ink-950);
   --popover: var(--color-cream-50);
   --popover-foreground: var(--color-ink-950);
-  --primary: var(--color-primary-700);
-  --primary-foreground: var(--color-cream-50);
+  --primary: var(--color-accent-600);
+  --primary-foreground: #ffffff;
   --secondary: var(--color-cream-200);
   --secondary-foreground: var(--color-ink-900);
   --muted: var(--color-cream-200);
   --muted-foreground: var(--color-ink-500);
-  --accent: var(--color-accent-400);
-  --accent-foreground: var(--color-ink-950);
-  --destructive: #b3372b;
-  --destructive-foreground: var(--color-cream-50);
+  --accent: var(--color-accent-600);
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
   --border: var(--color-cream-300);
   --input: var(--color-cream-300);
-  --ring: var(--color-primary-500);
+  --ring: var(--color-accent-500);
 }
 
 @layer base {
@@ -171,6 +193,126 @@
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-display), Georgia, serif;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
+
+  /* Avoid Tailwind v4 `text-h2` / `text-cream-50` namespace clashes on image overlays */
+  .type-h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .type-h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+
+  .site-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    mix-blend-mode: multiply;
+  }
+}
+
+/* Must NOT use `text-*` prefix — conflicts with Tailwind color utilities in v4 */
+@utility copy-on-dark {
+  color: #f8fafc;
+  text-shadow:
+    0 1px 2px rgb(15 23 42 / 0.65),
+    0 2px 20px rgb(15 23 42 / 0.45);
+}
+
+@utility copy-on-dark-muted {
+  color: rgb(226 232 240 / 0.96);
+  text-shadow: 0 1px 4px rgb(15 23 42 / 0.55);
+}
+
+@utility copy-shadow-hero {
+  text-shadow:
+    0 2px 16px rgb(15 23 42 / 0.55),
+    0 4px 32px rgb(15 23 42 / 0.35);
+}
+
+@utility glass-panel {
+  border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 1px 2px rgb(26 26 26 / 0.04),
+    0 8px 24px rgb(26 26 26 / 0.06);
+}
+
+@utility glass-panel-dark {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(26 26 26 / 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Public site — panel-aligned surfaces */
+@utility site-card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-cream-300);
+  background: var(--color-cream-50);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility site-card-lg {
+  border-radius: 1.35rem;
+  border: 1px solid var(--color-cream-300);
+  background: var(--color-cream-50);
+  box-shadow: var(--shadow-card);
+}
+
+.site-app {
+  color: var(--color-ink-950);
+  background: var(--color-cream-100);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(254 242 242 / 0.45), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(245 245 244 / 0.6), transparent);
+}
+@utility panel-card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-panel-border);
+  background: var(--color-panel-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+@utility panel-card-lg {
+  border-radius: 1.35rem;
+  border: 1px solid var(--color-panel-border);
+  background: var(--color-panel-surface);
+  box-shadow: var(--shadow-panel-lg);
+}
+
+.panel-app {
+  --panel-accent: var(--color-panel-600);
+  --panel-accent-hover: var(--color-panel-700);
+  color: var(--color-panel-ink);
+  background: var(--color-panel-bg);
+}
+
+@utility panel-input {
+  color: var(--color-panel-ink);
+  background: var(--color-panel-surface);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.panel-drawer-body input,
+.panel-drawer-body select,
+.panel-drawer-body textarea {
+  color: var(--color-panel-ink);
+  background: var(--color-panel-surface);
+}
+
+.panel-drawer-body input::placeholder,
+.panel-drawer-body textarea::placeholder {
+  color: var(--color-panel-muted);
 }

@@ -1,9 +1,11 @@
 import type { CollectionAfterChangeHook } from "payload";
 import { Resend } from "resend";
+import { decryptPiiFields } from "@/lib/crypto/pii";
 
 type NotifyOptions = {
   subject: string;
   heading: string;
+  piiFields?: readonly string[];
 };
 
 /**
@@ -11,7 +13,7 @@ type NotifyOptions = {
  * Fails silently (logged) so a mail outage never blocks a patient submission.
  */
 export const createNotifyHook =
-  ({ subject, heading }: NotifyOptions): CollectionAfterChangeHook =>
+  ({ subject, heading, piiFields = [] }: NotifyOptions): CollectionAfterChangeHook =>
   async ({ doc, operation, req }) => {
     if (operation !== "create") return doc;
 
@@ -19,18 +21,22 @@ export const createNotifyHook =
     const to = process.env.ADMIN_NOTIFICATION_EMAIL;
     if (!apiKey || !to) {
       req.payload.logger.warn(
-        "RESEND_API_KEY / ADMIN_NOTIFICATION_EMAIL not set — skipping notification email.",
+        "RESEND_API_KEY / ADMIN_NOTIFICATION_EMAIL not set, skipping notification email.",
       );
       return doc;
     }
 
+    const plain = piiFields.length
+      ? decryptPiiFields(doc as Record<string, unknown>, piiFields)
+      : doc;
+
     const rows = [
-      ["Name", `${doc.firstName ?? ""} ${doc.lastName ?? ""}`.trim()],
-      ["Phone", doc.phone],
-      ["Email", doc.email],
-      ["Country", doc.country],
-      ["Preferred date", doc.preferredDate],
-      ["Message", doc.message],
+      ["Name", `${plain.firstName ?? ""} ${plain.lastName ?? ""}`.trim()],
+      ["Phone", plain.phone],
+      ["Email", plain.email],
+      ["Country", plain.country],
+      ["Preferred date", plain.preferredDate],
+      ["Message", plain.message],
     ]
       .filter(([, v]) => Boolean(v))
       .map(

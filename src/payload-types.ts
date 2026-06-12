@@ -189,6 +189,20 @@ export interface Service {
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
+    /**
+     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     */
+    aeoSummary?: string | null;
+    /**
+     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     */
+    faqItems?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -308,12 +322,26 @@ export interface Doctor {
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
+    /**
+     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     */
+    aeoSummary?: string | null;
+    /**
+     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     */
+    faqItems?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Weekly availability templates, linked from doctor profiles.
+ * Haftalık müsaitlik şablonları, doktor profillerine bağlanır.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "team-schedule".
@@ -321,7 +349,7 @@ export interface Doctor {
 export interface TeamSchedule {
   id: number;
   /**
-   * e.g. “Dr. Rubin Topi — weekly schedule”
+   * e.g. “Dr. Rubin Topi, weekly schedule”
    */
   title: string;
   entries?:
@@ -379,6 +407,20 @@ export interface Department {
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
+    /**
+     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     */
+    aeoSummary?: string | null;
+    /**
+     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     */
+    faqItems?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -433,6 +475,20 @@ export interface BlogPost {
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
+    /**
+     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     */
+    aeoSummary?: string | null;
+    /**
+     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     */
+    faqItems?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -540,6 +596,20 @@ export interface Page {
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
+    /**
+     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     */
+    aeoSummary?: string | null;
+    /**
+     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     */
+    faqItems?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -559,7 +629,7 @@ export interface Gallery {
   createdAt: string;
 }
 /**
- * Patient data — access is logged for GDPR/KVKK compliance.
+ * Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "appointments".
@@ -573,12 +643,60 @@ export interface Appointment {
   service?: (number | null) | Service;
   preferredDate?: string | null;
   message?: string | null;
+  source?: ('web' | 'phone' | 'walk-in') | null;
+  assignedDoctor?: (number | null) | Doctor;
+  /**
+   * Internal notes, not visible to patients.
+   */
+  panelNotes?: string | null;
+  /**
+   * Planned arrival time (e.g. 09:30).
+   */
+  scheduledTime?: string | null;
+  carePhase?: ('intake' | 'pre-op' | 'operation' | 'post-op' | 'follow-up' | 'completed') | null;
+  /**
+   * Procedure / indication.
+   */
+  operationReason?: string | null;
+  /**
+   * Known allergies, KVKK protected.
+   */
+  allergies?: string | null;
+  /**
+   * Clinical notes for care team.
+   */
+  clinicalNotes?: string | null;
+  /**
+   * Results / outcome summary.
+   */
+  clinicalOutcome?: string | null;
+  /**
+   * Hastaya teklif edilen / tahsil edilecek tutar.
+   */
+  quotedPrice?: number | null;
+  /**
+   * Doktor hakediş / operasyon ücreti.
+   */
+  doctorPayout?: number | null;
+  /**
+   * Transfer, otel, tercüman vb.
+   */
+  otherCosts?: number | null;
+  currency?: ('eur' | 'usd' | 'try' | 'all') | null;
+  paymentStatus?: ('unpaid' | 'partial' | 'paid') | null;
+  leadStage?: ('inquiry' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost') | null;
+  leadPriority?: ('low' | 'normal' | 'high') | null;
+  followUpDate?: string | null;
+  /**
+   * Satış / koordinasyon notları.
+   */
+  crmNotes?: string | null;
   status: 'new' | 'confirmed' | 'cancelled';
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Patient data — access is logged for GDPR/KVKK compliance.
+ * Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "health-tourism-requests".
@@ -593,6 +711,48 @@ export interface HealthTourismRequest {
   service?: (number | null) | Service;
   preferredDate?: string | null;
   message?: string | null;
+  source?: ('web' | 'phone' | 'referral') | null;
+  assignedDoctor?: (number | null) | Doctor;
+  /**
+   * Planned travel dates (e.g. 15–20 June 2026).
+   */
+  travelWindow?: string | null;
+  needsTranslator?: boolean | null;
+  accommodationNeeded?: boolean | null;
+  /**
+   * Internal coordination notes, GDPR/KVKK protected.
+   */
+  internalNotes?: string | null;
+  /**
+   * Planned arrival time (e.g. 09:30).
+   */
+  scheduledTime?: string | null;
+  carePhase?: ('intake' | 'pre-op' | 'operation' | 'post-op' | 'follow-up' | 'completed') | null;
+  operationReason?: string | null;
+  allergies?: string | null;
+  clinicalNotes?: string | null;
+  clinicalOutcome?: string | null;
+  /**
+   * Hastaya teklif edilen / tahsil edilecek tutar.
+   */
+  quotedPrice?: number | null;
+  /**
+   * Doktor hakediş / operasyon ücreti.
+   */
+  doctorPayout?: number | null;
+  /**
+   * Transfer, otel, tercüman vb.
+   */
+  otherCosts?: number | null;
+  currency?: ('eur' | 'usd' | 'try' | 'all') | null;
+  paymentStatus?: ('unpaid' | 'partial' | 'paid') | null;
+  leadStage?: ('inquiry' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost') | null;
+  leadPriority?: ('low' | 'normal' | 'high') | null;
+  followUpDate?: string | null;
+  /**
+   * Satış / koordinasyon notları.
+   */
+  crmNotes?: string | null;
   status: 'new' | 'confirmed' | 'cancelled';
   updatedAt: string;
   createdAt: string;
@@ -625,7 +785,7 @@ export interface User {
   collection: 'users';
 }
 /**
- * Read-only access log for patient data.
+ * Hasta verisi erişim günlüğü (salt okunur).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs".
@@ -774,6 +934,14 @@ export interface ServicesSelect<T extends boolean = true> {
         metaDescription?: T;
         ogImage?: T;
         focusKeyphrase?: T;
+        aeoSummary?: T;
+        faqItems?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -799,6 +967,14 @@ export interface DoctorsSelect<T extends boolean = true> {
         metaDescription?: T;
         ogImage?: T;
         focusKeyphrase?: T;
+        aeoSummary?: T;
+        faqItems?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -821,6 +997,14 @@ export interface DepartmentsSelect<T extends boolean = true> {
         metaDescription?: T;
         ogImage?: T;
         focusKeyphrase?: T;
+        aeoSummary?: T;
+        faqItems?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -850,6 +1034,14 @@ export interface BlogPostsSelect<T extends boolean = true> {
         metaDescription?: T;
         ogImage?: T;
         focusKeyphrase?: T;
+        aeoSummary?: T;
+        faqItems?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -923,6 +1115,14 @@ export interface PagesSelect<T extends boolean = true> {
         metaDescription?: T;
         ogImage?: T;
         focusKeyphrase?: T;
+        aeoSummary?: T;
+        faqItems?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1033,6 +1233,24 @@ export interface AppointmentsSelect<T extends boolean = true> {
   service?: T;
   preferredDate?: T;
   message?: T;
+  source?: T;
+  assignedDoctor?: T;
+  panelNotes?: T;
+  scheduledTime?: T;
+  carePhase?: T;
+  operationReason?: T;
+  allergies?: T;
+  clinicalNotes?: T;
+  clinicalOutcome?: T;
+  quotedPrice?: T;
+  doctorPayout?: T;
+  otherCosts?: T;
+  currency?: T;
+  paymentStatus?: T;
+  leadStage?: T;
+  leadPriority?: T;
+  followUpDate?: T;
+  crmNotes?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1050,6 +1268,27 @@ export interface HealthTourismRequestsSelect<T extends boolean = true> {
   service?: T;
   preferredDate?: T;
   message?: T;
+  source?: T;
+  assignedDoctor?: T;
+  travelWindow?: T;
+  needsTranslator?: T;
+  accommodationNeeded?: T;
+  internalNotes?: T;
+  scheduledTime?: T;
+  carePhase?: T;
+  operationReason?: T;
+  allergies?: T;
+  clinicalNotes?: T;
+  clinicalOutcome?: T;
+  quotedPrice?: T;
+  doctorPayout?: T;
+  otherCosts?: T;
+  currency?: T;
+  paymentStatus?: T;
+  leadStage?: T;
+  leadPriority?: T;
+  followUpDate?: T;
+  crmNotes?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1153,6 +1392,16 @@ export interface Setting {
     weekdays?: string | null;
     saturday?: string | null;
   };
+  /**
+   * GA4, GTM, Meta Pixel ve Google Ads kimlikleri. API anahtarları .env dosyasında tutulur.
+   */
+  analytics?: {
+    ga4MeasurementId?: string | null;
+    gtmContainerId?: string | null;
+    googleAdsCustomerId?: string | null;
+    metaPixelId?: string | null;
+    searchConsoleProperty?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1182,6 +1431,15 @@ export interface SettingsSelect<T extends boolean = true> {
     | {
         weekdays?: T;
         saturday?: T;
+      };
+  analytics?:
+    | T
+    | {
+        ga4MeasurementId?: T;
+        gtmContainerId?: T;
+        googleAdsCustomerId?: T;
+        metaPixelId?: T;
+        searchConsoleProperty?: T;
       };
   updatedAt?: T;
   createdAt?: T;

@@ -1,5 +1,5 @@
 /**
- * Seed script — cleaned content migrated from seewell.com.al (client-owned).
+ * Seed script, cleaned content migrated from seewell.com.al (client-owned).
  * Spelling/grammar fixed ("previlige"→"privilege", "Tehnology"→"Technology",
  * "boy socket"→"bone socket"), single language (English), no guarantee claims.
  *
@@ -86,7 +86,7 @@ const services: ServiceSeed[] = [
     slug: "glaucoma-treatment",
     category: "surgery",
     excerpt:
-      "Early diagnosis and personalised treatment of glaucoma — from eye drops and laser therapy to surgical options.",
+      "Early diagnosis and personalised treatment of glaucoma, from eye drops and laser therapy to surgical options.",
     content: [
       "Glaucoma is a group of eye conditions that damage the optic nerve, often linked to elevated eye pressure. Because vision loss from glaucoma is irreversible, early diagnosis is essential.",
       "Treatment is personalised to each patient and may include medicated eye drops, laser therapy, or surgery to lower eye pressure and protect your remaining vision.",
@@ -145,7 +145,7 @@ const services: ServiceSeed[] = [
     slug: "excimer-laser",
     category: "surgery",
     excerpt:
-      "Laser vision correction for short-sightedness, long-sightedness and astigmatism — reduce your dependence on glasses.",
+      "Laser vision correction for short-sightedness, long-sightedness and astigmatism, reduce your dependence on glasses.",
     content: [
       "Excimer laser surgery reshapes the cornea to correct refractive errors such as myopia (short-sightedness), hyperopia (long-sightedness) and astigmatism.",
       "A detailed pre-operative examination determines whether your eyes are suitable for laser correction and which technique fits your needs best.",
@@ -240,7 +240,7 @@ const services: ServiceSeed[] = [
     excerpt:
       "Evaluation and surgical management of tumours of the orbit (the bone socket of the eye).",
     content: [
-      "Oculofacial plastic surgery deals with the management of deformities and abnormalities of the eyelids, the lacrimal (tear) system, the orbit — the bone socket of the eye — and the adjacent facial structures.",
+      "Oculofacial plastic surgery deals with the management of deformities and abnormalities of the eyelids, the lacrimal (tear) system, the orbit, the bone socket of the eye, and the adjacent facial structures.",
       "Orbital tumours require careful imaging, diagnosis and a surgical plan tailored to the location and nature of the lesion.",
     ],
     order: 16,
@@ -272,10 +272,10 @@ const services: ServiceSeed[] = [
     slug: "oculofacial-aesthetics",
     category: "oculofacial",
     excerpt:
-      "Face and eye aesthetics by specialists — invasive and non-invasive procedures, anti-aging and skin treatments.",
+      "Face and eye aesthetics by specialists, invasive and non-invasive procedures, anti-aging and skin treatments.",
     content: [
       "Oculofacial plastic surgery (also known as ophthalmic plastic and reconstructive surgery) is a specialised field of ophthalmology that manages conditions of the eyelids, tear system, orbit and adjacent facial structures.",
-      "Our clinic offers invasive and non-invasive facial aesthetic procedures, anti-aging and preventative treatments, and post-operative care — designed to keep skin healthier and more radiant while always protecting eye health first.",
+      "Our clinic offers invasive and non-invasive facial aesthetic procedures, anti-aging and preventative treatments, and post-operative care, designed to keep skin healthier and more radiant while always protecting eye health first.",
     ],
     order: 19,
   },
@@ -285,7 +285,7 @@ const doctors = [
   {
     name: "Dr. Rubin Topi",
     slug: "dr-rubin-topi",
-    title: "Ophthalmologist — Chief Physician",
+    title: "Ophthalmologist, Chief Physician",
     specialty: "General ophthalmology, cataract & anterior segment surgery",
     order: 1,
     bio: [
@@ -293,7 +293,7 @@ const doctors = [
       "Dr. Topi accepts patients for examination from Monday through Saturday.",
     ],
     schedule: {
-      title: "Dr. Rubin Topi — weekly schedule",
+      title: "Dr. Rubin Topi, weekly schedule",
       entries: [
         { day: "monday" as const, from: "09:00", to: "19:30" },
         { day: "tuesday" as const, from: "09:00", to: "19:30" },
@@ -416,15 +416,18 @@ const run = async () => {
         order: d.order,
         ...(scheduleId ? { schedule: scheduleId } : {}),
         seo: {
-          metaTitle: `${d.name} — See Well Eye Clinic, Tirana`,
+          metaTitle: `${d.name} | See Well Eye Clinic, Tirana`,
         },
       },
     });
     console.log(`+ Doctor created: ${d.slug}`);
   }
 
+  const { seedStage4 } = await import("./stage4");
+  await seedStage4(payload);
+
   console.log(
-    "Seed complete. NOTE: photos were not seeded — upload high-resolution photos via Media and link them to doctors/services.",
+    "Seed complete. NOTE: photos were not seeded, upload high-resolution photos via Media and link them to doctors/services.",
   );
   process.exit(0);
 };
@@ -437,3 +440,5 @@ try {
   console.error(err);
   process.exit(1);
 }
+
+export {};

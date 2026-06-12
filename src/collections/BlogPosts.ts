@@ -1,12 +1,17 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
 import { seoField, slugField } from "@/fields/seo";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 export const BlogPosts: CollectionConfig = {
   slug: "blog-posts",
+  labels: {
+    singular: "Blog yazısı",
+    plural: "Blog yazıları",
+  },
   admin: {
     useAsTitle: "title",
-    group: "Content",
+    group: CMS_GROUPS.content,
     defaultColumns: ["title", "category", "publishedAt", "_status"],
   },
   versions: { drafts: true },

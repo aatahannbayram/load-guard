@@ -3,38 +3,558 @@
     "brand": "See Well",
     "tagline": "Klinikë Sysh & Kirurgji Okuloplastike",
     "bookAppointment": "Rezervo një Takim",
+    "bookShort": "Rezervo",
     "ourServices": "Shërbimet Tona",
     "learnMore": "Mëso më shumë",
     "trustLine": "13+ vite përvojë · Ekip specialistësh turq · Blloku, Tiranë"
   },
   "nav": {
     "home": "Kreu",
-    "about": "Rreth Nesh",
+    "about": "Rreth",
     "services": "Shërbimet",
     "doctors": "Mjekët",
     "healthTourism": "Turizmi Shëndetësor",
     "blog": "Blog",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "openMenu": "Hap menunë",
+    "closeMenu": "Mbyll menunë",
+    "mobileMenu": "Menu kryesore"
   },
   "hero": {
     "titleStart": "Shihe botën",
     "titleAccent": "qartë",
     "titleEnd": "sërish.",
-    "subtitle": "Kujdes i avancuar për sytë dhe kirurgji okuloplastike në zemër të Tiranës — nga një ekip me përvojë specialistësh turq dhe shqiptarë."
+    "subtitle": "Kujdes i avancuar për sytë dhe kirurgji okuloplastike në zemër të Tiranës, nga një ekip me përvojë specialistësh turq dhe shqiptarë."
+  },
+  "home": {
+    "metaTitle": "See Well | Klinikë Sysh & Kirurgji Okuloplastike në Tiranë",
+    "metaDescription": "Kujdes i avancuar për sytë, kirurgji syri dhe estetikë okuloplastike në Tiranë, Shqipëri. 13+ vite përvojë me ekip specialistësh turq.",
+    "photoPlaceholder": "Zëvendëso me foto klinike me rezolucion të lartë",
+    "stats": {
+      "years": "Vite përvojë",
+      "yearsValue": "13+",
+      "yearsHint": "Kujdes i besueshëm i syve në Tiranë që nga 2011",
+      "services": "Trajtime & procedura",
+      "servicesHint": "Nga ekzaminimet te kirurgjia dhe estetika",
+      "specialists": "Anëtarë ekipi specialist",
+      "specialistsHint": "Ekspertë turq dhe shqiptarë oftalmologjikë",
+      "countries": "Vende nga vijnë pacientët",
+      "countriesValue": "20+",
+      "countriesHint": "Pacientë ndërkombëtarë të koordinuar çdo vit"
+    },
+    "services": {
+      "eyebrow": "Çfarë trajtojmë",
+      "title": "Kujdes i plotë për sytë,",
+      "titleAccent": "një klinikë e besuar.",
+      "subtitle": "Nga ekzaminimet rutinë deri te kirurgjia e avancuar dhe estetika okulofaciale, me teknologji moderne dhe ekip specialistësh turq.",
+      "viewAll": "Shiko të gjitha shërbimet",
+      "categoryCounts": "{examination} ekzaminime · {surgery} kirurgji · {oculofacial} trajtime estetike",
+      "categories": {
+        "examination": "Ekzaminime & Teste",
+        "surgery": "Kirurgji Syri",
+        "oculofacial": "Okulofaciale & Estetikë"
+      }
+    },
+    "doctors": {
+      "eyebrow": "Ekipi ynë",
+      "title": "Specialistë që",
+      "titleAccent": "shohin detajin.",
+      "subtitle": "Nën drejtimin e Dr. Rubin Topi, ekipi ynë turk dhe shqiptar mbulon çdo fazë të kujdesit tuaj.",
+      "viewAll": "Njihuni me ekipin",
+      "viewProfile": "Shiko profilin"
+    },
+    "testimonials": {
+      "eyebrow": "Histori pacientësh",
+      "title": "Të besuar në Tiranë dhe",
+      "titleAccent": "më gjerë.",
+      "ratingValue": "4.9",
+      "ratingSuffix": "/ 5",
+      "ratingSummary": "Pacientët vlerësojnë komunikimin e qartë, ambientin modern dhe ndjekjen e kujdesshme.",
+      "viewAll": "Rezervo konsultë",
+      "carouselLabel": "Komente pacientësh",
+      "items": [
+        {
+          "quote": "Profesionalizëm që nga telefonata e parë deri në kontrollin pasues. Ekipi shpjegoi çdo hap të procedurës së kataraktit qartë.",
+          "author": "Pacient nga Tirana",
+          "detail": "Kirurgji katarakti · 2024"
+        },
+        {
+          "quote": "Udha nga jashtë për konsultë. Klinika është moderne, e organizuar, dhe stafi më bëri të ndihesha rehat gjatë gjithë procesit.",
+          "author": "Pacient ndërkombëtar",
+          "detail": "Turizëm shëndetësor · 2024"
+        },
+        {
+          "quote": "Dr. Topi dhe ekipi ishin të kujdesshëm dhe të hollësishëm. Vlerësova udhëzimin e sinqertë pa asnjë presion.",
+          "author": "Pacient nga Shqipëria",
+          "detail": "Ekzaminim syri · 2025"
+        }
+      ]
+    },
+    "healthTourism": {
+      "badge": "Pacientë ndërkombëtarë",
+      "title": "Po udhëtoni në Shqipëri për kujdesin e syve?",
+      "subtitle": "Koordinojmë konsultat, planifikimin e trajtimit dhe ndjekjen për pacientët që vizitojnë Tiranën, me staf që flet anglisht dhe vendodhje qendrore në Blloku.",
+      "cta": "Kontaktoni ekipin tonë"
+    },
+    "location": {
+      "eyebrow": "Na vizitoni",
+      "title": "Në zemër të Bllokut",
+      "subtitle": "Lehtësisht e arritshme në këmbë nga qendra e Tiranës, pranë Cioccolatitaliani në rrugën Ibrahim Rugova.",
+      "directions": "Hap në Google Maps",
+      "bloku": "Blloku · Tiranë"
+    },
+    "video": {
+      "eyebrow": "Brenda See Well",
+      "title": "Një vështrim në klinikën dhe kujdesin tonë",
+      "subtitle": "Shihni dhomat e ekzaminimit, ekipin specialist dhe ambientin modern e të qetë që pacientët përjetojnë në qendër të Tiranës.",
+      "play": "Shiko videon e klinikës",
+      "posterAlt": "Parashikim video, Klinika See Well, ekzaminim dhe kujdes pacientësh në Tiranë"
+    },
+    "galleryStrip": {
+      "ariaLabel": "Galeria e klinikës",
+      "photos": [
+        { "alt": "Ekzaminim syri i pacientit në See Well" },
+        { "alt": "Sallë moderne ekzaminimi oftalmologjik" },
+        { "alt": "Ekipi specialist mjekësor See Well" }
+      ]
+    },
+    "storyParallax": {
+      "slides": [
+        {
+          "subheading": "Ekspertizë",
+          "heading": "Kujdes i kujdesshëm",
+          "headingAccent": "për çdo sy.",
+          "contentTitle": "Oftalmologji e besuar në Tiranë që nga 2011",
+          "contentP1": "Nën drejtimin e Dr. Rubin Topi, ekipi ynë turk dhe shqiptar menaxhon udhëtimin tuaj të plotë, nga ekzaminimet te kirurgjia e kataraktit, glaukomit dhe refraktive nën një çati.",
+          "contentP2": "Shpjegime të qarta, udhëzim i sinqertë dhe vendime pa presion, tre gjërat që pacientët tanë përmendin më shpesh.",
+          "cta": "Eksploro shërbimet"
+        },
+        {
+          "subheading": "Teknologji",
+          "heading": "Diagnostikë moderne,",
+          "headingAccent": "kirurgji e sigurt.",
+          "contentTitle": "Pajisje të përditësuara dhe protokolle të bazuara në prova",
+          "contentP1": "Lazeri excimer, imazheria e avancuar dhe infrastruktura e sallës operative mbështesin precizionin dhe sigurinë nga diagnostikimi deri te operacioni.",
+          "contentP2": "Plani juaj personalizohet, nuk rekomandojmë procedura që nuk ju nevojiten, dhe kujdesi që ju nevojitet ofrohet në mënyrë transparente dhe në kohë.",
+          "cta": "Rezervo konsultë"
+        },
+        {
+          "subheading": "Ndërkombëtar",
+          "heading": "Mbështetje e dedikuar",
+          "headingAccent": "për pacientë globalë.",
+          "contentTitle": "Koordinimi i turizmit shëndetësor",
+          "contentP1": "Për pacientët që udhëtojnë nga jashtë: staf që flet anglisht, planifikim udhëtimi, orar trajtimi dhe mbështetje pas-operacionale nga klinika jonë në Blloku.",
+          "contentP2": "Koordinojmë pacientë nga më shumë se 20 vende çdo vit, nga mesazhi i parë deri te ndjekja pas daljes.",
+          "cta": "Turizmi shëndetësor"
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "Procesi",
+      "title": "Nga mesazhi i parë te ndjekja",
+      "subtitle": "Nga kërkesa për takim te konsulta dhe mbështetja pas trajtimit, jemi me ju në çdo hap.",
+      "steps": [
+        {
+          "title": "Ndani nevojat tuaja",
+          "description": "Na tregoni interesin për trajtim, datat e udhëtimit dhe përmbledhjen mjekësore, koordinatorët tanë përgjigjen shpejt."
+        },
+        {
+          "title": "Planifikoni vizitën",
+          "description": "Planifikojmë konsultën dhe ekzaminimin; përgatisim së bashku dokumentet para udhëtimit."
+        },
+        {
+          "title": "Trajtim në Tiranë",
+          "description": "Ekipi ynë specialist turk–shqiptar dhe pajisjet moderne diagnostikuese ofrojnë kujdesin tuaj në See Well."
+        },
+        {
+          "title": "Ndjekje e koordinuar",
+          "description": "Udhëzime pas daljes dhe koordinim me objekte partnere kur nevojitet për të përfunduar udhëtimin tuaj."
+        }
+      ]
+    },
+    "healthTourismProcess": {
+      "eyebrow": "Turizmi shëndetësor",
+      "title": "Procesi i turizmit shëndetësor",
+      "subtitle": "Nga ekzaminimi në Tiranë deri te mendimi i dytë në Turqi dhe plani personal i trajtimit, jemi pranë jush në çdo hap.",
+      "cta": "Mësoni për turizmin shëndetësor",
+      "imageAlt": "Imazheri diagnostike HUVITZ në See Well",
+      "imageCaption": "Diagnostikimi i detajuar dhe plani i trajtimit janë baza e paketës suaj të turizmit shëndetësor.",
+      "steps": [
+        {
+          "title": "Ekzaminimi i syve në See Well",
+          "description": "Pacientët tanë ekzaminohen nga Dr. Topi me teste të plota të shikimit dhe diagnostikimin e nevojshëm."
+        },
+        {
+          "title": "Mendimi i dytë nga mjekët turq",
+          "description": "Gjetjet ndahen me specialistët partner në Turqi për një mendim të dytë sipas standardeve ndërkombëtare."
+        },
+        {
+          "title": "Përcaktimi i trajtimit dhe oferta",
+          "description": "Pas konfirmimit të diagnozës dhe metodës më të mirë të trajtimit, përgatitet një paketë e detajuar turizmi shëndetësor dhe ndahet me pacientin."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "Pyetje të shpeshta",
+      "title": "Pyetje të bëra shpesh",
+      "subtitle": "Pyetjet më të zakonshme për takimet, trajtimin dhe udhëtimin e pacientëve ndërkombëtarë.",
+      "items": [
+        {
+          "question": "Si mund të rezervoj një takim?",
+          "answer": "Plotësoni formularin e kontaktit ose telefononi +355 42 337777. Ekipi ynë do t'ju kontaktojë për një orar të përshtatshëm."
+        },
+        {
+          "question": "Çfarë ndodh në ekzaminimin e parë?",
+          "answer": "Marrim historinë e shëndetit të syve, matim mprehtësinë vizuale dhe kryejmë testet diagnostikuese të nevojshme. Rezultatet shpjegohen qartë dhe opsionet e trajtimit shqyrtohen së bashku."
+        },
+        {
+          "question": "A mbështetni pacientë ndërkombëtarë?",
+          "answer": "Po. Ofrojmë komunikim në anglisht, planifikim udhëtimi, orar trajtimi dhe koordinim ndjekjeje pas-operacionale."
+        },
+        {
+          "question": "Në cilat gjuhë shërbeni?",
+          "answer": "Turqisht, shqip dhe anglisht. Ekipi ynë punon rregullisht me pacientë ndërkombëtarë."
+        },
+        {
+          "question": "Çfarë rreth sigurimeve dhe pagesave?",
+          "answer": "Gjatë konsultës, plani i trajtimit dhe opsionet e pagesës ndahen në mënyrë transparente. Na kontaktoni para vizitës për detaje."
+        }
+      ]
+    }
+  },
+  "pages": {
+    "services": {
+      "metaTitle": "Shërbimet e Kujdesit për Sy",
+      "metaDescription": "Ekzaminime, kirurgji syri dhe trajtime okulofaciale në Klinikën See Well në Tiranë, Shqipëri.",
+      "title": "Shërbimet tona",
+      "subtitle": "Oftalmologji dhe kujdes okuloplastik i plotë, nga diagnostikimi te kirurgjia dhe estetika.",
+      "back": "Të gjitha shërbimet",
+      "ctaTitle": "Gati për të rezervuar një konsultë?",
+      "ctaSubtitle": "Na kontaktoni për të planifikuar një takim me ekipin tonë specialist.",
+      "procedureCaption": "Procedura dhe teknologji në See Well | ilustrim i ambientit klinik"
+    },
+    "doctors": {
+      "metaTitle": "Mjekët & Ekipi Ynë",
+      "metaDescription": "Njihuni me oftalmologët dhe specialistët e Klinikës See Well në Tiranë.",
+      "title": "Mjekët & ekipi",
+      "subtitle": "Specialistë me përvojë në kirurgji syri, diagnostikim dhe koordinim pacientësh.",
+      "back": "Të gjithë anëtarët e ekipit",
+      "schedule": "Orari javor"
+    },
+    "healthTourismVisual": {
+      "gallery": {
+        "eyebrow": "Klinika juaj e destinacionit",
+        "title": "Ambiente moderne në qendër të Tiranës",
+        "tirana": "Klinika See Well | salla ekzaminimi",
+        "partner": "Objekt partner kirurgjikal, kujdes i koordinuar",
+        "journey": "Mbështetje për udhëtimin e pacientëve ndërkombëtarë",
+        "exterior": "Vendndodhja qendrore Blloku, Tiranë"
+      },
+      "process": {
+        "eyebrow": "Si funksionon",
+        "title": "Nga mesazhi i parë te ndjekja"
+      },
+      "steps": [
+        {
+          "title": "Ndani nevojat tuaja",
+          "description": "Na tregoni interesin për trajtim, datat e udhëtimit dhe përmbledhjen mjekësore, koordinatorët përgjigjen në anglisht."
+        },
+        {
+          "title": "Planifikoni vizitën",
+          "description": "Planifikojmë konsultat, shpjegojmë afatet dhe ju ndihmojmë të përgatitni dokumentet para udhëtimit."
+        },
+        {
+          "title": "Trajtimi në Tiranë",
+          "description": "Ekzaminime dhe procedura në See Well me ekipin tonë turk–shqiptar dhe teknologji moderne diagnostike."
+        },
+        {
+          "title": "Ndjekje e koordinuar",
+          "description": "Udhëzime pas vizitës dhe komunikim, përfshirë koordinimin me objekte partnere kur nevojitet."
+        }
+      ],
+      "reasons": {
+        "eyebrow": "Pse Shqipëria",
+        "title": "Kujdes syri me cilësi, udhëtim i arritshëm",
+        "badge": "Pacientë ndërkombëtarë"
+      },
+      "reasonsList": [
+        {
+          "title": "Vendndodhje qendrore në Tiranë",
+          "description": "See Well është në Blloku, e arritshme me këmbë, e lidhur mirë dhe afër Aeroportit Ndërkombëtar të Tiranës."
+        },
+        {
+          "title": "Ekip specialist me përvojë",
+          "description": "13+ vjet oftalmologji me kirurgë turq dhe koordinatorë anglishtfolës për pacientë ndërkombëtarë."
+        },
+        {
+          "title": "Rrugë kirurgjikale të koordinuara",
+          "description": "Rastet komplekse planifikohen me objekte partnere; konsultat dhe ndjekja mbeten në See Well."
+        }
+      ],
+      "locationNote": "Rruga Ibrahim Rugova, Blloku (pranë Cioccolatitaliani), 1019 Tiranë, Shqipëri",
+      "cta": "Rezervoni një konsultë"
+    },
+    "contactVisual": {
+      "map": {
+        "eyebrow": "Na gjeni",
+        "title": "Blloku qendror, lehtësisht i arritshëm",
+        "subtitle": "See Well ndodhet në rrugën Ibrahim Rugova, pranë Cioccolatitaliani, vetëm disa minuta në këmbë nga qendra e Tiranës.",
+        "iframeTitle": "Vendndodhja e Klinikës See Well në Google Maps",
+        "openMaps": "Hap udhëzimet në Google Maps"
+      },
+      "hours": {
+        "title": "Orari i punës"
+      },
+      "contact": {
+        "title": "Kontakt"
+      },
+      "photos": {
+        "exteriorAlt": "Fasada e Klinikës See Well në Blloku, Tiranë",
+        "interiorAlt": "Recepsioni dhe zona e pritjes së klinikës See Well",
+        "examAlt": "Dhoma e ekzaminimit të syve në klinikën See Well"
+      }
+    },
+    "blog": {
+      "metaTitle": "Blog",
+      "metaDescription": "Artikuj për shëndetin e syve, udhëzues trajtimesh dhe lajme nga See Well në Tiranë.",
+      "title": "Blog & artikuj",
+      "subtitle": "Udhëzues praktikë për shëndetin e syve, trajtimet dhe vizitën në klinikën tonë në Tiranë.",
+      "back": "Të gjithë artikujt",
+      "readArticle": "Lexo artikullin",
+      "empty": "Ende nuk ka artikuj të publikuar.",
+      "categories": {
+        "eye-health": "Shëndeti i Syve",
+        "treatments": "Trajtime",
+        "aesthetics": "Estetikë",
+        "health-tourism": "Turizmi Shëndetësor",
+        "news": "Lajme Klinike"
+      }
+    },
+    "departments": {
+      "metaTitle": "Departamentet",
+      "metaDescription": "Departamentet e ekzaminimit, kirurgjisë dhe okulofaciale në Klinikën See Well.",
+      "title": "Departamentet",
+      "subtitle": "Njësi të specializuara që mbulojnë diagnostikimin, kirurgjinë e syrit dhe estetikën okulofaciale.",
+      "relatedServices": "Shërbime të lidhura"
+    },
+    "detail": {
+      "ctaTitle": "Gati për takim?",
+      "ctaSubtitle": "Dërgoni një kërkesë dhe ekipi ynë do ta konfirmojë takimin.",
+      "relatedServices": "Shërbime të lidhura",
+      "relatedDoctors": "Më shumë specialistë",
+      "relatedPosts": "Artikuj të lidhur",
+      "readMore": "Lexo më shumë"
+    }
+  },
+  "forms": {
+    "appointment": {
+      "title": "Kërko një takim",
+      "subtitle": "Plotësoni të dhënat tuaja dhe ekipi ynë do t'ju kontaktojë për të konfirmuar një orar.",
+      "firstName": "Emri",
+      "lastName": "Mbiemri",
+      "phone": "Telefoni",
+      "email": "Email (opsional)",
+      "service": "Shërbimi i interesit",
+      "servicePlaceholder": "Zgjidhni një shërbim (opsional)",
+      "preferredDate": "Data e preferuar",
+      "message": "Mesazhi",
+      "messagePlaceholder": "Na tregoni për simptomat ose pyetjet tuaja…",
+      "privacyNote": "Informacioni juaj ruhet në mënyrë të sigurt dhe përdoret vetëm për t'iu përgjigjur kërkesës suaj.",
+      "privacyConsent": "Pranoj përpunimin e të dhënave të mia personale sipas",
+      "privacyLink": "Politikës së Privatësisë",
+      "submit": "Dërgo kërkesën",
+      "submitting": "Duke dërguar…",
+      "stepContact": "Të dhënat e kontaktit",
+      "stepDetails": "Detajet e takimit",
+      "stepConfirm": "Rishikim & dërgim",
+      "stepOf": "Hapi {current} / {total}",
+      "next": "Vazhdo",
+      "back": "Kthehu",
+      "sidebarTitle": "Pse See Well?",
+      "sidebar1": "Ekip oftalmologjik specialist turk dhe shqiptar",
+      "sidebar2": "Vendndodhje qendrore Blloku, Tiranë",
+      "sidebar3": "Komunikim i qartë, udhëzim pa presion",
+      "callUs": "Na telefononi tani",
+      "responseTime": "Zakonisht përgjigjemi brenda një dite pune.",
+      "success": "Faleminderit, e morëm kërkesën tuaj dhe do t'ju kontaktojmë së shpejti.",
+      "error": "Diçka shkoi keq. Provoni përsëri ose na telefononi direkt.",
+      "rateLimit": "Shumë kërkesa. Ju lutemi prisni disa minuta dhe provoni përsëri.",
+      "errors": {
+        "firstName": "Ju lutemi shkruani emrin.",
+        "lastName": "Ju lutemi shkruani mbiemrin.",
+        "phone": "Ju lutemi shkruani një numër telefoni të vlefshëm.",
+        "email": "Ju lutemi shkruani një email të vlefshëm.",
+        "country": "Ju lutemi shkruani vendin tuaj.",
+        "service": "Ju lutemi zgjidhni një shërbim të vlefshëm.",
+        "preferredDate": "Ju lutemi shkruani një datë të vlefshme.",
+        "message": "Mesazhi është shumë i gjatë.",
+        "privacyConsent": "Duhet të pranoni politikën e privatësisë për të vazhduar."
+      }
+    },
+    "healthTourism": {
+      "title": "Kërkesë për pacientë ndërkombëtarë",
+      "subtitle": "Na tregoni planet e udhëtimit dhe nevojat tuaja, koordinatorët tanë do t'ju përgjigjen me hapat e ardhshëm.",
+      "firstName": "Emri",
+      "lastName": "Mbiemri",
+      "country": "Vendi i banimit",
+      "phone": "Telefoni / WhatsApp",
+      "email": "Email (opsional)",
+      "service": "Trajtimi i interesit",
+      "servicePlaceholder": "Zgjidhni një shërbim (opsional)",
+      "preferredDate": "Data e preferuar e vizitës",
+      "message": "Mesazhi",
+      "messagePlaceholder": "Datat e udhëtimit, historiku mjekësor ose pyetjet tuaja…",
+      "privacyNote": "Informacioni juaj ruhet në mënyrë të sigurt dhe përdoret vetëm për koordinimin e kujdesit tuaj.",
+      "privacyConsent": "Pranoj përpunimin e të dhënave të mia personale sipas",
+      "privacyLink": "Politikës së Privatësisë",
+      "submit": "Dërgo kërkesën",
+      "submitting": "Duke dërguar…",
+      "success": "Faleminderit, ekipi ynë për pacientë ndërkombëtarë do t'ju kontaktojë së shpejti.",
+      "error": "Diçka shkoi keq. Provoni përsëri ose na shkruani në info@seewell.com.al.",
+      "rateLimit": "Shumë kërkesa. Ju lutemi prisni disa minuta dhe provoni përsëri.",
+      "errors": {
+        "firstName": "Ju lutemi shkruani emrin.",
+        "lastName": "Ju lutemi shkruani mbiemrin.",
+        "phone": "Ju lutemi shkruani një numër telefoni të vlefshëm.",
+        "email": "Ju lutemi shkruani një email të vlefshëm.",
+        "country": "Ju lutemi shkruani vendin tuaj.",
+        "service": "Ju lutemi zgjidhni një shërbim të vlefshëm.",
+        "preferredDate": "Ju lutemi shkruani një datë të vlefshme.",
+        "message": "Mesazhi është shumë i gjatë.",
+        "privacyConsent": "Duhet të pranoni politikën e privatësisë për të vazhduar."
+      }
+    }
+  },
+  "a11y": {
+    "skipToContent": "Kalo te përmbajtja kryesore",
+    "mainNav": "Navigimi kryesor",
+    "breadcrumb": "Rruga e faqes",
+    "clinicStory": "Historia e klinikës"
   },
   "footer": {
     "address": "Rruga Ibrahim Rugova, Bllok (pranë Cioccolatitaliani), 1019 Tiranë, Shqipëri",
     "phone": "+355 42 337777",
     "mobile": "+355 67 600 8778",
     "email": "info@seewell.com.al",
+    "hoursTitle": "Orari",
     "hoursWeekdays": "E hënë – E premte: 09:00 – 19:30",
     "hoursSaturday": "E shtunë: 09:00 – 15:00",
-    "rights": "Të gjitha të drejtat e rezervuara."
+    "rights": "Të gjitha të drejtat e rezervuara.",
+    "disclaimer": "Informacioni në këtë faqe nuk zëvendëson konsultën mjekësore.",
+    "socialFacebook": "Facebook",
+    "socialInstagram": "Instagram"
   },
   "languageSwitcher": {
     "label": "Gjuha",
     "en": "English",
     "sq": "Shqip",
     "tr": "Türkçe"
+  },
+  "panel": {
+    "login": {
+      "metaTitle": "See Well | Hyrje në panel",
+      "metaDescription": "Hyrje e sigurt në panelin operativ të Klinikës See Well.",
+      "eyebrow": "Panel menaxhimi klinik",
+      "heroTitle": "Menaxhoni operacionet See Well nga një qendër",
+      "heroSubtitle": "Takime, kërkesa turizmi shëndetësor, regjistrat e pacientëve dhe financa me akses të sigurt korporativ.",
+      "features": {
+        "appointments": {
+          "title": "Takime & ndjekje kërkesash",
+          "text": "Formularët web dhe regjistrimet telefonike në një ekran."
+        },
+        "operations": {
+          "title": "Përmbledhje operacionesh",
+          "text": "Kapaciteti i mjekëve dhe rrjedha ditore e klinikës."
+        },
+        "assistant": {
+          "title": "Asistent klinik AI",
+          "text": "Drafte përgjigjesh të shpejta dhe sugjerime raportesh."
+        }
+      },
+      "title": "Hyrje në panel",
+      "subtitle": "Hyni me llogarinë e klinikës, administrator ose recepsion.",
+      "email": "Email",
+      "password": "Fjalëkalimi",
+      "emailPlaceholder": "shembull@seewell.com.al",
+      "rememberMe": "Më mbaj mend",
+      "rememberHintDefault": "Sesioni mbaron pas rreth 12 orësh.",
+      "rememberHintExtended": "Qëndroni të kyçur në këtë pajisje për kohëzgjatjen e zgjedhur.",
+      "sessionDuration": "Kohëzgjatja e sesionit",
+      "sessionDurationOptions": {
+        "1d": "1 ditë",
+        "7d": "7 ditë",
+        "30d": "30 ditë"
+      },
+      "submit": "Hyr në panel",
+      "submitting": "Duke u kyçur…",
+      "cmsPrompt": "Keni nevojë për CMS?",
+      "cmsLink": "Payload admin",
+      "copyright": "© {year} See Well Eye Clinic",
+      "copyrightMobile": "© {year} See Well Eye Clinic · Tiranë",
+      "errors": {
+        "missingCredentials": "Email dhe fjalëkalimi janë të detyrueshëm.",
+        "noPanelAccess": "Llogaria juaj nuk ka akses në panel.",
+        "invalidCredentials": "Email ose fjalëkalim i gabuar.",
+        "rateLimited": "Shumë përpjekje hyrjeje. Ju lutemi prisni disa minuta."
+      }
+    },
+    "nav": {
+      "general": "Të përgjithshme",
+      "content": "Përmbajtje",
+      "tools": "Mjete",
+      "dashboard": "Paneli",
+      "booking": "Qendra e takimeve",
+      "leads": "Lead CRM",
+      "operations": "Operacionet",
+      "appointments": "Takimet",
+      "healthTourism": "Turizmi shëndetësor",
+      "requests": "Kërkesat",
+      "patients": "Lista e pacientëve",
+      "revenue": "Të ardhurat",
+      "doctors": "Mjekët",
+      "blog": "Blog",
+      "cms": "CMS",
+      "ai": "Mjetet AI",
+      "seo": "SEO & AEO",
+      "analytics": "Analitika web",
+      "settings": "Cilësimet",
+      "pendingBadge": "{count} kërkesa në pritje të miratimit"
+    },
+    "shell": {
+      "panel": "Panel",
+      "clinicManagement": "Menaxhimi klinik",
+      "mobileTitle": "See Well Panel",
+      "logout": "Dil",
+      "openMenu": "Hap menunë",
+      "closeMenu": "Mbyll menunë",
+      "welcome": "Mirë se vini, {name}",
+      "roles": {
+        "admin": "Administrator",
+        "reception": "Recepsion",
+        "editor": "Editor"
+      }
+    },
+    "analytics": {
+      "previewBanner": "Shfaqen të dhëna shembull trafiku. Lidhni GA4 te Cilësimet për analitikë live."
+    }
+  },
+  "chatbot": {
+    "open": "Pyet See Well",
+    "title": "Asistenti See Well",
+    "subtitle": "Informacion klinike dhe udhëzime për takim",
+    "close": "Mbyll bisedën",
+    "disclaimer": "Ky asistent nuk jep diagnozë mjekësore. Në urgjencë, telefononi shërbimet e urgjencës.",
+    "welcome": "Përshëndetje, mund t'ju ndihmoj me shërbimet, orarin dhe si të rezervoni takim.",
+    "placeholder": "Shkruani pyetjen tuaj…",
+    "send": "Dërgo mesazhin",
+    "footer": "Keni nevojë për konsultë?",
+    "bookLink": "Kërko takim",
+    "quickAppointment": "Rezervo takim",
+    "quickServices": "Shërbimet tona",
+    "quickServicesPrompt": "Çfarë shërbimesh oftalmologjike ofroni?",
+    "quickTourism": "Turizmi shëndetësor",
+    "quickTourismPrompt": "Jam pacient ndërkombëtar, si funksionon turizmi shëndetësor?",
+    "error": "Na vjen keq, diçka shkoi keq. Ju lutemi telefononi +355 42 337777.",
+    "rateLimit": "Shumë mesazhe, prisni pak ose na telefononi direkt."
   }
 }

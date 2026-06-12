@@ -1,12 +1,14 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
+import { CMS_GROUPS } from "@/lib/cms-admin";
 
 export const TeamSchedule: CollectionConfig = {
   slug: "team-schedule",
+  labels: { singular: "Ekip programı", plural: "Ekip programları" },
   admin: {
     useAsTitle: "title",
-    group: "Content",
-    description: "Weekly availability templates, linked from doctor profiles.",
+    group: CMS_GROUPS.content,
+    description: "Haftalık müsaitlik şablonları, doktor profillerine bağlanır.",
   },
   access: {
     read: anyone,
@@ -19,7 +21,7 @@ export const TeamSchedule: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
-      admin: { description: "e.g. “Dr. Rubin Topi — weekly schedule”" },
+      admin: { description: "e.g. “Dr. Rubin Topi, weekly schedule”" },
     },
     {
       name: "entries",
