@@ -2,11 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { StatsBarClient } from "@/components/home/stats-bar-client";
 
 type StatsBarProps = {
-  serviceCount: number;
   doctorCount: number;
 };
 
-export async function StatsBar({ serviceCount, doctorCount }: StatsBarProps) {
+export async function StatsBar({ doctorCount }: StatsBarProps) {
   const t = await getTranslations("home.stats");
 
   const items = [
@@ -17,21 +16,21 @@ export async function StatsBar({ serviceCount, doctorCount }: StatsBarProps) {
       animate: true,
     },
     {
-      value: String(serviceCount),
-      label: t("services"),
-      hint: t("servicesHint"),
-      animate: true,
-    },
-    {
       value: String(doctorCount),
-      label: t("specialists"),
-      hint: t("specialistsHint"),
+      label: t("doctors"),
+      hint: t("doctorsHint"),
       animate: true,
     },
     {
-      value: t("countriesValue"),
-      label: t("countries"),
-      hint: t("countriesHint"),
+      value: t("branchesValue"),
+      label: t("branches"),
+      hint: t("branchesHint"),
+      animate: false,
+    },
+    {
+      value: t("operationsValue"),
+      label: t("operations"),
+      hint: t("operationsHint"),
       animate: true,
     },
   ];

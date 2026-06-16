@@ -95,7 +95,9 @@ export async function PanelLoginLayout() {
             </ul>
           </div>
 
-          <p className="text-xs text-white/45">{t("copyright", { year })}</p>
+          <p className="text-xs text-white/45">
+            {t("copyright", { year } as never)}
+          </p>
         </div>
       </aside>
 
@@ -144,7 +146,7 @@ export async function PanelLoginLayout() {
           </div>
 
           <p className="mt-5 text-center text-[11px] text-panel-muted lg:hidden">
-            {t("copyrightMobile", { year })}
+            {t("copyrightMobile", { year } as never)}
           </p>
         </div>
       </main>

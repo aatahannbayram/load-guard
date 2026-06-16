@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
+import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import { getDepartmentBySlug, getDepartments, getPayloadClient } from "@/lib/payload";
 import { SiteShell } from "@/components/layout/site-shell";
 import { RichTextBody } from "@/components/content/rich-text-body";
@@ -34,10 +35,16 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const dept = await getDepartmentBySlug(locale as Locale, slug);
   if (!dept) return {};
-  return {
-    title: dept.seo?.metaTitle ?? dept.title,
-    description: dept.seo?.metaDescription ?? undefined,
-  };
+  const title = dept.seo?.metaTitle ?? dept.title;
+  const description = dept.seo?.metaDescription ?? undefined;
+  const image = getMediaUrl(dept.image, "card") ?? DEFAULT_OG_IMAGE;
+  return buildLocaleMetadata({
+    locale,
+    path: `/departments/${slug}`,
+    title,
+    description,
+    image,
+  });
 }
 
 export default async function DepartmentDetailPage({

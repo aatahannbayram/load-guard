@@ -4,8 +4,13 @@ import { createLocalReq, executeAuthStrategies, getPayload } from "payload";
 import config from "@/payload.config";
 import type { Role } from "@/access/roles";
 import type { User } from "@/payload-types";
+import {
+  getPanelHomePath,
+  hasPanelPermission,
+  type PanelPermissionKey,
+} from "@/lib/panel/permissions";
 
-const PANEL_ROLES: Role[] = ["admin", "reception", "editor"];
+const PANEL_ROLES: Role[] = ["admin", "reception", "editor", "doctor"];
 const PANEL_AI_ROLES: Role[] = ["admin", "editor"];
 
 async function getAuthenticatedUser(): Promise<User | null> {
@@ -48,6 +53,14 @@ export async function requirePanelUser(): Promise<User> {
   return user;
 }
 
+export async function requirePanelPermission(permission: PanelPermissionKey): Promise<User> {
+  const user = await requirePanelUser();
+  if (!hasPanelPermission(user, permission)) {
+    redirect(getPanelHomePath(user));
+  }
+  return user;
+}
+
 export async function getPanelPayloadReq() {
   const payload = await getPayload({ config });
   const headersList = await headers();
@@ -77,3 +90,5 @@ export async function getPanelPayloadReq() {
 export function canAccessPanel(role: User["role"]) {
   return PANEL_ROLES.includes(role);
 }
+
+export { getPanelHomePath, hasPanelPermission } from "@/lib/panel/permissions";

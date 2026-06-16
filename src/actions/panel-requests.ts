@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { ValidationError } from "payload";
 import { z } from "zod";
 import { getPanelPayloadReq } from "@/lib/panel/auth";
 import type { User } from "@/payload-types";
@@ -18,7 +19,7 @@ const phoneBookingSchema = z.object({
   firstName: z.string().min(1),
   lastName: z.string().min(1),
   phone: z.string().min(5),
-  email: z.string().email().optional().or(z.literal("")),
+  email: z.union([z.literal(""), z.string().email()]).optional(),
   serviceId: z.coerce.number().optional(),
   preferredDate: z.string().min(1),
   assignedDoctorId: z.coerce.number().optional(),
@@ -35,6 +36,18 @@ export type PanelActionState = {
   message?: string;
   id?: number;
 };
+
+function panelActionErrorMessage(error: unknown): string {
+  if (error instanceof ValidationError) {
+    const fields = error.data.errors
+      .map((entry) => entry.path?.split(".").pop() ?? entry.label)
+      .filter(Boolean);
+    if (fields.length) {
+      return `Geçersiz alan: ${fields.join(", ")}`;
+    }
+  }
+  return error instanceof Error ? error.message : "Kayıt başarısız.";
+}
 
 function assertReception(user: User | null) {
   if (!user || (user.role !== "admin" && user.role !== "reception")) {
@@ -79,7 +92,7 @@ export async function createPhoneAppointment(
         firstName: parsed.firstName,
         lastName: parsed.lastName,
         phone: parsed.phone,
-        email: parsed.email || undefined,
+        email: parsed.email?.trim() || undefined,
         service: parsed.serviceId,
         preferredDate: parsed.preferredDate,
         assignedDoctor: parsed.assignedDoctorId,
@@ -174,6 +187,8 @@ const clinicalUpdateSchema = z.object({
   leadPriority: z.enum(["low", "normal", "high"]).optional(),
   followUpDate: z.string().nullable().optional(),
   crmNotes: z.string().optional(),
+  patientSatisfaction: z.coerce.number().min(1).max(5).nullable().optional(),
+  patientFeedback: z.string().optional(),
 });
 
 export async function updatePatientClinical(
@@ -201,6 +216,9 @@ export async function updatePatientClinical(
     if (parsed.leadPriority !== undefined) data.leadPriority = parsed.leadPriority;
     if (parsed.followUpDate !== undefined) data.followUpDate = parsed.followUpDate;
     if (parsed.crmNotes !== undefined) data.crmNotes = parsed.crmNotes;
+    if (parsed.patientSatisfaction !== undefined)
+      data.patientSatisfaction = parsed.patientSatisfaction;
+    if (parsed.patientFeedback !== undefined) data.patientFeedback = parsed.patientFeedback;
 
     await payload.update({
       collection: parsed.collection,
@@ -217,6 +235,7 @@ export async function updatePatientClinical(
     revalidatePath("/panel");
     revalidatePath("/panel/operations");
     revalidatePath("/panel/booking");
+    revalidatePath("/panel/doctors");
     revalidatePath("/panel/leads");
     revalidatePath("/panel/patients");
     revalidatePath("/panel/revenue");
@@ -318,7 +337,7 @@ const manualLeadSchema = z.object({
   firstName: z.string().min(1),
   lastName: z.string().min(1),
   phone: z.string().min(5),
-  email: z.string().email().optional().or(z.literal("")),
+  email: z.union([z.literal(""), z.string().email()]).optional(),
   country: z.string().optional(),
   serviceId: z.coerce.number().optional(),
   preferredDate: z.string().optional(),
@@ -348,7 +367,7 @@ export async function createManualLead(
           firstName: parsed.firstName,
           lastName: parsed.lastName,
           phone: parsed.phone,
-          email: parsed.email || undefined,
+          email: parsed.email?.trim() || undefined,
           country: parsed.country,
           service: parsed.serviceId,
           preferredDate: parsed.preferredDate || undefined,
@@ -382,7 +401,7 @@ export async function createManualLead(
         firstName: parsed.firstName,
         lastName: parsed.lastName,
         phone: parsed.phone,
-        email: parsed.email || undefined,
+        email: parsed.email?.trim() || undefined,
         service: parsed.serviceId,
         preferredDate: parsed.preferredDate || new Date().toISOString().slice(0, 10),
         source: parsed.source === "referral" ? "phone" : parsed.source,
@@ -422,7 +441,7 @@ const manualPatientSchema = z.object({
   firstName: z.string().min(1),
   lastName: z.string().min(1),
   phone: z.string().min(5),
-  email: z.string().email().optional().or(z.literal("")),
+  email: z.union([z.literal(""), z.string().email()]).optional(),
   country: z.string().optional(),
   serviceId: z.coerce.number().optional(),
   assignedDoctorId: z.coerce.number().optional(),
@@ -468,7 +487,7 @@ export async function createManualPatient(
           firstName: parsed.firstName,
           lastName: parsed.lastName,
           phone: parsed.phone,
-          email: parsed.email || undefined,
+          email: parsed.email?.trim() || undefined,
           country: parsed.country,
           service: parsed.serviceId,
           preferredDate: parsed.preferredDate || undefined,
@@ -498,7 +517,7 @@ export async function createManualPatient(
         firstName: parsed.firstName,
         lastName: parsed.lastName,
         phone: parsed.phone,
-        email: parsed.email || undefined,
+        email: parsed.email?.trim() || undefined,
         service: parsed.serviceId,
         preferredDate: parsed.preferredDate || new Date().toISOString().slice(0, 10),
         source: parsed.source,
@@ -524,7 +543,7 @@ export async function createManualPatient(
   } catch (error) {
     return {
       ok: false,
-      message: error instanceof Error ? error.message : "Kayıt başarısız.",
+      message: panelActionErrorMessage(error),
     };
   }
 }

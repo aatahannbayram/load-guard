@@ -1,14 +1,11 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
 import { seoField, slugField } from "@/fields/seo";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
 export const Services: CollectionConfig = {
   slug: "services",
-  labels: {
-    singular: "Hizmet",
-    plural: "Hizmetler",
-  },
+  labels: COLLECTION_LABELS.services,
   admin: {
     useAsTitle: "title",
     group: CMS_GROUPS.content,
@@ -42,6 +39,24 @@ export const Services: CollectionConfig = {
       admin: { description: "Short summary for cards and meta description fallback." },
     },
     { name: "content", type: "richText", localized: true },
+    {
+      name: "procedureDuration",
+      type: "text",
+      localized: true,
+      admin: { description: "Typical procedure or visit length (shown on detail page)." },
+    },
+    {
+      name: "recoveryTime",
+      type: "text",
+      localized: true,
+      admin: { description: "Expected recovery or downtime." },
+    },
+    {
+      name: "candidacy",
+      type: "textarea",
+      localized: true,
+      admin: { description: "Who is a suitable candidate for this service." },
+    },
     {
       name: "images",
       type: "upload",

@@ -3,6 +3,8 @@
    Aligned with Klinik Panel (cool-blue / panel-* tokens)
    ============================================================ */
 
+@layer payload-default, payload;
+
 :root {
   /* Panel palette */
   --sw-panel-bg: #eef2f9;

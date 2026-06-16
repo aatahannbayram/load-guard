@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
+import { buildLocaleMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/site-url";
 import { FaqPageJsonLd, MedicalBusinessJsonLd, WebPageJsonLd } from "@/components/seo/json-ld";
 import { routing } from "@/i18n/routing";
@@ -18,6 +19,7 @@ import { RelatedContent } from "@/components/content/related-content";
 import { lexicalToParagraphs } from "@/lib/richtext";
 import { getServiceVisual, getServiceVisualAlt } from "@/lib/visual-assets";
 import { ServiceArticleVisual } from "@/components/services/service-article-visual";
+import { ServiceDetailFacts } from "@/components/services/service-detail-facts";
 
 export async function generateStaticParams() {
   const payload = await getPayloadClient();
@@ -44,10 +46,15 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const service = await getServiceBySlug(locale as Locale, slug);
   if (!service) return {};
-  return {
-    title: service.seo?.metaTitle ?? service.title,
-    description: service.seo?.metaDescription ?? service.excerpt ?? undefined,
-  };
+  const title = service.seo?.metaTitle ?? service.title;
+  const description = service.seo?.metaDescription ?? service.excerpt ?? undefined;
+  return buildLocaleMetadata({
+    locale,
+    path: `/services/${slug}`,
+    title,
+    description,
+    image: getServiceVisual(slug, service.category),
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -116,6 +123,8 @@ export default async function ServiceDetailPage({
               service={service}
               visualSrc={getServiceVisual(service.slug, service.category)}
             />
+
+            <ServiceDetailFacts service={service} />
 
             <MobileAppointmentCta />
 

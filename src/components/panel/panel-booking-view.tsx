@@ -26,8 +26,8 @@ export function PanelBookingView({
           Randevu merkezi
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-panel-muted">
-          Takvimden bir güne tıklayın, randevu formu anında açılır. Telefon, yüz yüze ve sağlık
-          turizmi kayıtlarını tek ekrandan yönetin.
+          Takvimden güne tıklayın; o günün hastaları, durumları ve operasyon aşamaları listelenir.
+          Hasta satırından detay düzenleyin veya yeni randevu ekleyin.
         </p>
       </div>
 
@@ -39,7 +39,7 @@ export function PanelBookingView({
           requestsByPreferredDate={requestsByPreferredDate}
           doctors={doctors}
           services={services}
-          openBookingOnDayClick
+          openBookingOnDayClick={false}
         />
       </section>
 

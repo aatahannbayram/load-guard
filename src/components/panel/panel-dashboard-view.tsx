@@ -134,7 +134,7 @@ export function PanelDashboardView({ data, operationsPreview }: PanelDashboardVi
                 <div>
                   <h2 className="text-lg font-semibold text-panel-ink">Randevu takvimi</h2>
                   <p className="mt-1 text-sm text-panel-muted">
-                    Güne tıklayın, randevu formu doğrudan açılır
+                    Güne tıklayın — hastalar ve operasyon aşamaları listelenir
                   </p>
                 </div>
                 <Link
@@ -151,7 +151,7 @@ export function PanelDashboardView({ data, operationsPreview }: PanelDashboardVi
                 requestsByPreferredDate={data.requestsByPreferredDate}
                 doctors={data.formOptions.doctors}
                 services={data.formOptions.services}
-                openBookingOnDayClick
+                openBookingOnDayClick={false}
               />
             </section>
           </div>

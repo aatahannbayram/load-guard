@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
+import { buildLocaleMetadata } from "@/lib/seo/metadata";
+import { getListPageSeo } from "@/lib/content/seo";
 import { getDepartments } from "@/lib/payload";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Reveal } from "@/components/ui/reveal";
@@ -14,8 +16,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.departments" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  const seo = getListPageSeo("departments", locale as Locale);
+  return buildLocaleMetadata({
+    locale,
+    path: "/departments",
+    title: seo.metaTitle,
+    description: seo.metaDescription,
+  });
 }
 
 export default async function DepartmentsIndexPage({

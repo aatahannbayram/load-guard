@@ -1,4 +1,14 @@
 import { z } from "zod";
+import { phoneDigitCount } from "@/lib/phone/countries";
+
+const phoneField = z
+  .string()
+  .trim()
+  .min(1)
+  .max(32)
+  .refine((value) => phoneDigitCount(value) >= 8 && phoneDigitCount(value) <= 16, {
+    message: "Invalid phone",
+  });
 
 const optionalEmailClient = z
   .string()
@@ -11,7 +21,7 @@ const optionalEmailClient = z
 const clientBaseFields = {
   firstName: z.string().trim().min(1).max(80),
   lastName: z.string().trim().min(1).max(80),
-  phone: z.string().trim().min(5).max(30),
+  phone: phoneField,
   email: optionalEmailClient,
   service: z.string().optional(),
   preferredDate: z.string().optional(),
@@ -52,7 +62,7 @@ const optionalDate = z.preprocess(
 const serverBaseFields = {
   firstName: z.string().trim().min(1).max(80),
   lastName: z.string().trim().min(1).max(80),
-  phone: z.string().trim().min(5).max(30),
+  phone: phoneField,
   email: optionalEmail,
   service: optionalServiceId,
   preferredDate: optionalDate,

@@ -13,7 +13,7 @@ export function FaqSection() {
     <section className="py-14 lg:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-800">
             {t("eyebrow")}
           </p>
           <h2 className="mt-2 text-h2 font-semibold tracking-tight text-ink-950">{t("title")}</h2>

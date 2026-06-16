@@ -16,9 +16,10 @@ export function ClinicVideoScrollSection() {
       title={t("title")}
       subtitle={t("subtitle")}
       playLabel={t("play")}
-      startScale={0.82}
-      scrollExtra="min(72svh, 640px)"
-      growDelay={0.58}
+      startScale={0.62}
+      scrollExtra="32svh"
+      growDelay={0}
+      growCompleteAt={0.32}
     />
   );
 }

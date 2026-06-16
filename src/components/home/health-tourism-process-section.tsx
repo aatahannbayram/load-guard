@@ -27,7 +27,7 @@ export function HealthTourismProcessSection() {
 
       <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-800">
             {t("eyebrow")}
           </p>
           <h2 className="mt-2 max-w-2xl text-h2 font-semibold tracking-tight text-ink-950">
@@ -52,10 +52,10 @@ export function HealthTourismProcessSection() {
                           "transition-shadow duration-300 hover:shadow-card",
                         )}
                       >
-                        <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+                        <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent-50 text-accent-800">
                           <Icon className="size-5" aria-hidden />
                         </span>
-                        <p className="mt-3 text-xs font-semibold tabular-nums text-accent-600">
+                        <p className="mt-3 text-xs font-semibold tabular-nums text-accent-800">
                           {String(i + 1).padStart(2, "0")}
                         </p>
                         <h3 className="mt-2 text-base font-semibold leading-snug text-ink-950">
@@ -69,7 +69,7 @@ export function HealthTourismProcessSection() {
                     {i < steps.length - 1 ? (
                       <span
                         aria-hidden
-                        className="absolute -right-2 top-1/2 z-10 hidden size-7 -translate-y-1/2 items-center justify-center rounded-md border border-cream-300/80 bg-white text-accent-600 shadow-sm md:flex lg:-right-3.5"
+                        className="absolute -right-2 top-1/2 z-10 hidden size-7 -translate-y-1/2 items-center justify-center rounded-md border border-cream-300/80 bg-white text-accent-800 shadow-sm md:flex lg:-right-3.5"
                       >
                         <ChevronRight className="size-4" />
                       </span>

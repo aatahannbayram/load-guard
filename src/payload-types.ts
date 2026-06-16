@@ -172,6 +172,18 @@ export interface Service {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Typical procedure or visit length (shown on detail page).
+   */
+  procedureDuration?: string | null;
+  /**
+   * Expected recovery or downtime.
+   */
+  recoveryTime?: string | null;
+  /**
+   * Who is a suitable candidate for this service.
+   */
+  candidacy?: string | null;
   images?: (number | Media)[] | null;
   relatedServices?: (number | Service)[] | null;
   order?: number | null;
@@ -190,11 +202,11 @@ export interface Service {
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
     /**
-     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
      */
     aeoSummary?: string | null;
     /**
-     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     * Q&A pairs for FAQ schema and AI answers.
      */
     faqItems?:
       | {
@@ -323,11 +335,11 @@ export interface Doctor {
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
     /**
-     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
      */
     aeoSummary?: string | null;
     /**
-     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     * Q&A pairs for FAQ schema and AI answers.
      */
     faqItems?:
       | {
@@ -408,11 +420,11 @@ export interface Department {
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
     /**
-     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
      */
     aeoSummary?: string | null;
     /**
-     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     * Q&A pairs for FAQ schema and AI answers.
      */
     faqItems?:
       | {
@@ -476,11 +488,11 @@ export interface BlogPost {
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
     /**
-     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
      */
     aeoSummary?: string | null;
     /**
-     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     * Q&A pairs for FAQ schema and AI answers.
      */
     faqItems?:
       | {
@@ -597,11 +609,11 @@ export interface Page {
     ogImage?: (number | null) | Media;
     focusKeyphrase?: string | null;
     /**
-     * AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.
+     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
      */
     aeoSummary?: string | null;
     /**
-     * SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.
+     * Q&A pairs for FAQ schema and AI answers.
      */
     faqItems?:
       | {
@@ -639,6 +651,9 @@ export interface Appointment {
   firstName: string;
   lastName: string;
   phone: string;
+  /**
+   * Optional. Encrypted at rest (KVKK/GDPR).
+   */
   email?: string | null;
   service?: (number | null) | Service;
   preferredDate?: string | null;
@@ -671,6 +686,14 @@ export interface Appointment {
    */
   clinicalOutcome?: string | null;
   /**
+   * Hasta memnuniyet puanı (1–5).
+   */
+  patientSatisfaction?: number | null;
+  /**
+   * Hasta geri bildirimi / yorum.
+   */
+  patientFeedback?: string | null;
+  /**
    * Hastaya teklif edilen / tahsil edilecek tutar.
    */
   quotedPrice?: number | null;
@@ -696,7 +719,7 @@ export interface Appointment {
   createdAt: string;
 }
 /**
- * Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.
+ * Patient data; access is logged under GDPR/KVKK.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "health-tourism-requests".
@@ -706,6 +729,9 @@ export interface HealthTourismRequest {
   firstName: string;
   lastName: string;
   phone: string;
+  /**
+   * Optional. Encrypted at rest (KVKK/GDPR).
+   */
   email?: string | null;
   country: string;
   service?: (number | null) | Service;
@@ -732,6 +758,14 @@ export interface HealthTourismRequest {
   allergies?: string | null;
   clinicalNotes?: string | null;
   clinicalOutcome?: string | null;
+  /**
+   * Hasta memnuniyet puanı (1–5).
+   */
+  patientSatisfaction?: number | null;
+  /**
+   * Hasta geri bildirimi / yorum.
+   */
+  patientFeedback?: string | null;
   /**
    * Hastaya teklif edilen / tahsil edilecek tutar.
    */
@@ -764,7 +798,17 @@ export interface HealthTourismRequest {
 export interface User {
   id: number;
   name: string;
-  role: 'admin' | 'editor' | 'reception';
+  role: 'admin' | 'editor' | 'reception' | 'doctor';
+  /**
+   * Doktor panel hesabının bağlı olduğu profil.
+   */
+  linkedDoctor?: (number | null) | Doctor;
+  /**
+   * Panel ekran izinleri. Boş bırakılırsa varsayılan izinler uygulanır. Yeni ekranlar src/lib/panel/permissions.ts dosyasından eklenir.
+   */
+  panelPermissions?:
+    | ('appointments' | 'operations' | 'patients' | 'requests' | 'health-tourism' | 'leads' | 'booking' | 'revenue')[]
+    | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -924,6 +968,9 @@ export interface ServicesSelect<T extends boolean = true> {
   category?: T;
   excerpt?: T;
   content?: T;
+  procedureDuration?: T;
+  recoveryTime?: T;
+  candidacy?: T;
   images?: T;
   relatedServices?: T;
   order?: T;
@@ -1242,6 +1289,8 @@ export interface AppointmentsSelect<T extends boolean = true> {
   allergies?: T;
   clinicalNotes?: T;
   clinicalOutcome?: T;
+  patientSatisfaction?: T;
+  patientFeedback?: T;
   quotedPrice?: T;
   doctorPayout?: T;
   otherCosts?: T;
@@ -1280,6 +1329,8 @@ export interface HealthTourismRequestsSelect<T extends boolean = true> {
   allergies?: T;
   clinicalNotes?: T;
   clinicalOutcome?: T;
+  patientSatisfaction?: T;
+  patientFeedback?: T;
   quotedPrice?: T;
   doctorPayout?: T;
   otherCosts?: T;
@@ -1300,6 +1351,8 @@ export interface HealthTourismRequestsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  linkedDoctor?: T;
+  panelPermissions?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

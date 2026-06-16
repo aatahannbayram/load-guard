@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
+import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import {
   getDoctorBySlug,
   getPayloadClient,
@@ -43,10 +44,19 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const doctor = await getDoctorBySlug(locale as Locale, slug);
   if (!doctor) return {};
-  return {
-    title: doctor.seo?.metaTitle ?? `${doctor.name} | See Well`,
-    description: doctor.specialty ?? doctor.title,
-  };
+  const title = doctor.seo?.metaTitle ?? `${doctor.name} | See Well`;
+  const description = doctor.specialty ?? doctor.title ?? undefined;
+  const image =
+    getMediaUrl(doctor.photo, "card") ??
+    getDoctorPortrait(doctor.slug) ??
+    DEFAULT_OG_IMAGE;
+  return buildLocaleMetadata({
+    locale,
+    path: `/doctors/${slug}`,
+    title,
+    description,
+    image,
+  });
 }
 
 const dayLabels: Record<string, string> = {

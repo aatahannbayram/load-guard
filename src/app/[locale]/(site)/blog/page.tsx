@@ -1,5 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { buildLocaleMetadata } from "@/lib/seo/metadata";
+import { getListPageSeo } from "@/lib/content/seo";
 import { getPublishedBlogPosts } from "@/lib/payload";
 import { SiteShell } from "@/components/layout/site-shell";
 import { PageHero } from "@/components/layout/page-hero";
@@ -12,8 +14,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.blog" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  const seo = getListPageSeo("blog", locale as Locale);
+  return buildLocaleMetadata({
+    locale,
+    path: "/blog",
+    title: seo.metaTitle,
+    description: seo.metaDescription,
+  });
 }
 
 export default async function BlogIndexPage({

@@ -1,6 +1,8 @@
 import { getPanelPayloadReq } from "@/lib/panel/auth";
 import { getOperationsData } from "@/lib/panel/operations";
 
+import type { RecentRequest } from "@/lib/panel/dashboard";
+
 export type DoctorPanelRow = {
   id: number;
   name: string;
@@ -8,7 +10,7 @@ export type DoctorPanelRow = {
   specialty?: string | null;
   activeCases: number;
   todayCases: number;
-  adminHref: string;
+  cases: RecentRequest[];
   publicHref: string;
 };
 
@@ -50,7 +52,7 @@ export async function getDoctorsPanelData(): Promise<DoctorPanelRow[]> {
       specialty: doc.specialty ?? null,
       activeCases: w?.activeCases ?? 0,
       todayCases: w?.todayCases ?? 0,
-      adminHref: `/admin/collections/doctors/${doc.id}`,
+      cases: w?.cases ?? [],
       publicHref: `/doctors/${doc.slug}`,
     };
   });

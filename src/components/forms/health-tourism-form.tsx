@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   submitHealthTourismData,
   type FormActionState,
@@ -18,8 +18,11 @@ import {
   healthTourismFormClientSchema,
   type HealthTourismFormClientInput,
 } from "@/lib/validation/forms";
-import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { fireFormConfetti } from "@/lib/form-confetti";
+import { FormSuccessNotice } from "@/components/forms/form-success-notice";
+import { PhoneInput } from "@/components/forms/phone-input";
+import { defaultPhoneCountryIso } from "@/lib/phone/countries";
 
 type ServiceOption = { id: number; title: string };
 
@@ -38,12 +41,14 @@ const defaultValues: HealthTourismFormClientInput = {
 
 export function HealthTourismForm({ services }: { services: ServiceOption[] }) {
   const t = useTranslations("forms.healthTourism");
+  const locale = useLocale();
   const [status, setStatus] = useState<FormActionState | null>(null);
 
   const {
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<HealthTourismFormClientInput>({
     resolver: zodResolver(healthTourismFormClientSchema),
@@ -62,6 +67,7 @@ export function HealthTourismForm({ services }: { services: ServiceOption[] }) {
     const result = await submitHealthTourismData(values);
     setStatus(result);
     if (result.ok && result.messageKey === "success") {
+      void fireFormConfetti();
       reset(defaultValues);
     }
   });
@@ -116,11 +122,21 @@ export function HealthTourismForm({ services }: { services: ServiceOption[] }) {
                 />
               </FormField>
               <FormField id="ht-phone" label={t("phone")} error={fieldError("phone")}>
-                <TextInput
-                  id="ht-phone"
-                  type="tel"
-                  autoComplete="tel"
-                  {...register("phone")}
+                <Controller
+                  name="phone"
+                  control={control}
+                  render={({ field }) => (
+                    <PhoneInput
+                      id="ht-phone"
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      defaultCountryIso={defaultPhoneCountryIso(locale)}
+                      countryCodeLabel={t("phoneCountryCode")}
+                      placeholder={t("phonePlaceholder")}
+                      invalid={Boolean(errors.phone || status?.fieldErrors?.phone)}
+                    />
+                  )}
                 />
               </FormField>
             </div>
@@ -180,17 +196,18 @@ export function HealthTourismForm({ services }: { services: ServiceOption[] }) {
             </div>
 
             {status?.messageKey ? (
-              <p
-                role="status"
-                className={cn(
-                  "rounded-md px-4 py-3 text-sm",
-                  status.ok
-                    ? "border border-primary-200 bg-primary-50 text-primary-900"
-                    : "border border-red-200 bg-red-50 text-red-900",
-                )}
-              >
-                {t(status.messageKey)}
-              </p>
+              status.ok ? (
+                <FormSuccessNotice className="border-primary-200 bg-primary-50 text-primary-900">
+                  {t(status.messageKey)}
+                </FormSuccessNotice>
+              ) : (
+                <p
+                  role="alert"
+                  className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+                >
+                  {t(status.messageKey)}
+                </p>
+              )
             ) : null}
 
             <button

@@ -17,7 +17,11 @@ import {
 } from "@/components/panel/panel-sidebar-context";
 import type { AiReportContext } from "@/lib/panel/ai-reports";
 import type { PanelNavCounts } from "@/lib/panel/nav-counts";
+import type { PanelPermissionKey } from "@/lib/panel/permissions";
 import type { User } from "@/payload-types";
+import type { Locale } from "@/i18n/routing";
+import type { AbstractIntlMessages } from "next-intl";
+import { PanelIntlProvider } from "@/components/panel/panel-intl-provider";
 import { usePanelMotion } from "@/components/panel/panel-motion";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
 import { useTranslations } from "next-intl";
@@ -113,12 +117,14 @@ function PanelMobileNav({
   onClose,
   user,
   navCounts,
+  permissions,
   reduced,
 }: {
   open: boolean;
   onClose: () => void;
   user: User;
   navCounts: PanelNavCounts;
+  permissions: PanelPermissionKey[];
   reduced: boolean;
 }) {
   const t = useTranslations("panel.shell");
@@ -169,7 +175,7 @@ function PanelMobileNav({
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3" onClick={onClose}>
-              <PanelNav role={user.role} counts={navCounts} />
+              <PanelNav role={user.role} permissions={permissions} counts={navCounts} />
             </div>
             <div className="border-t border-panel-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <SidebarFooter user={user} collapsed={false} />
@@ -185,11 +191,13 @@ function PanelMobileNav({
 function PanelShellInner({
   user,
   navCounts,
+  permissions,
   aiContext,
   children,
 }: {
   user: User;
   navCounts: PanelNavCounts;
+  permissions: PanelPermissionKey[];
   aiContext?: AiReportContext;
   children: React.ReactNode;
 }) {
@@ -239,6 +247,7 @@ function PanelShellInner({
         onClose={closeNav}
         user={user}
         navCounts={navCounts}
+        permissions={permissions}
         reduced={reduced}
       />
 
@@ -248,7 +257,7 @@ function PanelShellInner({
           header={<SidebarBrand collapsed={collapsed} />}
           footer={<SidebarFooter user={user} collapsed={collapsed} />}
         >
-          <PanelNav role={user.role} counts={navCounts} />
+          <PanelNav role={user.role} permissions={permissions} counts={navCounts} />
         </PanelResizableSidebar>
 
         <div className="flex min-w-0 flex-1 flex-col">
@@ -288,7 +297,7 @@ function PanelShellInner({
         </div>
       </div>
 
-      {aiContext ? <PanelAiAssistant context={aiContext} /> : null}
+      {aiContext && user.role !== "doctor" ? <PanelAiAssistant context={aiContext} /> : null}
     </div>
   );
 }
@@ -296,19 +305,27 @@ function PanelShellInner({
 export function PanelShell({
   user,
   navCounts,
+  permissions,
   aiContext,
+  locale,
+  messages,
   children,
 }: {
   user: User;
   navCounts: PanelNavCounts;
+  permissions: PanelPermissionKey[];
   aiContext?: AiReportContext;
+  locale: Locale;
+  messages: AbstractIntlMessages;
   children: React.ReactNode;
 }) {
   return (
-    <PanelSidebarProvider>
-      <PanelShellInner user={user} navCounts={navCounts} aiContext={aiContext}>
-        {children}
-      </PanelShellInner>
-    </PanelSidebarProvider>
+    <PanelIntlProvider locale={locale} messages={messages}>
+      <PanelSidebarProvider>
+        <PanelShellInner user={user} navCounts={navCounts} permissions={permissions} aiContext={aiContext}>
+          {children}
+        </PanelShellInner>
+      </PanelSidebarProvider>
+    </PanelIntlProvider>
   );
 }

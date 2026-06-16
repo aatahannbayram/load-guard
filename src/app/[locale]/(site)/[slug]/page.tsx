@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import { reservedSlugs } from "@/config/navigation";
+import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import { getPageBySlug, getPayloadClient } from "@/lib/payload";
+import { getPageHeroFallback } from "@/lib/visual-assets";
 import { SiteShell } from "@/components/layout/site-shell";
 import {
   PageBlocks,
@@ -39,10 +41,16 @@ export async function generateMetadata({
   if (reservedSlugs.has(slug)) return {};
   const page = await getPageBySlug(locale as Locale, slug);
   if (!page) return {};
-  return {
-    title: page.seo?.metaTitle ?? page.title,
-    description: page.seo?.metaDescription ?? undefined,
-  };
+  const title = page.seo?.metaTitle ?? page.title;
+  const description = page.seo?.metaDescription ?? undefined;
+  const image = getPageHeroFallback(slug) ?? DEFAULT_OG_IMAGE;
+  return buildLocaleMetadata({
+    locale,
+    path: `/${slug}`,
+    title,
+    description,
+    image,
+  });
 }
 
 export default async function CmsPage({

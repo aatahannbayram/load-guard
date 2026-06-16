@@ -1,5 +1,6 @@
-import type { PayloadRequest } from "payload";
+import type { PayloadRequest, Where } from "payload";
 import { getPanelPayloadReq } from "@/lib/panel/auth";
+import { doctorAssignedWhere } from "@/lib/panel/query-scope";
 import type { Appointment, HealthTourismRequest } from "@/payload-types";
 import { getPanelFormOptions } from "@/lib/panel/nav-counts";
 import type { RecentRequest, CarePhase } from "@/lib/panel/dashboard";
@@ -47,6 +48,7 @@ async function findAll<T>(
   payload: Awaited<ReturnType<typeof getPanelPayloadReq>>["payload"],
   req: PayloadRequest,
   collection: "appointments" | "health-tourism-requests",
+  where?: Where,
 ) {
   const docs: T[] = [];
   let page = 1;
@@ -55,6 +57,7 @@ async function findAll<T>(
     const result = await payload.find({
       collection,
       req,
+      ...(where ? { where } : {}),
       limit: 100,
       page,
       depth: 1,
@@ -108,14 +111,17 @@ function toRecent(
     clinicalNotes: internalNotes(doc, type),
     ...extractFinancial(doc),
     ...extractCrm(doc),
+    patientSatisfaction: (doc as Appointment).patientSatisfaction ?? null,
+    patientFeedback: (doc as Appointment).patientFeedback ?? null,
   };
 }
 
 export async function getOperationsData() {
-  const { payload, req } = await getPanelPayloadReq();
+  const { payload, req, user } = await getPanelPayloadReq();
+  const scopeWhere = doctorAssignedWhere(user);
   const [appointments, healthTourism, formOptions] = await Promise.all([
-    findAll<Appointment>(payload, req, "appointments"),
-    findAll<HealthTourismRequest>(payload, req, "health-tourism-requests"),
+    findAll<Appointment>(payload, req, "appointments", scopeWhere),
+    findAll<HealthTourismRequest>(payload, req, "health-tourism-requests", scopeWhere),
     getPanelFormOptions(),
   ]);
 
@@ -156,7 +162,7 @@ export async function getOperationsData() {
       doctorName: doctor.label,
       activeCases: cases.length,
       todayCases: todayCases.length,
-      cases: cases.slice(0, 8),
+      cases: cases,
     };
   });
 

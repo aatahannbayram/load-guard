@@ -1,5 +1,6 @@
-import type { PayloadRequest } from "payload";
+import type { PayloadRequest, Where } from "payload";
 import { getPanelPayloadReq } from "@/lib/panel/auth";
+import { doctorAssignedWhere } from "@/lib/panel/query-scope";
 import { getPanelFormOptions } from "@/lib/panel/nav-counts";
 import type { Appointment, HealthTourismRequest } from "@/payload-types";
 import {
@@ -83,6 +84,8 @@ export type RecentRequest = {
   leadPriority?: "low" | "normal" | "high" | null;
   followUpDate?: string | null;
   crmNotes?: string | null;
+  patientSatisfaction?: number | null;
+  patientFeedback?: string | null;
 };
 
 export type TopServiceInsight = {
@@ -155,6 +158,8 @@ function mapRecent(
       null,
     ...extractFinancial(doc),
     ...extractCrm(doc),
+    patientSatisfaction: (doc as Appointment).patientSatisfaction ?? null,
+    patientFeedback: (doc as Appointment).patientFeedback ?? null,
   };
 }
 
@@ -240,6 +245,7 @@ async function findAll<T>(
   payload: Awaited<ReturnType<typeof getPanelPayloadReq>>["payload"],
   req: PayloadRequest,
   collection: "appointments" | "health-tourism-requests",
+  where?: Where,
 ) {
   const docs: T[] = [];
   let page = 1;
@@ -249,6 +255,7 @@ async function findAll<T>(
     const result = await payload.find({
       collection,
       req,
+      ...(where ? { where } : {}),
       limit: 100,
       page,
       depth: 1,
@@ -336,13 +343,14 @@ export async function getDashboardData(options: DashboardOptions = {}) {
   const search = options.search?.trim().toLowerCase() ?? "";
   const typeFilter = options.type ?? "all";
 
-  const { payload, req } = await getPanelPayloadReq();
+  const { payload, req, user } = await getPanelPayloadReq();
+  const scopeWhere = doctorAssignedWhere(user);
   const { start, end } = periodBounds(period);
   const prev = previousPeriodBounds(period);
 
   const [appointments, healthTourism, formOptions] = await Promise.all([
-    findAll<Appointment>(payload, req, "appointments"),
-    findAll<HealthTourismRequest>(payload, req, "health-tourism-requests"),
+    findAll<Appointment>(payload, req, "appointments", scopeWhere),
+    findAll<HealthTourismRequest>(payload, req, "health-tourism-requests", scopeWhere),
     getPanelFormOptions(),
   ]);
 

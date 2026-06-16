@@ -1,14 +1,16 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin, isAdminOrReception } from "@/access/roles";
+import { anyone, isAdmin, isAdminOrReception, isClinicalStaffRead } from "@/access/roles";
 import { createNotifyHook } from "@/hooks/notify";
 import { createAuditHook } from "@/hooks/audit";
 import {
   APPOINTMENT_PII_FIELDS,
   createPiiDecryptHook,
+  createPiiEmailValidateHook,
   createPiiEncryptHook,
 } from "@/hooks/pii-encryption";
 import { crmFields, financialFields } from "@/collections/shared/clinic-request-fields";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
+import { piiEmailField } from "@/fields/pii-email";
 
 /**
  * PATIENT DATA (KVKK/GDPR):
@@ -18,7 +20,7 @@ import { CMS_GROUPS } from "@/lib/cms-admin";
  */
 export const Appointments: CollectionConfig = {
   slug: "appointments",
-  labels: { singular: "Randevu", plural: "Randevular" },
+  labels: COLLECTION_LABELS.appointments,
   admin: {
     useAsTitle: "lastName",
     group: CMS_GROUPS.requests,
@@ -27,12 +29,13 @@ export const Appointments: CollectionConfig = {
   },
   access: {
     create: anyone,
-    read: isAdminOrReception,
+    read: isClinicalStaffRead,
     update: isAdminOrReception,
     delete: isAdmin,
   },
   disableDuplicate: true,
   hooks: {
+    beforeValidate: [createPiiEmailValidateHook()],
     beforeChange: [createPiiEncryptHook(APPOINTMENT_PII_FIELDS)],
     afterRead: [createPiiDecryptHook(APPOINTMENT_PII_FIELDS)],
     afterChange: [
@@ -53,7 +56,7 @@ export const Appointments: CollectionConfig = {
       ],
     },
     { name: "phone", type: "text", required: true },
-    { name: "email", type: "email" },
+    piiEmailField,
     {
       name: "service",
       type: "relationship",
@@ -119,11 +122,33 @@ export const Appointments: CollectionConfig = {
       type: "textarea",
       admin: { description: "Clinical notes for care team." },
     },
-    {
-      name: "clinicalOutcome",
-      type: "textarea",
-      admin: { description: "Results / outcome summary." },
-    },
+      {
+        name: "clinicalOutcome",
+        type: "textarea",
+        admin: { description: "Results / outcome summary." },
+      },
+      {
+        type: "collapsible",
+        label: "Memnuniyet",
+        admin: { initCollapsed: true },
+        fields: [
+          {
+            name: "patientSatisfaction",
+            type: "number",
+            min: 1,
+            max: 5,
+            admin: {
+              description: "Hasta memnuniyet puanı (1–5).",
+              step: 1,
+            },
+          },
+          {
+            name: "patientFeedback",
+            type: "textarea",
+            admin: { description: "Hasta geri bildirimi / yorum." },
+          },
+        ],
+      },
     ...financialFields,
     ...crmFields,
     {

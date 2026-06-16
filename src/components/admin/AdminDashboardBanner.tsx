@@ -1,27 +1,32 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { useTranslation } from "@payloadcms/ui";
 
-const quickLinks = [
-  { href: "/admin/collections/doctors", label: "Doktorlar" },
-  { href: "/admin/collections/blog-posts", label: "Blog yazıları" },
-  { href: "/admin/collections/services", label: "Hizmetler" },
-  { href: "/admin/collections/media", label: "Medya kütüphanesi" },
-  { href: "/panel", label: "Klinik paneli" },
-] as const;
+import { pickAdminCopy } from "@/lib/cms-admin";
 
 /** Dashboard intro, same visual language as panel welcome cards. */
 export function AdminDashboardBanner() {
+  const { i18n } = useTranslation();
+  const copy = pickAdminCopy(i18n.language);
+
+  const quickLinks = [
+    { href: "/admin/collections/doctors", label: copy.quickDoctors },
+    { href: "/admin/collections/blog-posts", label: copy.quickBlog },
+    { href: "/admin/collections/services", label: copy.quickServices },
+    { href: "/admin/collections/media", label: copy.quickMedia },
+    { href: "/panel", label: copy.quickPanel },
+  ] as const;
+
   return (
     <div className="sw-admin-dashboard-banner">
       <div className="sw-admin-dashboard-banner__copy">
-        <p className="sw-admin-dashboard-banner__eyebrow">İçerik merkezi</p>
-        <h2 className="sw-admin-dashboard-banner__title">
-          Web sitesi içeriğini buradan yönetin
-        </h2>
+        <p className="sw-admin-dashboard-banner__eyebrow">{copy.dashboardEyebrow}</p>
+        <h2 className="sw-admin-dashboard-banner__title">{copy.dashboardTitle}</h2>
         <p className="sw-admin-dashboard-banner__desc">
-          Doktor profilleri, blog, hizmetler ve sayfalar panelden bağımsız Payload
-          CMS üzerinde düzenlenir. Randevu ve lead işlemleri için{" "}
-          <Link href="/panel">klinik paneline</Link> geçin.
+          {copy.dashboardDesc}{" "}
+          <Link href="/panel">{copy.dashboardDescLink}</Link>.
         </p>
       </div>
       <div className="sw-admin-dashboard-banner__links">

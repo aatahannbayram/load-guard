@@ -1,6 +1,13 @@
 import { getPayload, type Payload } from "payload";
 import config from "@/payload.config";
 import type { Locale } from "@/i18n/routing";
+import {
+  mergeBlogLocale,
+  mergeDepartmentLocale,
+  mergeDoctorLocale,
+  mergePageLocale,
+  mergeServiceLocale,
+} from "@/lib/content/apply-locale";
 import type { Doctor, Service, Setting, Page, BlogPost, Department } from "@/payload-types";
 
 let client: Promise<Payload> | null = null;
@@ -19,7 +26,7 @@ const localeOptions = (locale: Locale) => ({
 
 export async function getPublishedServices(locale: Locale) {
   const payload = await getPayloadClient();
-  return payload.find({
+  const result = await payload.find({
     collection: "services",
     ...localeOptions(locale),
     where: { _status: { equals: "published" } },
@@ -27,17 +34,25 @@ export async function getPublishedServices(locale: Locale) {
     limit: 100,
     depth: 1,
   });
+  return {
+    ...result,
+    docs: result.docs.map((doc) => mergeServiceLocale(doc, locale)),
+  };
 }
 
 export async function getDoctors(locale: Locale) {
   const payload = await getPayloadClient();
-  return payload.find({
+  const result = await payload.find({
     collection: "doctors",
     ...localeOptions(locale),
     sort: "order",
     limit: 20,
     depth: 1,
   });
+  return {
+    ...result,
+    docs: result.docs.map((doc) => mergeDoctorLocale(doc, locale)),
+  };
 }
 
 export async function getServiceBySlug(locale: Locale, slug: string) {
@@ -54,7 +69,8 @@ export async function getServiceBySlug(locale: Locale, slug: string) {
     limit: 1,
     depth: 1,
   });
-  return result.docs[0] ?? null;
+  const doc = result.docs[0];
+  return doc ? mergeServiceLocale(doc, locale) : null;
 }
 
 export async function getDoctorBySlug(locale: Locale, slug: string) {
@@ -66,7 +82,8 @@ export async function getDoctorBySlug(locale: Locale, slug: string) {
     limit: 1,
     depth: 2,
   });
-  return result.docs[0] ?? null;
+  const doc = result.docs[0];
+  return doc ? mergeDoctorLocale(doc, locale) : null;
 }
 
 export async function getSettings(locale: Locale): Promise<Setting | null> {
@@ -117,12 +134,14 @@ export async function getPageBySlug(locale: Locale, slug: string): Promise<Page 
     limit: 1,
     depth: 2,
   });
-  return result.docs[0] ?? null;
+  return result.docs[0]
+    ? mergePageLocale(result.docs[0], locale)
+    : null;
 }
 
 export async function getPublishedBlogPosts(locale: Locale) {
   const payload = await getPayloadClient();
-  return payload.find({
+  const result = await payload.find({
     collection: "blog-posts",
     ...localeOptions(locale),
     where: { _status: { equals: "published" } },
@@ -130,6 +149,10 @@ export async function getPublishedBlogPosts(locale: Locale) {
     limit: 50,
     depth: 1,
   });
+  return {
+    ...result,
+    docs: result.docs.map((doc) => mergeBlogLocale(doc, locale)),
+  };
 }
 
 export async function getBlogPostBySlug(
@@ -146,18 +169,24 @@ export async function getBlogPostBySlug(
     limit: 1,
     depth: 2,
   });
-  return result.docs[0] ?? null;
+  return result.docs[0]
+    ? mergeBlogLocale(result.docs[0], locale)
+    : null;
 }
 
 export async function getDepartments(locale: Locale) {
   const payload = await getPayloadClient();
-  return payload.find({
+  const result = await payload.find({
     collection: "departments",
     ...localeOptions(locale),
     sort: "order",
     limit: 20,
     depth: 1,
   });
+  return {
+    ...result,
+    docs: result.docs.map((doc) => mergeDepartmentLocale(doc, locale)),
+  };
 }
 
 export async function getDepartmentBySlug(
@@ -172,7 +201,9 @@ export async function getDepartmentBySlug(
     limit: 1,
     depth: 2,
   });
-  return result.docs[0] ?? null;
+  return result.docs[0]
+    ? mergeDepartmentLocale(result.docs[0], locale)
+    : null;
 }
 
 export async function getRelatedServices(
@@ -195,7 +226,7 @@ export async function getRelatedServices(
     limit,
     depth: 0,
   });
-  return result.docs;
+  return result.docs.map((doc) => mergeServiceLocale(doc, locale));
 }
 
 export async function getRelatedDoctors(
@@ -211,7 +242,7 @@ export async function getRelatedDoctors(
     limit,
     depth: 0,
   });
-  return result.docs;
+  return result.docs.map((doc) => mergeDoctorLocale(doc, locale));
 }
 
 export async function getRelatedBlogPosts(
@@ -235,5 +266,5 @@ export async function getRelatedBlogPosts(
     limit,
     depth: 0,
   });
-  return result.docs;
+  return result.docs.map((doc) => mergeBlogLocale(doc, locale));
 }

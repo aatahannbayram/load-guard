@@ -1,4 +1,5 @@
 import { getPanelPayloadReq } from "@/lib/panel/auth";
+import { doctorAssignedWhere } from "@/lib/panel/query-scope";
 import type { Appointment, HealthTourismRequest } from "@/payload-types";
 import {
   extractFinancial,
@@ -8,7 +9,8 @@ import {
 } from "@/lib/panel/finance";
 
 async function findAllFinancialDocs() {
-  const { payload, req } = await getPanelPayloadReq();
+  const { payload, req, user } = await getPanelPayloadReq();
+  const scopeWhere = doctorAssignedWhere(user);
   const appointments: Appointment[] = [];
   const healthTourism: HealthTourismRequest[] = [];
 
@@ -19,6 +21,7 @@ async function findAllFinancialDocs() {
       const result = await payload.find({
         collection,
         req,
+        ...(scopeWhere ? { where: scopeWhere } : {}),
         limit: 100,
         page,
         depth: 0,

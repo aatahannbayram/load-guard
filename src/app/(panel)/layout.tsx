@@ -1,7 +1,7 @@
-import { NextIntlClientProvider } from "next-intl";
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
-import { getPanelMessages, resolvePanelLocale } from "@/lib/panel/locale";
+import { PanelIntlProvider } from "@/components/panel/panel-intl-provider";
+import { getPanelIntl, resolvePanelLocale } from "@/lib/panel/locale";
 import { getPanelTranslator } from "@/lib/panel/translations";
 import "../globals.css";
 
@@ -30,15 +30,14 @@ export default async function PanelRootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const locale = await resolvePanelLocale();
-  const messages = await getPanelMessages(locale);
+  const { locale, messages } = await getPanelIntl();
 
   return (
     <html lang={locale} className={`${inter.variable} ${newsreader.variable}`}>
       <body className="panel-app min-h-screen bg-panel-bg font-sans antialiased">
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <PanelIntlProvider locale={locale} messages={messages}>
           {children}
-        </NextIntlClientProvider>
+        </PanelIntlProvider>
       </body>
     </html>
   );

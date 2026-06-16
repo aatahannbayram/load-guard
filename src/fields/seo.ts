@@ -1,4 +1,5 @@
 import type { Field } from "payload";
+import { ADMIN_DESCRIPTIONS } from "@/lib/cms-admin";
 
 /** Reusable SEO group, attached to every public-facing collection. */
 export const seoField: Field = {
@@ -6,8 +7,7 @@ export const seoField: Field = {
   label: "SEO",
   type: "group",
   admin: {
-    description:
-      "Search engine settings. Leave empty to fall back to the document title/excerpt.",
+    description: ADMIN_DESCRIPTIONS.seoGroup,
   },
   fields: [
     {
@@ -40,8 +40,7 @@ export const seoField: Field = {
       localized: true,
       maxLength: 320,
       admin: {
-        description:
-          "AEO: AI arama motorları için kısa, net cevap (2–3 cümle). Sayfa özeti gibi yazın.",
+        description: ADMIN_DESCRIPTIONS.aeoSummary,
       },
     },
     {
@@ -49,7 +48,7 @@ export const seoField: Field = {
       type: "array",
       localized: true,
       admin: {
-        description: "SSS, FAQ schema ve AI yanıtları için soru-cevap çiftleri.",
+        description: ADMIN_DESCRIPTIONS.faqItems,
       },
       fields: [
         { name: "question", type: "text", required: true },
@@ -68,6 +67,6 @@ export const slugField: Field = {
   index: true,
   admin: {
     position: "sidebar",
-    description: "URL segment, e.g. “cataract-surgery”. Same for all languages.",
+    description: ADMIN_DESCRIPTIONS.slug,
   },
 };

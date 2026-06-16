@@ -6,15 +6,16 @@ import { motion, useReducedMotion } from "framer-motion";
 import { PillButtonLink } from "@/components/ui/pill-button-link";
 import { Reveal } from "@/components/ui/reveal";
 
-import { CLINIC_BANNERS } from "@/lib/visual-assets";
+import { HEALTH_TOURISM_IMAGES } from "@/lib/visual-assets";
 
-const PATIENT_IMAGE = CLINIC_BANNERS.examHuvitz;
+const CTA_IMAGE = HEALTH_TOURISM_IMAGES.tirana;
 
 type HealthTourismCtaClientProps = {
   badge: string;
   title: string;
   subtitle: string;
   cta: string;
+  imageAlt: string;
 };
 
 export function HealthTourismCtaClient({
@@ -22,6 +23,7 @@ export function HealthTourismCtaClient({
   title,
   subtitle,
   cta,
+  imageAlt,
 }: HealthTourismCtaClientProps) {
   const reduced = useReducedMotion();
 
@@ -67,10 +69,10 @@ export function HealthTourismCtaClient({
 
               <div className="relative min-h-[220px] lg:min-h-full">
                 <Image
-                  src={PATIENT_IMAGE}
-                  alt=""
+                  src={CTA_IMAGE}
+                  alt={imageAlt}
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 360px"
                 />
                 <div

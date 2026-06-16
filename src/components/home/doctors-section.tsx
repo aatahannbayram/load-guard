@@ -28,7 +28,7 @@ export async function DoctorsSection({ doctors }: DoctorsSectionProps) {
               title={
                 <>
                   {t("title")}{" "}
-                  <em className="text-accent-500 italic">{t("titleAccent")}</em>
+                  <em className="text-accent-800 italic">{t("titleAccent")}</em>
                 </>
               }
               subtitle={t("subtitle")}
@@ -37,7 +37,7 @@ export async function DoctorsSection({ doctors }: DoctorsSectionProps) {
           <Reveal delay={0.1}>
             <Link
               href="/doctors"
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-cream-300 bg-cream-50 px-4 py-2 text-sm font-medium text-primary-700 transition-colors duration-200 hover:border-primary-200 hover:bg-primary-50 hover:text-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-cream-300 bg-cream-50 px-4 py-2 text-sm font-medium text-primary-800 transition-colors duration-200 hover:border-primary-200 hover:bg-primary-50 hover:text-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40"
             >
               {t("viewAll")}
               <ArrowUpRight className="size-4" aria-hidden />
@@ -51,7 +51,6 @@ export async function DoctorsSection({ doctors }: DoctorsSectionProps) {
               <DoctorCard
                 doctor={doctor}
                 viewProfileLabel={t("viewProfile")}
-                placeholderNote={tHome("photoPlaceholder")}
               />
             </Reveal>
           ))}

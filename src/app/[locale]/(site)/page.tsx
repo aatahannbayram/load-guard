@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { getHomepageData } from "@/lib/site";
 import { FaqPageJsonLd, MedicalBusinessJsonLd } from "@/components/seo/json-ld";
 import { buildLocaleMetadata } from "@/lib/seo/metadata";
+import { getListPageSeo } from "@/lib/content/seo";
 import { absoluteUrl } from "@/lib/seo/site-url";
 import { SiteShell } from "@/components/layout/site-shell";
 import { HeroSection } from "@/components/home/hero-section";
@@ -25,12 +26,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "home" });
+  const seo = getListPageSeo("home", locale as Locale);
   return buildLocaleMetadata({
     locale,
     path: "/",
-    title: t("metaTitle"),
-    description: t("metaDescription"),
+    title: seo.metaTitle,
+    description: seo.metaDescription,
   });
 }
 
@@ -58,7 +59,7 @@ export default async function HomePage({
       {faqItems.length > 0 ? <FaqPageJsonLd items={faqItems} /> : null}
       <HeroSection leadDoctor={data.leadDoctor} />
       <ClinicVideoScrollSection />
-      <StatsBar serviceCount={data.serviceCount} doctorCount={data.doctorCount} />
+      <StatsBar doctorCount={data.doctorCount} />
       <ServicesBento services={data.services} />
       <CareProcessSection />
       <ClinicStoryParallax />

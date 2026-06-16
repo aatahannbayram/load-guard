@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Activity, Stethoscope, Users } from "lucide-react";
 import type { DoctorWorkload } from "@/lib/panel/clinical-cycle";
+import { PanelPhaseBadge } from "@/components/panel/panel-status-badges";
 import { usePanelMotion } from "@/components/panel/panel-motion";
 import { cn } from "@/lib/utils";
 
@@ -77,20 +78,28 @@ export function DoctorWorkloadBoard({
                   <p className="text-xs text-panel-muted">Atanmış aktif vaka yok</p>
                 ) : (
                   <ul className="space-y-1.5">
-                    {doctor.cases.map((c) => (
+                    {doctor.cases.slice(0, 6).map((c) => (
                       <li key={c.id}>
                         <button
                           type="button"
                           onClick={() => onSelectCase?.(c.id)}
-                          className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-panel-border bg-panel-50 px-2.5 py-1.5 text-left text-xs hover:border-panel-300 hover:bg-white"
+                          className="flex w-full cursor-pointer flex-col gap-1 rounded-lg border border-panel-border bg-panel-50 px-2.5 py-1.5 text-left text-xs hover:border-panel-300 hover:bg-white"
                         >
-                          <span className="truncate font-medium text-panel-ink">{c.name}</span>
-                          <span className="shrink-0 text-panel-muted">
-                            {c.scheduledTime ?? "-"}
+                          <span className="flex items-center justify-between gap-2">
+                            <span className="truncate font-medium text-panel-ink">{c.name}</span>
+                            <span className="shrink-0 text-panel-muted">
+                              {c.scheduledTime ?? "-"}
+                            </span>
                           </span>
+                          <PanelPhaseBadge phase={c.carePhase} />
                         </button>
                       </li>
                     ))}
+                    {doctor.cases.length > 6 ? (
+                      <li className="text-[10px] text-panel-muted">
+                        +{doctor.cases.length - 6} vaka daha — Doktorlar sayfasında
+                      </li>
+                    ) : null}
                   </ul>
                 )}
               </motion.article>

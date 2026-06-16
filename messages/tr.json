@@ -1,12 +1,12 @@
 {
   "common": {
     "brand": "See Well",
-    "tagline": "Göz Kliniği & Oküloplastik Cerrahi",
+    "tagline": "Okülofasiyal, Yüz & Göz Estetiği",
     "bookAppointment": "Randevu Al",
     "bookShort": "Randevu",
     "ourServices": "Hizmetlerimiz",
     "learnMore": "Daha fazla",
-    "trustLine": "13+ yıl deneyim · Türk uzman ekip · Blloku, Tiran"
+    "trustLine": "13+ yıl · 36.000+ göz operasyonu · Blloku, Tiran"
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -21,26 +21,26 @@
     "mobileMenu": "Ana menü"
   },
   "hero": {
-    "titleStart": "Dünyayı yeniden",
-    "titleAccent": "net",
-    "titleEnd": "görün.",
-    "subtitle": "Tiran'ın kalbinde ileri göz sağlığı ve oküloplastik cerrahi, deneyimli Türk ve Arnavut uzman ekibiyle."
+    "titleStart": "İyi",
+    "titleAccent": "görüyor",
+    "titleEnd": "musunuz?",
+    "subtitle": "See Well'de emin olun. Blloku, Tiran'ın kalbinde deneyimli Türk ve Arnavut uzmanlarımız ileri tanı, göz cerrahisi ve okülofasiyal bakım sunar."
   },
   "home": {
-    "metaTitle": "See Well | Tiran Göz Kliniği & Oküloplastik Cerrahi",
-    "metaDescription": "Tiran'da ileri göz bakımı, göz cerrahisi ve oküloplastik estetik. 13+ yıllık deneyim, Türk uzman kadro.",
-    "photoPlaceholder": "Yüksek çözünürlüklü klinik fotoğraf ile değiştirin",
+    "metaTitle": "See Well | Okülofasiyal, Yüz & Göz Estetiği — Tiran",
+    "metaDescription": "Blloku, Tiran'da ileri göz muayenesi, cerrahi ve okülofasiyal estetik. 13+ yıl, 36.000+ operasyon, Türk uzman kadro.",
     "stats": {
       "years": "Yıllık deneyim",
       "yearsValue": "13+",
       "yearsHint": "2011'den beri Tiran'da güvenilir göz bakımı",
-      "services": "Tedavi & prosedür",
-      "servicesHint": "Muayeneden ileri cerrahi ve estetiğe",
-      "specialists": "Uzman ekip üyesi",
-      "specialistsHint": "Türk ve Arnavut oftalmoloji uzmanları",
-      "countries": "Hasta kabul ettiğimiz ülke",
-      "countriesValue": "20+",
-      "countriesHint": "Her yıl koordine edilen uluslararası hastalar"
+      "doctors": "Göz doktoru",
+      "doctorsHint": "Türk ve Arnavut oftalmoloji uzmanları",
+      "branches": "Lokasyon",
+      "branchesValue": "2",
+      "branchesHint": "Tiran kliniği ve Türkiye partner ağı",
+      "operations": "Göz operasyonu",
+      "operationsValue": "36.000+",
+      "operationsHint": "Kuruluştan bu yana koordine edilen operasyonlar"
     },
     "services": {
       "eyebrow": "Tedavi alanlarımız",
@@ -70,31 +70,33 @@
       "ratingValue": "4.9",
       "ratingSuffix": "/ 5",
       "ratingSummary": "Hastalar net iletişim, modern olanaklar ve ilgili takibi takdir ediyor.",
+      "googleRatingLabel": "Google puanı",
       "viewAll": "Randevu alın",
       "carouselLabel": "Hasta yorumları",
       "items": [
         {
           "quote": "İlk aramadan kontrole kadar profesyonel bir süreç. Ekip katarakt ameliyatımın her adımını net bir şekilde anlattı.",
-          "author": "Tiran'dan hasta",
-          "detail": "Katarakt ameliyatı · 2024"
+          "author": "A.M.",
+          "detail": "Katarakt ameliyatı · Tiran · 2024"
         },
         {
           "quote": "Konsültasyon için yurt dışından geldim. Klinik modern, düzenli ve ekip süreç boyunca kendimi güvende hissettirdi.",
-          "author": "Uluslararası hasta",
+          "author": "E.K.",
           "detail": "Sağlık turizmi · 2024"
         },
         {
           "quote": "Dr. Topi ve ekibi ilgili ve titizdi. Baskı olmadan dürüst yönlendirme yapılmasını takdir ettim.",
-          "author": "Arnavutluk'tan hasta",
-          "detail": "Göz muayenesi · 2025"
+          "author": "L.P.",
+          "detail": "Göz muayenesi · Arnavutluk · 2025"
         }
       ]
     },
     "healthTourism": {
       "badge": "Uluslararası hastalar",
-      "title": "Göz sağlığı için Arnavutluk'a mı geliyorsunuz?",
-      "subtitle": "Tiran'a gelen hastalar için konsültasyon, tedavi planlaması ve takip koordinasyonu, İngilizce konuşan ekip ve Blloku'da merkezi konum.",
-      "cta": "Ekibimizle iletişime geçin"
+      "title": "Sağlık hizmetleri için Arnavutluk'a mı geliyorsunuz?",
+      "subtitle": "Göz sağlığı ve plastik cerrahi dahil; Tiran'a gelen hastalar için konsültasyon, tedavi planlaması ve takip koordinasyonu. İngilizce konuşan ekip, Blloku'da merkezi konum.",
+      "cta": "Ekibimizle iletişime geçin",
+      "imageAlt": "See Well kliniği resepsiyon alanı, Tiran"
     },
     "location": {
       "eyebrow": "Bizi ziyaret edin",
@@ -175,22 +177,22 @@
     "healthTourismProcess": {
       "eyebrow": "Sağlık turizmi",
       "title": "Sağlık turizmi süreci",
-      "subtitle": "Tiran'daki muayeneden Türkiye'deki ikinci görüşe ve kişisel tedavi planına kadar adım adım yanınızdayız.",
+      "subtitle": "İlk değerlendirmeden ikinci görüşe ve size özel tedavi planına kadar uluslararası hasta yolculuğunuzun her adımında yanınızdayız.",
       "cta": "Sağlık turizmi hakkında",
-      "imageAlt": "See Well'de HUVITZ ile ileri tanı görüntüleme",
-      "imageCaption": "Detaylı tanı ve tedavi planı, kişisel sağlık turizmi paketinizin temelini oluşturur.",
+      "imageAlt": "See Well'de modern klinik değerlendirme ve tanı",
+      "imageCaption": "Kapsamlı değerlendirme ve tedavi planı, kişisel sağlık turizmi paketinizin temelini oluşturur.",
       "steps": [
         {
-          "title": "See Well'de göz muayenesi",
-          "description": "Hastalarımız Dr. Topi tarafından kapsamlı göz muayenesinden geçirilir; görme keskinliği ve gerekli tanı testleri uygulanır."
+          "title": "See Well'de ilk değerlendirme",
+          "description": "Uzman ekibimiz kapsamlı sağlık değerlendirmesi yapar; öykü alınır, gerekli muayene ve tanı testleri uygulanır."
         },
         {
-          "title": "Türk doktorlardan ikinci görüş",
-          "description": "Bulgular, partner tesislerimizdeki Türk uzman hekimlerle paylaşılır; uluslararası standartlarda ikinci görüş alınır."
+          "title": "Uzman ikinci görüş",
+          "description": "Bulgular, partner merkezlerimizdeki alanında uzman hekimlerle paylaşılır; uluslararası standartlarda ikinci görüş alınır."
         },
         {
-          "title": "Tedavi belirleme ve teklif",
-          "description": "Kesin tanı ve en uygun tedavi yöntemi belirlendikten sonra detaylı sağlık turizmi paketi hazırlanır ve hastamızla paylaşılır."
+          "title": "Tedavi planı ve teklif",
+          "description": "Kesin tanı ve en uygun tedavi yöntemi belirlendikten sonra seyahat, konaklama ve takip adımlarını içeren detaylı paket hazırlanır."
         }
       ]
     },
@@ -231,7 +233,13 @@
       "back": "Tüm hizmetler",
       "ctaTitle": "Konsültasyon randevusu almaya hazır mısınız?",
       "ctaSubtitle": "Uzman ekibimizle randevu planlamak için bizimle iletişime geçin.",
-      "procedureCaption": "See Well'de prosedür ve teknoloji, klinik ortam görseli"
+      "procedureCaption": "See Well'de prosedür ve teknoloji, klinik ortam görseli",
+      "detail": {
+        "heading": "Ne beklemeli",
+        "procedureDuration": "Prosedür süresi",
+        "recoveryTime": "İyileşme süresi",
+        "candidacy": "Kimler uygun adaydır"
+      }
     },
     "doctors": {
       "metaTitle": "Doktorlarımız & Ekibimiz",
@@ -353,6 +361,8 @@
       "firstName": "Ad",
       "lastName": "Soyad",
       "phone": "Telefon",
+      "phoneCountryCode": "Ülke kodu",
+      "phonePlaceholder": "67 600 8778",
       "email": "E-posta (isteğe bağlı)",
       "service": "İlgilendiğiniz hizmet",
       "servicePlaceholder": "Hizmet seçin (isteğe bağlı)",
@@ -398,6 +408,8 @@
       "lastName": "Soyad",
       "country": "İkamet ülkesi",
       "phone": "Telefon / WhatsApp",
+      "phoneCountryCode": "Ülke kodu",
+      "phonePlaceholder": "67 600 8778",
       "email": "E-posta (isteğe bağlı)",
       "service": "İlgilendiğiniz tedavi",
       "servicePlaceholder": "Hizmet seçin (isteğe bağlı)",
@@ -453,10 +465,10 @@
   "panel": {
     "login": {
       "metaTitle": "See Well | Panel girişi",
-      "metaDescription": "See Well Göz Kliniği operasyon paneli güvenli giriş.",
+      "metaDescription": "See Well klinik operasyon paneli güvenli giriş.",
       "eyebrow": "Klinik yönetim paneli",
       "heroTitle": "See Well operasyonlarını tek merkezden yönetin",
-      "heroSubtitle": "Randevular, sağlık turizmi talepleri, hasta kayıtları ve finans, güvenli kurumsal erişim.",
+      "heroSubtitle": "Randevular, sağlık turizmi talepleri, hasta kayıtları ve finans — güvenli kurumsal erişim.",
       "features": {
         "appointments": {
           "title": "Randevu & talep takibi",
@@ -503,6 +515,8 @@
       "content": "İçerik",
       "tools": "Araçlar",
       "dashboard": "Dashboard",
+      "myDashboard": "Doktor panelim",
+      "doctorWorkspace": "Doktor alanı",
       "booking": "Randevu Merkezi",
       "leads": "Lead CRM",
       "operations": "Operasyonlar",
@@ -531,7 +545,8 @@
       "roles": {
         "admin": "Yönetici",
         "reception": "Resepsiyon",
-        "editor": "Editör"
+        "editor": "Editör",
+        "doctor": "Doktor"
       }
     },
     "analytics": {

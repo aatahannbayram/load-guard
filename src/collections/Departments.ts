@@ -1,11 +1,11 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
 import { seoField, slugField } from "@/fields/seo";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
 export const Departments: CollectionConfig = {
   slug: "departments",
-  labels: { singular: "Bölüm", plural: "Bölümler" },
+  labels: COLLECTION_LABELS.departments,
   admin: {
     useAsTitle: "title",
     group: CMS_GROUPS.content,

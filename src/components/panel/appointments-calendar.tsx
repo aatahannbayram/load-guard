@@ -1,13 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarPlus, Phone, Plus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CalendarDay, RecentRequest } from "@/lib/panel/dashboard";
 import type { PanelFormOption } from "@/lib/panel/nav-counts";
 import { PhoneBookingDrawer } from "@/components/panel/phone-booking-drawer";
+import { RequestDetailDrawer } from "@/components/panel/request-detail-drawer";
+import {
+  PanelPhaseBadge,
+  PanelStatusBadge,
+  PanelTypeBadge,
+  phaseDotColors,
+} from "@/components/panel/panel-status-badges";
 import { usePanelMotion } from "@/components/panel/panel-motion";
+import type { CarePhase } from "@/lib/panel/dashboard";
 
 const weekdayLabels = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 
@@ -50,29 +58,12 @@ function formatDayLabel(date: string) {
   });
 }
 
-function statusLabel(status: RecentRequest["status"]) {
-  if (status === "new") return "Yeni";
-  if (status === "confirmed") return "Onaylandı";
-  return "İptal";
-}
-
-function sourceLabel(source?: RecentRequest["source"]) {
-  if (source === "phone") return "Telefon";
-  if (source === "walk-in") return "Yüz yüze";
-  if (source === "referral") return "Referans";
-  return "Web";
-}
-
-function phaseLabel(phase?: RecentRequest["carePhase"]) {
-  const map: Record<string, string> = {
-    intake: "Kayıt",
-    "pre-op": "Pre-op",
-    operation: "Operasyon",
-    "post-op": "Post-op",
-    "follow-up": "Kontrol",
-    completed: "Tamam",
-  };
-  return phase ? map[phase] ?? phase : null;
+function uniquePhases(requests: RecentRequest[]): CarePhase[] {
+  const phases = new Set<CarePhase>();
+  for (const r of requests) {
+    if (r.carePhase && r.status !== "cancelled") phases.add(r.carePhase);
+  }
+  return Array.from(phases).slice(0, 4);
 }
 
 type AppointmentsCalendarProps = {
@@ -93,11 +84,12 @@ export function AppointmentsCalendar({
   requestsByPreferredDate,
   doctors,
   services,
-  openBookingOnDayClick = true,
+  openBookingOnDayClick = false,
 }: AppointmentsCalendarProps) {
   const today = new Date().toISOString().slice(0, 10);
   const [selectedDate, setSelectedDate] = useState<string | null>(today);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [selectedRequest, setSelectedRequest] = useState<RecentRequest | null>(null);
   const { fadeIn, reduced } = usePanelMotion();
 
   const dayMap = new Map(days.map((d) => [d.date, d]));
@@ -113,8 +105,14 @@ export function AppointmentsCalendar({
     ? (requestsByPreferredDate[selectedDate] ?? [])
     : [];
 
+  const phaseSummary = useMemo(
+    () => uniquePhases(selectedRequests),
+    [selectedRequests],
+  );
+
   const handleDayClick = (date: string) => {
     setSelectedDate(date);
+    setSelectedRequest(null);
     if (openBookingOnDayClick) {
       setBookingOpen(true);
     }
@@ -152,6 +150,8 @@ export function AppointmentsCalendar({
 
           const stats = dayMap.get(cell.date);
           const total = stats?.total ?? 0;
+          const dayRequests = requestsByPreferredDate[cell.date] ?? [];
+          const dayPhases = uniquePhases(dayRequests);
           const isToday = today === cell.date;
           const isSelected = selectedDate === cell.date;
 
@@ -166,16 +166,29 @@ export function AppointmentsCalendar({
                 "flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-panel-500/50",
                 heatClass(total, maxTotal),
                 isToday && "ring-2 ring-panel-500 ring-offset-1 ring-offset-panel-surface",
-                isSelected && !bookingOpen && "ring-2 ring-violet-500/70",
+                isSelected && "ring-2 ring-violet-500/70",
               )}
               aria-pressed={isSelected}
-              aria-label={`${cell.day} ${monthLabel}, ${total} randevu, tıklayarak ekle`}
+              aria-label={`${cell.day} ${monthLabel}, ${total} kayıt`}
             >
               <span className="text-sm">{cell.day}</span>
               {total > 0 ? (
-                <span className="mt-0.5 text-[10px] font-bold tabular-nums opacity-80">
-                  {total}
-                </span>
+                <>
+                  <span className="mt-0.5 text-[10px] font-bold tabular-nums opacity-80">
+                    {total}
+                  </span>
+                  {dayPhases.length > 0 ? (
+                    <span className="mt-0.5 flex gap-0.5">
+                      {dayPhases.map((phase) => (
+                        <span
+                          key={phase}
+                          className={cn("size-1 rounded-full", phaseDotColors[phase])}
+                          aria-hidden
+                        />
+                      ))}
+                    </span>
+                  ) : null}
+                </>
               ) : (
                 <Plus className="mt-0.5 size-3 opacity-40" aria-hidden />
               )}
@@ -185,7 +198,7 @@ export function AppointmentsCalendar({
       </div>
 
       <AnimatePresence mode="wait">
-        {selectedDate && !bookingOpen ? (
+        {selectedDate ? (
           <motion.aside
             key={selectedDate}
             initial={reduced ? false : { opacity: 0, y: 8 }}
@@ -199,7 +212,16 @@ export function AppointmentsCalendar({
                 <p className="text-xs font-semibold uppercase tracking-wide text-panel-muted">
                   Seçilen gün
                 </p>
-                <p className="text-base font-semibold text-panel-ink">{formatDayLabel(selectedDate)}</p>
+                <p className="text-base font-semibold text-panel-ink">
+                  {formatDayLabel(selectedDate)}
+                </p>
+                {phaseSummary.length > 0 ? (
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {phaseSummary.map((phase) => (
+                      <PanelPhaseBadge key={phase} phase={phase} />
+                    ))}
+                  </div>
+                ) : null}
               </div>
               <div className="flex items-center gap-1">
                 <button
@@ -222,39 +244,45 @@ export function AppointmentsCalendar({
             </div>
             {selectedRequests.length === 0 ? (
               <p className="text-sm text-panel-muted">
-                Bu tarihte kayıtlı randevu yok. Güne tıklayarak veya &quot;Randevu ekle&quot; ile
-                yeni kayıt oluşturabilirsiniz.
+                Bu tarihte kayıtlı hasta/randevu yok. &quot;Randevu ekle&quot; ile yeni kayıt
+                oluşturabilirsiniz.
               </p>
             ) : (
-              <ul className="max-h-52 space-y-2 overflow-y-auto">
+              <ul className="max-h-72 space-y-2 overflow-y-auto">
                 {selectedRequests.map((request) => (
-                  <li
-                    key={request.id}
-                    className="rounded-lg border border-panel-border bg-panel-50 px-3 py-2.5 text-sm"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="font-semibold text-panel-ink">{request.name}</p>
-                      {request.scheduledTime ? (
-                        <span className="shrink-0 rounded-md bg-panel-200 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-panel-800">
-                          {request.scheduledTime}
-                        </span>
+                  <li key={request.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRequest(request)}
+                      className="w-full cursor-pointer rounded-lg border border-panel-border bg-panel-50 px-3 py-2.5 text-left text-sm transition-colors hover:border-panel-300 hover:bg-white"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="font-semibold text-panel-ink">{request.name}</p>
+                        {request.scheduledTime ? (
+                          <span className="shrink-0 rounded-md bg-panel-200 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-panel-800">
+                            {request.scheduledTime}
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                        <PanelTypeBadge type={request.type} />
+                        <PanelStatusBadge status={request.status} />
+                        <PanelPhaseBadge phase={request.carePhase} />
+                      </div>
+                      {request.doctorName ? (
+                        <p className="mt-1 text-xs font-medium text-panel-700">
+                          Dr. {request.doctorName}
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-xs text-amber-700">Doktor atanmadı</p>
+                      )}
+                      {request.serviceTitle ? (
+                        <p className="mt-0.5 text-xs text-panel-muted">{request.serviceTitle}</p>
                       ) : null}
-                    </div>
-                    <p className="mt-0.5 text-xs text-panel-muted">
-                      {request.type === "health-tourism" ? "Sağlık turizmi" : "Randevu"} ·{" "}
-                      {statusLabel(request.status)} · {sourceLabel(request.source)}
-                      {phaseLabel(request.carePhase) ? ` · ${phaseLabel(request.carePhase)}` : ""}
-                    </p>
-                    {request.doctorName ? (
-                      <p className="mt-0.5 text-xs font-medium text-panel-700">
-                        Dr. {request.doctorName}
-                      </p>
-                    ) : (
-                      <p className="mt-0.5 text-xs text-amber-700">Doktor atanmadı</p>
-                    )}
-                    {request.allergies ? (
-                      <p className="mt-1 text-xs text-rose-700">⚠ {request.allergies}</p>
-                    ) : null}
+                      {request.allergies ? (
+                        <p className="mt-1 text-xs text-rose-700">⚠ {request.allergies}</p>
+                      ) : null}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -264,7 +292,8 @@ export function AppointmentsCalendar({
       </AnimatePresence>
 
       <p className="mt-3 text-xs text-panel-muted">
-        Güne tıklayın, randevu formu doğrudan açılır. Yoğunluk renkleri tercih edilen tarihlere göre.
+        Güne tıklayın — o günün hastaları, durum ve operasyon aşamaları listelenir. Satıra tıklayarak
+        detay düzenleyin. Renkli noktalar takvim hücrelerinde aktif aşamaları gösterir.
       </p>
 
       <PhoneBookingDrawer
@@ -273,6 +302,13 @@ export function AppointmentsCalendar({
         preferredDate={bookingDate}
         doctors={doctors}
         services={services}
+      />
+
+      <RequestDetailDrawer
+        request={selectedRequest}
+        doctors={doctors}
+        onClose={() => setSelectedRequest(null)}
+        showClinicalForm
       />
     </motion.div>
   );

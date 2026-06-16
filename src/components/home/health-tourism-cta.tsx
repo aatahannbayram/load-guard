@@ -10,6 +10,7 @@ export async function HealthTourismCta() {
       title={t("title")}
       subtitle={t("subtitle")}
       cta={t("cta")}
+      imageAlt={t("imageAlt")}
     />
   );
 }

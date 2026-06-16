@@ -1,33 +1,36 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin, isAdminOrReception } from "@/access/roles";
+import { anyone, isAdmin, isAdminOrReception, isClinicalStaffRead } from "@/access/roles";
 import { createNotifyHook } from "@/hooks/notify";
 import { createAuditHook } from "@/hooks/audit";
 import {
   HEALTH_TOURISM_PII_FIELDS,
   createPiiDecryptHook,
+  createPiiEmailValidateHook,
   createPiiEncryptHook,
 } from "@/hooks/pii-encryption";
 import { crmFields, financialFields } from "@/collections/shared/clinic-request-fields";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { ADMIN_DESCRIPTIONS, CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
+import { piiEmailField } from "@/fields/pii-email";
 
 /** PATIENT DATA (KVKK/GDPR), same protection model as Appointments. */
 export const HealthTourismRequests: CollectionConfig = {
   slug: "health-tourism-requests",
-  labels: { singular: "Sağlık turizmi talebi", plural: "Sağlık turizmi talepleri" },
+  labels: COLLECTION_LABELS.healthTourismRequests,
   admin: {
     useAsTitle: "lastName",
     group: CMS_GROUPS.requests,
     defaultColumns: ["firstName", "lastName", "country", "phone", "status"],
-    description: "Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.",
+    description: ADMIN_DESCRIPTIONS.healthTourismPrivacy,
   },
   access: {
     create: anyone,
-    read: isAdminOrReception,
+    read: isClinicalStaffRead,
     update: isAdminOrReception,
     delete: isAdmin,
   },
   disableDuplicate: true,
   hooks: {
+    beforeValidate: [createPiiEmailValidateHook()],
     beforeChange: [createPiiEncryptHook(HEALTH_TOURISM_PII_FIELDS)],
     afterRead: [createPiiDecryptHook(HEALTH_TOURISM_PII_FIELDS)],
     afterChange: [
@@ -48,7 +51,7 @@ export const HealthTourismRequests: CollectionConfig = {
       ],
     },
     { name: "phone", type: "text", required: true },
-    { name: "email", type: "email" },
+    piiEmailField,
     { name: "country", type: "text", required: true },
     {
       name: "service",
@@ -127,6 +130,25 @@ export const HealthTourismRequests: CollectionConfig = {
     { name: "allergies", type: "textarea" },
     { name: "clinicalNotes", type: "textarea" },
     { name: "clinicalOutcome", type: "textarea" },
+    {
+      type: "collapsible",
+      label: "Memnuniyet",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "patientSatisfaction",
+          type: "number",
+          min: 1,
+          max: 5,
+          admin: { description: "Hasta memnuniyet puanı (1–5).", step: 1 },
+        },
+        {
+          name: "patientFeedback",
+          type: "textarea",
+          admin: { description: "Hasta geri bildirimi / yorum." },
+        },
+      ],
+    },
     ...financialFields,
     ...crmFields,
     {

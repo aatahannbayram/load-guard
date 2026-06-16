@@ -1,10 +1,10 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
 export const Gallery: CollectionConfig = {
   slug: "gallery",
-  labels: { singular: "Galeri öğesi", plural: "Galeri" },
+  labels: COLLECTION_LABELS.gallery,
   admin: {
     useAsTitle: "caption",
     group: CMS_GROUPS.content,

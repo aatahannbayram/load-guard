@@ -1,4 +1,5 @@
 import { getPanelPayloadReq } from "@/lib/panel/auth";
+import { doctorAssignedWhere } from "@/lib/panel/query-scope";
 import type { Appointment, HealthTourismRequest } from "@/payload-types";
 import type { RecentRequest } from "@/lib/panel/dashboard";
 import {
@@ -49,7 +50,8 @@ function mapLead(
 async function findAll<T>(
   collection: "appointments" | "health-tourism-requests",
 ) {
-  const { payload, req } = await getPanelPayloadReq();
+  const { payload, req, user } = await getPanelPayloadReq();
+  const scopeWhere = doctorAssignedWhere(user);
   const docs: T[] = [];
   let page = 1;
   let hasNextPage = true;
@@ -57,6 +59,7 @@ async function findAll<T>(
     const result = await payload.find({
       collection,
       req,
+      ...(scopeWhere ? { where: scopeWhere } : {}),
       limit: 100,
       page,
       depth: 1,

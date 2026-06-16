@@ -1,12 +1,12 @@
 {
   "common": {
     "brand": "See Well",
-    "tagline": "Klinikë Sysh & Kirurgji Okuloplastike",
+    "tagline": "Estetikë okulofaciale, fytyrë & sy",
     "bookAppointment": "Rezervo një Takim",
     "bookShort": "Rezervo",
     "ourServices": "Shërbimet Tona",
     "learnMore": "Mëso më shumë",
-    "trustLine": "13+ vite përvojë · Ekip specialistësh turq · Blloku, Tiranë"
+    "trustLine": "13+ vite · 36.000+ procedura syri · Blloku, Tiranë"
   },
   "nav": {
     "home": "Kreu",
@@ -21,26 +21,26 @@
     "mobileMenu": "Menu kryesore"
   },
   "hero": {
-    "titleStart": "Shihe botën",
-    "titleAccent": "qartë",
-    "titleEnd": "sërish.",
-    "subtitle": "Kujdes i avancuar për sytë dhe kirurgji okuloplastike në zemër të Tiranës, nga një ekip me përvojë specialistësh turq dhe shqiptarë."
+    "titleStart": "A po",
+    "titleAccent": "See Well",
+    "titleEnd": "?",
+    "subtitle": "Sigurohuni që po. Në zemër të Bllokut, Tiranë, specialistët tanë turq dhe shqiptarë ofrojnë diagnostikë të avancuar, oftalmologji, kirurgji dhe kujdes okulofacial."
   },
   "home": {
-    "metaTitle": "See Well | Klinikë Sysh & Kirurgji Okuloplastike në Tiranë",
-    "metaDescription": "Kujdes i avancuar për sytë, kirurgji syri dhe estetikë okuloplastike në Tiranë, Shqipëri. 13+ vite përvojë me ekip specialistësh turq.",
-    "photoPlaceholder": "Zëvendëso me foto klinike me rezolucion të lartë",
+    "metaTitle": "See Well | Estetikë okulofaciale, fytyrë & sy në Tiranë",
+    "metaDescription": "Ekzaminime, kirurgji syri dhe estetikë okulofaciale në Blloku, Tiranë. 13+ vite, 36.000+ procedura, ekip specialist turk.",
     "stats": {
       "years": "Vite përvojë",
       "yearsValue": "13+",
       "yearsHint": "Kujdes i besueshëm i syve në Tiranë që nga 2011",
-      "services": "Trajtime & procedura",
-      "servicesHint": "Nga ekzaminimet te kirurgjia dhe estetika",
-      "specialists": "Anëtarë ekipi specialist",
-      "specialistsHint": "Ekspertë turq dhe shqiptarë oftalmologjikë",
-      "countries": "Vende nga vijnë pacientët",
-      "countriesValue": "20+",
-      "countriesHint": "Pacientë ndërkombëtarë të koordinuar çdo vit"
+      "doctors": "Mjekë syri",
+      "doctorsHint": "Ekspertë turq dhe shqiptarë oftalmologjikë",
+      "branches": "Lokacione",
+      "branchesValue": "2",
+      "branchesHint": "Klinika në Tiranë dhe rrjet partner në Turqi",
+      "operations": "Procedura syri",
+      "operationsValue": "36.000+",
+      "operationsHint": "Operacione të koordinuara që nga themelimi"
     },
     "services": {
       "eyebrow": "Çfarë trajtojmë",
@@ -70,31 +70,33 @@
       "ratingValue": "4.9",
       "ratingSuffix": "/ 5",
       "ratingSummary": "Pacientët vlerësojnë komunikimin e qartë, ambientin modern dhe ndjekjen e kujdesshme.",
+      "googleRatingLabel": "Vlerësimi në Google",
       "viewAll": "Rezervo konsultë",
       "carouselLabel": "Komente pacientësh",
       "items": [
         {
           "quote": "Profesionalizëm që nga telefonata e parë deri në kontrollin pasues. Ekipi shpjegoi çdo hap të procedurës së kataraktit qartë.",
-          "author": "Pacient nga Tirana",
-          "detail": "Kirurgji katarakti · 2024"
+          "author": "A.M.",
+          "detail": "Kirurgji katarakti · Tiranë · 2024"
         },
         {
           "quote": "Udha nga jashtë për konsultë. Klinika është moderne, e organizuar, dhe stafi më bëri të ndihesha rehat gjatë gjithë procesit.",
-          "author": "Pacient ndërkombëtar",
+          "author": "E.K.",
           "detail": "Turizëm shëndetësor · 2024"
         },
         {
           "quote": "Dr. Topi dhe ekipi ishin të kujdesshëm dhe të hollësishëm. Vlerësova udhëzimin e sinqertë pa asnjë presion.",
-          "author": "Pacient nga Shqipëria",
-          "detail": "Ekzaminim syri · 2025"
+          "author": "L.P.",
+          "detail": "Ekzaminim syri · Shqipëri · 2025"
         }
       ]
     },
     "healthTourism": {
       "badge": "Pacientë ndërkombëtarë",
-      "title": "Po udhëtoni në Shqipëri për kujdesin e syve?",
-      "subtitle": "Koordinojmë konsultat, planifikimin e trajtimit dhe ndjekjen për pacientët që vizitojnë Tiranën, me staf që flet anglisht dhe vendodhje qendrore në Blloku.",
-      "cta": "Kontaktoni ekipin tonë"
+      "title": "Po udhëtoni në Shqipëri për shërbime shëndetësore?",
+      "subtitle": "Përfshirë oftalmologjinë dhe kirurgjinë plastike — koordinojmë konsultat, planifikimin e trajtimit dhe ndjekjen për pacientët që vizitojnë Tiranën, me staf që flet anglisht dhe vendodhje qendrore në Blloku.",
+      "cta": "Kontaktoni ekipin tonë",
+      "imageAlt": "Resepsioni i klinikës See Well në Tiranë"
     },
     "location": {
       "eyebrow": "Na vizitoni",
@@ -175,22 +177,22 @@
     "healthTourismProcess": {
       "eyebrow": "Turizmi shëndetësor",
       "title": "Procesi i turizmit shëndetësor",
-      "subtitle": "Nga ekzaminimi në Tiranë deri te mendimi i dytë në Turqi dhe plani personal i trajtimit, jemi pranë jush në çdo hap.",
+      "subtitle": "Nga vlerësimi fillestar deri te mendimi i dytë specialist dhe plani personal i kujdesit, jemi pranë jush në çdo hap të udhëtimit tuaj si pacient ndërkombëtar.",
       "cta": "Mësoni për turizmin shëndetësor",
-      "imageAlt": "Imazheri diagnostike HUVITZ në See Well",
-      "imageCaption": "Diagnostikimi i detajuar dhe plani i trajtimit janë baza e paketës suaj të turizmit shëndetësor.",
+      "imageAlt": "Vlerësim klinik modern dhe diagnostikim në See Well",
+      "imageCaption": "Vlerësimi i plotë dhe plani i trajtimit janë baza e paketës suaj të turizmit shëndetësor.",
       "steps": [
         {
-          "title": "Ekzaminimi i syve në See Well",
-          "description": "Pacientët tanë ekzaminohen nga Dr. Topi me teste të plota të shikimit dhe diagnostikimin e nevojshëm."
+          "title": "Vlerësimi fillestar në See Well",
+          "description": "Ekipi ynë specialist kryen vlerësim të plotë shëndetësor: histori mjekësore, ekzaminim dhe teste diagnostikuese sipas nevojës."
         },
         {
-          "title": "Mendimi i dytë nga mjekët turq",
-          "description": "Gjetjet ndahen me specialistët partner në Turqi për një mendim të dytë sipas standardeve ndërkombëtare."
+          "title": "Mendimi i dytë specialist",
+          "description": "Gjetjet shqyrtohen me specialistë partnerë për një mendim të dytë sipas standardeve ndërkombëtare para vendimit për trajtim."
         },
         {
-          "title": "Përcaktimi i trajtimit dhe oferta",
-          "description": "Pas konfirmimit të diagnozës dhe metodës më të mirë të trajtimit, përgatitet një paketë e detajuar turizmi shëndetësor dhe ndahet me pacientin."
+          "title": "Plani i trajtimit dhe oferta",
+          "description": "Pas konfirmimit të diagnozës dhe metodës më të mirë të trajtimit, përgatitet një paketë e detajuar që përfshin udhëtimin, kujdesin dhe ndjekjen."
         }
       ]
     },
@@ -231,7 +233,13 @@
       "back": "Të gjitha shërbimet",
       "ctaTitle": "Gati për të rezervuar një konsultë?",
       "ctaSubtitle": "Na kontaktoni për të planifikuar një takim me ekipin tonë specialist.",
-      "procedureCaption": "Procedura dhe teknologji në See Well | ilustrim i ambientit klinik"
+      "procedureCaption": "Procedura dhe teknologji në See Well | ilustrim i ambientit klinik",
+      "detail": {
+        "heading": "Çfarë të prisni",
+        "procedureDuration": "Kohëzgjatja e procedurës",
+        "recoveryTime": "Koha e rikuperimit",
+        "candidacy": "Kush është kandidat i përshtatshëm"
+      }
     },
     "doctors": {
       "metaTitle": "Mjekët & Ekipi Ynë",
@@ -353,6 +361,8 @@
       "firstName": "Emri",
       "lastName": "Mbiemri",
       "phone": "Telefoni",
+      "phoneCountryCode": "Kodi i vendit",
+      "phonePlaceholder": "67 600 8778",
       "email": "Email (opsional)",
       "service": "Shërbimi i interesit",
       "servicePlaceholder": "Zgjidhni një shërbim (opsional)",
@@ -398,6 +408,8 @@
       "lastName": "Mbiemri",
       "country": "Vendi i banimit",
       "phone": "Telefoni / WhatsApp",
+      "phoneCountryCode": "Kodi i vendit",
+      "phonePlaceholder": "67 600 8778",
       "email": "Email (opsional)",
       "service": "Trajtimi i interesit",
       "servicePlaceholder": "Zgjidhni një shërbim (opsional)",
@@ -503,6 +515,8 @@
       "content": "Përmbajtje",
       "tools": "Mjete",
       "dashboard": "Paneli",
+      "myDashboard": "Paneli im",
+      "doctorWorkspace": "Zona e mjekut",
       "booking": "Qendra e takimeve",
       "leads": "Lead CRM",
       "operations": "Operacionet",
@@ -531,7 +545,8 @@
       "roles": {
         "admin": "Administrator",
         "reception": "Recepsion",
-        "editor": "Editor"
+        "editor": "Editor",
+        "doctor": "Mjek"
       }
     },
     "analytics": {

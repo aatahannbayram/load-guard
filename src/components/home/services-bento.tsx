@@ -44,25 +44,29 @@ export async function ServicesBento({ services }: ServicesBentoProps) {
         </Reveal>
 
         {featured ? (
-          <div className="mt-16 grid gap-5 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
-            <Reveal className="lg:col-span-7 lg:row-span-2">
+          <div className="mt-14 grid auto-rows-fr gap-4 sm:gap-5 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
+            <Reveal className="h-full lg:col-span-7 lg:row-span-2">
               <ServiceTile
                 service={featured}
                 categoryLabel={categoryLabel(featured.category)}
                 learnMoreLabel={tCommon("learnMore")}
                 locale={locale}
                 featured
-                className="min-h-[300px] lg:min-h-full"
+                className="min-h-[320px] lg:min-h-[520px]"
               />
             </Reveal>
             {secondary.slice(0, 2).map((service, i) => (
-              <Reveal key={service.id} delay={0.08 * (i + 1)} className="lg:col-span-5">
+              <Reveal
+                key={service.id}
+                delay={0.08 * (i + 1)}
+                className="h-full lg:col-span-5"
+              >
                 <ServiceTile
                   service={service}
                   categoryLabel={categoryLabel(service.category)}
                   learnMoreLabel={tCommon("learnMore")}
                   locale={locale}
-                  className="min-h-[220px]"
+                  className="min-h-[240px] lg:min-h-0"
                 />
               </Reveal>
             ))}
@@ -70,22 +74,22 @@ export async function ServicesBento({ services }: ServicesBentoProps) {
               <Reveal
                 key={service.id}
                 delay={0.08 * (i + 3)}
-                className="lg:col-span-4"
+                className="h-full lg:col-span-4"
               >
                 <ServiceTile
                   service={service}
                   categoryLabel={categoryLabel(service.category)}
                   learnMoreLabel={tCommon("learnMore")}
                   locale={locale}
-                  className="min-h-[200px]"
+                  className="min-h-[220px] lg:min-h-0"
                 />
               </Reveal>
             ))}
           </div>
         ) : null}
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-cream-300/80 pt-10">
-          <p className="text-sm text-ink-500">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cream-300/70 bg-cream-50/80 px-5 py-4 sm:px-6">
+          <p className="text-sm text-ink-600">
             {t("categoryCounts", {
               examination: groups.examination.length,
               surgery: groups.surgery.length,
@@ -94,7 +98,7 @@ export async function ServicesBento({ services }: ServicesBentoProps) {
           </p>
           <Link
             href="/services"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors duration-200 hover:bg-primary-50 hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cream-300 bg-white px-4 py-2 text-sm font-semibold text-primary-800 shadow-soft transition-all duration-200 hover:border-accent-300/50 hover:bg-accent-50 hover:text-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/40"
           >
             {t("viewAll")}
             <ArrowUpRight className="size-4" aria-hidden />

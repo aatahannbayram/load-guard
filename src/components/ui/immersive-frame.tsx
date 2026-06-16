@@ -43,7 +43,7 @@ export function ImmersiveFrame({
         className={cn(
           "absolute inset-0",
           overlay === "center"
-            ? "bg-gradient-to-t from-primary-950/80 via-primary-950/45 to-primary-950/20"
+            ? "bg-gradient-to-t from-primary-950/88 via-primary-950/55 to-primary-950/30"
             : "bg-gradient-to-t from-primary-950/88 via-primary-950/50 to-primary-950/15",
         )}
       />
@@ -55,7 +55,7 @@ export function ImmersiveFrame({
       ) : (
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-primary-950/45 via-primary-950/25 to-primary-950/65"
+          className="absolute inset-0 bg-gradient-to-b from-primary-950/50 via-primary-950/35 to-primary-950/75"
         />
       )}
       <div aria-hidden className="site-grain absolute inset-0 opacity-[0.05]" />

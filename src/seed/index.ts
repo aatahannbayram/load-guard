@@ -383,6 +383,9 @@ const run = async () => {
     console.log(`+ Service created: ${s.slug}`);
   }
 
+  const { syncServiceLocales } = await import("./locale-sync");
+  await syncServiceLocales(payload);
+
   // --- Doctors (+ schedule for Dr. Topi) ---
   for (const d of doctors) {
     const existing = await payload.find({
@@ -425,6 +428,9 @@ const run = async () => {
 
   const { seedStage4 } = await import("./stage4");
   await seedStage4(payload);
+
+  const { syncAllSeo } = await import("./seo-sync");
+  await syncAllSeo(payload);
 
   console.log(
     "Seed complete. NOTE: photos were not seeded, upload high-resolution photos via Media and link them to doctors/services.",

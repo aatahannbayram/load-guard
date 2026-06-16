@@ -21,7 +21,7 @@ export async function TestimonialsSection() {
             title={
               <>
                 {t("title")}{" "}
-                <em className="font-normal text-accent-600">{t("titleAccent")}</em>
+                <em className="font-normal text-accent-800">{t("titleAccent")}</em>
               </>
             }
           />
@@ -32,6 +32,7 @@ export async function TestimonialsSection() {
           ratingValue={t("ratingValue")}
           ratingSuffix={t("ratingSuffix")}
           ratingSummary={t("ratingSummary")}
+          googleRatingLabel={t("googleRatingLabel")}
           viewAllLabel={t("viewAll")}
           carouselLabel={t("carouselLabel")}
         />

@@ -19,6 +19,7 @@ type TestimonialsShowcaseProps = {
   ratingValue: string;
   ratingSuffix: string;
   ratingSummary: string;
+  googleRatingLabel?: string;
   viewAllLabel: string;
   carouselLabel: string;
   contactHref?: string;
@@ -67,16 +68,27 @@ function RatingPanel({
   ratingValue,
   ratingSuffix,
   ratingSummary,
+  googleRatingLabel,
   viewAllLabel,
   contactHref,
   items,
 }: Pick<
   TestimonialsShowcaseProps,
-  "ratingValue" | "ratingSuffix" | "ratingSummary" | "viewAllLabel" | "contactHref"
+  | "ratingValue"
+  | "ratingSuffix"
+  | "ratingSummary"
+  | "googleRatingLabel"
+  | "viewAllLabel"
+  | "contactHref"
 > & { items: TestimonialItem[] }) {
   return (
     <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-soft xl:min-h-0">
       <div className="relative min-w-0">
+        {googleRatingLabel ? (
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500">
+            {googleRatingLabel}
+          </p>
+        ) : null}
         <div className="flex items-baseline gap-1 whitespace-nowrap tabular-nums">
           <span className="text-[clamp(2rem,1.75rem+1vw,2.75rem)] font-semibold leading-none tracking-tight text-ink-950">
             {ratingValue}
@@ -150,6 +162,7 @@ export function TestimonialsShowcase({
   ratingValue,
   ratingSuffix,
   ratingSummary,
+  googleRatingLabel,
   viewAllLabel,
   carouselLabel,
   contactHref = "/contact",
@@ -162,6 +175,7 @@ export function TestimonialsShowcase({
             ratingValue={ratingValue}
             ratingSuffix={ratingSuffix}
             ratingSummary={ratingSummary}
+            googleRatingLabel={googleRatingLabel}
             viewAllLabel={viewAllLabel}
             contactHref={contactHref}
             items={items}

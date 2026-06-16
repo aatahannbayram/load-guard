@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { CategoryIllustration } from "@/components/visual/category-illustration";
-import { PHOTO_REPLACE_NOTE, getServiceVisualAlt } from "@/lib/visual-assets";
+import { getServiceVisualAlt } from "@/lib/visual-assets";
 import type { Service } from "@/payload-types";
 
 type ServiceArticleVisualProps = {
@@ -44,11 +44,8 @@ export async function ServiceArticleVisual({
                   className="absolute bottom-4 right-4 size-24 opacity-30"
                 />
               </div>
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-cream-300/80 px-5 py-3 text-xs text-ink-500">
-                <span>{t("procedureCaption")}</span>
-                <span className="rounded-md bg-cream-200/80 px-2 py-0.5 text-[10px] font-medium text-ink-500">
-                  {PHOTO_REPLACE_NOTE}
-                </span>
+              <figcaption className="border-t border-cream-300/80 px-5 py-3 text-xs text-ink-500">
+                {t("procedureCaption")}
               </figcaption>
             </figure>
           ) : null}

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buildLocaleMetadata } from "@/lib/seo/metadata";
+import { getListPageSeo } from "@/lib/content/seo";
 import { getPublishedServices } from "@/lib/payload";
 import { SiteShell } from "@/components/layout/site-shell";
 import { VisualPageHero } from "@/components/layout/visual-page-hero";
@@ -15,12 +16,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.services" });
+  const seo = getListPageSeo("services", locale as Locale);
   return buildLocaleMetadata({
     locale,
     path: "/services",
-    title: t("metaTitle"),
-    description: t("metaDescription"),
+    title: seo.metaTitle,
+    description: seo.metaDescription,
   });
 }
 
@@ -64,7 +65,7 @@ export default async function ServicesPage({
         <div className="mt-14 text-center">
           <Link
             href="/contact"
-            className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-primary-700 transition-colors duration-200 hover:text-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-primary-800 transition-colors duration-200 hover:text-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40"
           >
             {tCommon("bookAppointment")}
             <ArrowUpRight className="size-4" aria-hidden />

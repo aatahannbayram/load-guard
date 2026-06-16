@@ -1,10 +1,10 @@
 import type { GlobalConfig } from "payload";
 import { anyone, isAdmin } from "@/access/roles";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { CMS_GROUPS, GLOBAL_LABELS } from "@/lib/cms-admin";
 
 export const Settings: GlobalConfig = {
   slug: "settings",
-  label: "Site ayarları",
+  label: GLOBAL_LABELS.settings,
   admin: {
     group: CMS_GROUPS.system,
   },

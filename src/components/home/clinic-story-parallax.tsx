@@ -21,7 +21,7 @@ export function ClinicStoryParallax() {
     heading: (
       <>
         {t(`slides.${index}.heading`)}{" "}
-        <em className="text-accent-600 not-italic">{t(`slides.${index}.headingAccent`)}</em>
+        <em className="text-accent-800 not-italic">{t(`slides.${index}.headingAccent`)}</em>
       </>
     ),
     contentTitle: t(`slides.${index}.contentTitle`),

@@ -1,6 +1,8 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
+import { buildLocaleMetadata } from "@/lib/seo/metadata";
+import { getListPageSeo } from "@/lib/content/seo";
 import { getDoctors } from "@/lib/payload";
 import { SiteShell } from "@/components/layout/site-shell";
 import { VisualPageHero } from "@/components/layout/visual-page-hero";
@@ -13,8 +15,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.doctors" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  const seo = getListPageSeo("doctors", locale as Locale);
+  return buildLocaleMetadata({
+    locale,
+    path: "/doctors",
+    title: seo.metaTitle,
+    description: seo.metaDescription,
+  });
 }
 
 export default async function DoctorsPage({

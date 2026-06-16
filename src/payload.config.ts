@@ -3,6 +3,8 @@ import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { en } from "@payloadcms/translations/languages/en";
+import { tr } from "@payloadcms/translations/languages/tr";
 import sharp from "sharp";
 
 import { Users } from "@/collections/Users";
@@ -25,6 +27,8 @@ const dirname = path.dirname(filename);
 export default buildConfig({
   admin: {
     user: Users.slug,
+    // Next.js 16 dev streaming can mismatch Payload's inline @layer style in <head>.
+    suppressHydrationWarning: true,
     meta: {
       titleSuffix: " | See Well CMS",
     },
@@ -47,6 +51,10 @@ export default buildConfig({
     ],
     defaultLocale: "en",
     fallback: true,
+  },
+  i18n: {
+    supportedLanguages: { en, tr },
+    fallbackLanguage: "en",
   },
   collections: [
     // Content

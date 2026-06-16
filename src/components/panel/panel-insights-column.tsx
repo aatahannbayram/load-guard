@@ -74,9 +74,14 @@ export function PanelInsightsColumn({
       {doctors.length > 0 ? (
         <div className="panel-card p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-base font-semibold text-panel-ink">Ekibimiz</h3>
             <Link
-              href="/panel/appointments"
+              href="/panel/doctors"
+              className="text-base font-semibold text-panel-ink transition-colors hover:text-panel-700"
+            >
+              Ekibimiz
+            </Link>
+            <Link
+              href="/panel/doctors"
               className="text-xs font-medium text-panel-600 hover:text-panel-800"
             >
               Tümü
@@ -84,16 +89,18 @@ export function PanelInsightsColumn({
           </div>
           <ul className="space-y-2">
             {doctors.slice(0, 4).map((doc) => (
-              <li
-                key={doc.id}
-                className="flex items-center gap-3 rounded-xl border border-panel-border/60 px-3 py-2.5"
-              >
-                <PanelDoctorAvatar name={doc.label} photoUrl={doc.photoUrl} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-panel-ink">{doc.label}</p>
-                  <p className="text-xs text-emerald-600">Müsait</p>
-                </div>
-                <ChevronRight className="size-4 text-panel-muted" aria-hidden />
+              <li key={doc.id}>
+                <Link
+                  href="/panel/doctors"
+                  className="flex items-center gap-3 rounded-xl border border-panel-border/60 px-3 py-2.5 transition-colors hover:border-panel-300 hover:bg-panel-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-panel-600/30"
+                >
+                  <PanelDoctorAvatar name={doc.label} photoUrl={doc.photoUrl} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-panel-ink">{doc.label}</p>
+                    <p className="text-xs text-emerald-600">Müsait</p>
+                  </div>
+                  <ChevronRight className="size-4 text-panel-muted" aria-hidden />
+                </Link>
               </li>
             ))}
           </ul>

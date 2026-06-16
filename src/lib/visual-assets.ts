@@ -2,10 +2,7 @@ import type { Service } from "@/payload-types";
 
 type ServiceCategory = Service["category"];
 
-/** Static visuals from seewell.com.al, replace via Payload media when high-res photos are ready. */
-export const PHOTO_REPLACE_NOTE =
-  "Replace with a high-resolution clinical photo in admin (Media library).";
-
+/** Static visuals from seewell.com.al; replace via Payload media when high-res photos are ready. */
 const CATEGORY_IMAGES: Record<ServiceCategory, string> = {
   examination: "/assets/services/examination.jpg",
   surgery: "/assets/services/surgery.jpg",
@@ -39,6 +36,7 @@ const SERVICE_SLUG_IMAGES: Record<string, string> = {
   "cataract-surgery": "/assets/clinic-exam.jpg",
   "glaucoma-treatment": "/assets/clinic-2.jpg",
   "corneal-transplantation": "/assets/clinic-1.jpg",
+  "excimer-laser": "/assets/clinic-exam.jpg",
   "refractive-surgery-excimer-laser": "/assets/clinic-exam.jpg",
   "oculofacial-aesthetics": "/assets/services/oculofacial.jpg",
   plexr: "/assets/services/oculofacial.jpg",

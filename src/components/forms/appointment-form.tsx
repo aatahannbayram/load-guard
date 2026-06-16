@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Phone, Shield } from "lucide-react";
 import {
   submitAppointmentData,
@@ -21,6 +21,10 @@ import {
 } from "@/lib/validation/forms";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { fireFormConfetti } from "@/lib/form-confetti";
+import { FormSuccessNotice } from "@/components/forms/form-success-notice";
+import { PhoneInput } from "@/components/forms/phone-input";
+import { defaultPhoneCountryIso } from "@/lib/phone/countries";
 
 type ServiceOption = { id: number; title: string };
 
@@ -40,6 +44,7 @@ const STEPS = ["contact", "details", "confirm"] as const;
 
 export function AppointmentForm({ services }: { services: ServiceOption[] }) {
   const t = useTranslations("forms.appointment");
+  const locale = useLocale();
   const [status, setStatus] = useState<FormActionState | null>(null);
   const [step, setStep] = useState(0);
 
@@ -48,6 +53,7 @@ export function AppointmentForm({ services }: { services: ServiceOption[] }) {
     handleSubmit,
     reset,
     trigger,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<AppointmentFormClientInput>({
     resolver: zodResolver(appointmentFormClientSchema),
@@ -78,6 +84,7 @@ export function AppointmentForm({ services }: { services: ServiceOption[] }) {
     const result = await submitAppointmentData(values);
     setStatus(result);
     if (result.ok && result.messageKey === "success") {
+      void fireFormConfetti();
       reset(defaultValues);
       setStep(0);
     }
@@ -135,7 +142,22 @@ export function AppointmentForm({ services }: { services: ServiceOption[] }) {
                     </FormField>
                   </div>
                   <FormField id="phone" label={t("phone")} error={fieldError("phone")}>
-                    <TextInput id="phone" type="tel" autoComplete="tel" {...register("phone")} />
+                    <Controller
+                      name="phone"
+                      control={control}
+                      render={({ field }) => (
+                        <PhoneInput
+                          id="phone"
+                          value={field.value}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          defaultCountryIso={defaultPhoneCountryIso(locale)}
+                          countryCodeLabel={t("phoneCountryCode")}
+                          placeholder={t("phonePlaceholder")}
+                          invalid={Boolean(errors.phone || status?.fieldErrors?.phone)}
+                        />
+                      )}
+                    />
                   </FormField>
                 </>
               ) : null}
@@ -201,17 +223,18 @@ export function AppointmentForm({ services }: { services: ServiceOption[] }) {
               ) : null}
 
               {status?.messageKey ? (
-                <p
-                  role="status"
-                  className={cn(
-                    "rounded-xl px-4 py-3 text-sm",
-                    status.ok
-                      ? "border border-accent-200 bg-accent-50 text-accent-900"
-                      : "border border-red-200 bg-red-50 text-red-900",
-                  )}
-                >
-                  {t(status.messageKey)}
-                </p>
+                status.ok ? (
+                  <FormSuccessNotice className="border-accent-200 bg-accent-50 text-accent-900">
+                    {t(status.messageKey)}
+                  </FormSuccessNotice>
+                ) : (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+                  >
+                    {t(status.messageKey)}
+                  </p>
+                )
               ) : null}
 
               <div className="flex flex-wrap gap-3 pt-1">

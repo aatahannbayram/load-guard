@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
+import { buildLocaleMetadata } from "@/lib/seo/metadata";
 import {
   getBlogPostBySlug,
   getPayloadClient,
@@ -40,10 +41,17 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const post = await getBlogPostBySlug(locale as Locale, slug);
   if (!post) return {};
-  return {
-    title: post.seo?.metaTitle ?? post.title,
-    description: post.seo?.metaDescription ?? undefined,
-  };
+  const title = post.seo?.metaTitle ?? post.title;
+  const description = post.seo?.metaDescription ?? undefined;
+  const image = getMediaUrl(post.cover, "card") ?? CLINIC_BANNERS.reception;
+  return buildLocaleMetadata({
+    locale,
+    path: `/blog/${slug}`,
+    title,
+    description,
+    image,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({

@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   },
   description:
     "Advanced eye care, eye surgery and oculoplastic aesthetics in Tirana, Albania. 13+ years of experience with a Turkish specialist team.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
 };
 
 export function generateStaticParams() {

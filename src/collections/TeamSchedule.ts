@@ -1,10 +1,10 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
-import { CMS_GROUPS } from "@/lib/cms-admin";
+import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
 export const TeamSchedule: CollectionConfig = {
   slug: "team-schedule",
-  labels: { singular: "Ekip programı", plural: "Ekip programları" },
+  labels: COLLECTION_LABELS.teamSchedule,
   admin: {
     useAsTitle: "title",
     group: CMS_GROUPS.content,

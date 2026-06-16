@@ -1,12 +1,12 @@
 {
   "common": {
     "brand": "See Well",
-    "tagline": "Eye Clinic & Oculoplastic Surgery",
+    "tagline": "Oculofacial, Face & Eye Aesthetic",
     "bookAppointment": "Book an Appointment",
     "bookShort": "Book visit",
     "ourServices": "Our Services",
     "learnMore": "Learn more",
-    "trustLine": "13+ years of experience · Turkish specialist team · Blloku, Tirana"
+    "trustLine": "13+ years · 36,000+ eye procedures · Blloku, Tirana"
   },
   "nav": {
     "home": "Home",
@@ -21,26 +21,26 @@
     "mobileMenu": "Main menu"
   },
   "hero": {
-    "titleStart": "See the world",
-    "titleAccent": "clearly",
-    "titleEnd": "again.",
-    "subtitle": "Advanced eye care and oculoplastic surgery in the heart of Tirana, delivered by an experienced Turkish and Albanian specialist team."
+    "titleStart": "Do you",
+    "titleAccent": "See Well",
+    "titleEnd": "?",
+    "subtitle": "Make sure you do. In the heart of Blloku, Tirana, our Turkish and Albanian specialists combine advanced diagnostics with ophthalmology, surgery, and oculofacial care."
   },
   "home": {
-    "metaTitle": "See Well | Eye Clinic & Oculoplastic Surgery in Tirana",
-    "metaDescription": "Advanced eye care, eye surgery and oculoplastic aesthetics in Tirana, Albania. 13+ years of experience with a Turkish specialist team.",
-    "photoPlaceholder": "Replace with a high-resolution clinical photo",
+    "metaTitle": "See Well | Oculofacial, Face & Eye Aesthetic in Tirana",
+    "metaDescription": "Advanced eye exams, surgery and oculofacial aesthetics in Blloku, Tirana. 13+ years, 36,000+ procedures, Turkish specialist team.",
     "stats": {
       "years": "Years of experience",
       "yearsValue": "13+",
       "yearsHint": "Trusted eye care in Tirana since 2011",
-      "services": "Treatments & procedures",
-      "servicesHint": "From exams to advanced surgery and aesthetics",
-      "specialists": "Specialist team members",
-      "specialistsHint": "Turkish and Albanian ophthalmology experts",
-      "countries": "Countries we welcome patients from",
-      "countriesValue": "20+",
-      "countriesHint": "International patients coordinated each year"
+      "doctors": "Eye doctors",
+      "doctorsHint": "Turkish and Albanian ophthalmology specialists",
+      "branches": "Locations",
+      "branchesValue": "2",
+      "branchesHint": "Tirana clinic and partner network in Turkey",
+      "operations": "Eye procedures",
+      "operationsValue": "36,000+",
+      "operationsHint": "Operations coordinated since founding"
     },
     "services": {
       "eyebrow": "What we treat",
@@ -70,31 +70,33 @@
       "ratingValue": "4.9",
       "ratingSuffix": "/ 5",
       "ratingSummary": "Patients appreciate clear communication, modern facilities, and attentive follow-up.",
+      "googleRatingLabel": "Google rating",
       "viewAll": "Book a consultation",
       "carouselLabel": "Patient reviews",
       "items": [
         {
           "quote": "Professional from the first call to follow-up. The team explained every step of my cataract procedure clearly.",
-          "author": "Patient from Tirana",
-          "detail": "Cataract surgery · 2024"
+          "author": "A.M.",
+          "detail": "Cataract surgery · Tirana · 2024"
         },
         {
           "quote": "I traveled from abroad for a consultation. The clinic is modern, organised, and the staff made me feel at ease throughout.",
-          "author": "International patient",
+          "author": "E.K.",
           "detail": "Health tourism · 2024"
         },
         {
           "quote": "Dr. Topi and the team were attentive and thorough. I appreciated the honest guidance without any pressure.",
-          "author": "Patient from Albania",
-          "detail": "Eye examination · 2025"
+          "author": "L.P.",
+          "detail": "Eye examination · Albania · 2025"
         }
       ]
     },
     "healthTourism": {
       "badge": "International patients",
-      "title": "Traveling to Albania for eye care?",
-      "subtitle": "We coordinate consultations, treatment planning, and follow-up for patients visiting Tirana, with English-speaking staff and a central Blloku location.",
-      "cta": "Contact our team"
+      "title": "Traveling to Albania for medical care?",
+      "subtitle": "Including ophthalmology and plastic surgery — we coordinate consultation, treatment planning, and follow-up for patients visiting Tirana, with English-speaking staff and a central Blloku location.",
+      "cta": "Contact our team",
+      "imageAlt": "See Well clinic reception in Tirana"
     },
     "location": {
       "eyebrow": "Visit us",
@@ -175,22 +177,22 @@
     "healthTourismProcess": {
       "eyebrow": "Health tourism",
       "title": "Health tourism process",
-      "subtitle": "From your examination in Tirana to a second opinion in Türkiye and a personalised treatment plan, we guide you at every step.",
+      "subtitle": "From your initial assessment to a specialist second opinion and a personalised care plan, we support you at every step of your international patient journey.",
       "cta": "Explore health tourism",
-      "imageAlt": "Advanced HUVITZ diagnostic imaging at See Well",
-      "imageCaption": "Detailed diagnostics and treatment planning form the foundation of your personalised health tourism package.",
+      "imageAlt": "Modern clinical assessment and diagnostics at See Well",
+      "imageCaption": "Comprehensive evaluation and treatment planning form the foundation of your personalised health tourism package.",
       "steps": [
         {
-          "title": "Eye examination at See Well",
-          "description": "Our patients are examined by Dr. Topi with comprehensive vision testing and any required diagnostic work-up."
+          "title": "Initial assessment at See Well",
+          "description": "Our specialist team conducts a thorough health evaluation: medical history, examination, and any required diagnostic tests."
         },
         {
-          "title": "Second opinion from Turkish doctors",
-          "description": "Findings are reviewed with partner specialists in Türkiye for an international-standard second opinion."
+          "title": "Specialist second opinion",
+          "description": "Findings are reviewed with partner specialists for an international-standard second opinion before treatment decisions."
         },
         {
           "title": "Treatment plan and offer",
-          "description": "Once the diagnosis and best treatment approach are confirmed, a detailed health tourism package is prepared and shared with you."
+          "description": "Once diagnosis and the best treatment approach are confirmed, a detailed package covering travel, care, and follow-up is prepared for you."
         }
       ]
     },
@@ -231,7 +233,13 @@
       "back": "All services",
       "ctaTitle": "Ready to book a consultation?",
       "ctaSubtitle": "Contact us to schedule an appointment with our specialist team.",
-      "procedureCaption": "Procedure and technology at See Well | clinical environment illustration"
+      "procedureCaption": "Procedure and technology at See Well | clinical environment illustration",
+      "detail": {
+        "heading": "What to expect",
+        "procedureDuration": "Procedure duration",
+        "recoveryTime": "Recovery time",
+        "candidacy": "Who is a good candidate"
+      }
     },
     "doctors": {
       "metaTitle": "Our Doctors & Team",
@@ -353,6 +361,8 @@
       "firstName": "First name",
       "lastName": "Last name",
       "phone": "Phone",
+      "phoneCountryCode": "Country code",
+      "phonePlaceholder": "67 600 8778",
       "email": "Email (optional)",
       "service": "Service of interest",
       "servicePlaceholder": "Select a service (optional)",
@@ -398,6 +408,8 @@
       "lastName": "Last name",
       "country": "Country of residence",
       "phone": "Phone / WhatsApp",
+      "phoneCountryCode": "Country code",
+      "phonePlaceholder": "67 600 8778",
       "email": "Email (optional)",
       "service": "Treatment of interest",
       "servicePlaceholder": "Select a service (optional)",
@@ -453,7 +465,7 @@
   "panel": {
     "login": {
       "metaTitle": "See Well | Panel login",
-      "metaDescription": "Secure sign-in for See Well Eye Clinic operations panel.",
+      "metaDescription": "Secure sign-in for See Well clinic operations panel.",
       "eyebrow": "Clinic management panel",
       "heroTitle": "Manage See Well operations from one hub",
       "heroSubtitle": "Appointments, health tourism requests, patient records, and finance with secure corporate access.",
@@ -503,6 +515,8 @@
       "content": "Content",
       "tools": "Tools",
       "dashboard": "Dashboard",
+      "myDashboard": "My dashboard",
+      "doctorWorkspace": "Doctor workspace",
       "booking": "Booking hub",
       "leads": "Lead CRM",
       "operations": "Operations",
@@ -531,7 +545,8 @@
       "roles": {
         "admin": "Admin",
         "reception": "Reception",
-        "editor": "Editor"
+        "editor": "Editor",
+        "doctor": "Doctor"
       }
     },
     "analytics": {

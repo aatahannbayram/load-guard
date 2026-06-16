@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useLightMotion } from "@/hooks/use-light-motion";
 import { cn } from "@/lib/utils";
 
 export type VideoScrollHeroProps = {
@@ -17,10 +18,12 @@ export type VideoScrollHeroProps = {
   enableAnimations?: boolean;
   className?: string;
   startScale?: number;
-  /** Extra scroll distance beyond one viewport for the scale animation */
+  /** Top scroll room — video grows while scrolling through this distance */
   scrollExtra?: string;
-  /** Hold start scale until this fraction (0–1) of the scroll track */
+  /** Hold start scale until this fraction (0–1) of scroll progress */
   growDelay?: number;
+  /** Reach full size at this fraction of scroll progress (lower = faster growth) */
+  growCompleteAt?: number;
 };
 
 function easeOutCubic(t: number) {
@@ -37,15 +40,18 @@ export function VideoScrollHero({
   playLabel = "Play video",
   enableAnimations = true,
   className = "",
-  startScale = 0.82,
-  scrollExtra = "min(68svh, 600px)",
-  growDelay = 0.55,
+  startScale = 0.62,
+  scrollExtra = "32svh",
+  growDelay = 0,
+  growCompleteAt = 0.32,
 }: VideoScrollHeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { light: lightMotion } = useLightMotion();
   const [active, setActive] = useState(false);
 
   const shouldAnimate = enableAnimations && !shouldReduceMotion;
+  const trackExtra = lightMotion ? "22svh" : scrollExtra;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -56,8 +62,16 @@ export function VideoScrollHero({
     const clamped = Math.min(Math.max(progress, 0), 1);
     if (clamped <= growDelay) return startScale;
 
-    const growProgress = (clamped - growDelay) / (1 - growDelay);
+    const growProgress = Math.min(
+      (clamped - growDelay) / Math.max(growCompleteAt - growDelay, 0.01),
+      1,
+    );
     return startScale + easeOutCubic(growProgress) * (1 - startScale);
+  });
+
+  const cornerRadius = useTransform(scale, (value) => {
+    const t = (value - startScale) / (1 - startScale);
+    return `${Math.max(0, 24 - t * 24)}px`;
   });
 
   const youtubeSrc = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`;
@@ -66,17 +80,27 @@ export function VideoScrollHero({
     <div className={cn("relative bg-cream-50", className)}>
       <div
         ref={containerRef}
-        className="relative"
+        className="relative bg-cream-50"
         style={
           shouldAnimate
-            ? { height: `calc(100svh + ${scrollExtra})` }
+            ? { height: `calc(${trackExtra} + 100svh)` }
             : undefined
         }
       >
+        {shouldAnimate ? (
+          <div
+            aria-hidden
+            className="bg-cream-50"
+            style={{ height: trackExtra }}
+          />
+        ) : null}
+
         <div
           className={cn(
-            "flex w-full items-center justify-center px-4 sm:px-6",
-            shouldAnimate ? "sticky top-0 z-10 h-svh" : "py-10 sm:py-12",
+            "flex w-full items-center justify-center",
+            shouldAnimate
+              ? "sticky top-0 z-10 h-svh overflow-hidden bg-cream-50 px-4 sm:px-6"
+              : "bg-cream-50 px-4 py-10 sm:px-6 sm:py-12",
           )}
         >
           <motion.div
@@ -86,7 +110,10 @@ export function VideoScrollHero({
               transformOrigin: "center center",
             }}
           >
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-cream-300/80 bg-primary-950 shadow-lift sm:rounded-3xl">
+            <motion.div
+              className="relative aspect-video w-full overflow-hidden border border-cream-300/80 bg-primary-950 shadow-lift"
+              style={shouldAnimate ? { borderRadius: cornerRadius } : undefined}
+            >
               {active ? (
                 <iframe
                   title={posterAlt}
@@ -144,7 +171,7 @@ export function VideoScrollHero({
                   </button>
                 </>
               )}
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

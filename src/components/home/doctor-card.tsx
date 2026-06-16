@@ -6,13 +6,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { ImageReveal } from "@/components/motion/image-reveal";
 import { getMediaAlt, getMediaUrl } from "@/lib/media";
-import { getDoctorPortrait, PHOTO_REPLACE_NOTE } from "@/lib/visual-assets";
+import { getDoctorPortrait } from "@/lib/visual-assets";
 import type { Doctor } from "@/payload-types";
 
 type DoctorCardProps = {
   doctor: Doctor;
   viewProfileLabel: string;
-  placeholderNote?: string;
 };
 
 const roleIcons = [Stethoscope, HeartPulse, Users, Globe2] as const;
@@ -60,11 +59,6 @@ export function DoctorCard({
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
-                {!getMediaUrl(doctor.photo, "card") ? (
-                  <span className="absolute right-2 top-2 max-w-[10rem] rounded-md bg-cream-50/90 px-2 py-1 text-[9px] leading-snug text-ink-500 opacity-0 transition-opacity group-hover:opacity-100">
-                    {PHOTO_REPLACE_NOTE}
-                  </span>
-                ) : null}
               </>
             ) : (
               <div className="relative flex h-full flex-col items-center justify-center bg-gradient-to-br from-primary-700 to-primary-900 p-6">

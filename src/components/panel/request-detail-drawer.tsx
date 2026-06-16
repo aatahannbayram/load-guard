@@ -72,6 +72,8 @@ export function RequestDetailDrawer({
   const [leadPriority, setLeadPriority] = useState<"low" | "normal" | "high">("normal");
   const [followUpDate, setFollowUpDate] = useState("");
   const [crmNotes, setCrmNotes] = useState("");
+  const [patientSatisfaction, setPatientSatisfaction] = useState("");
+  const [patientFeedback, setPatientFeedback] = useState("");
 
   const netRevenue = computeClinicRevenue(
     quotedPrice ? Number(quotedPrice) : null,
@@ -97,6 +99,10 @@ export function RequestDetailDrawer({
     setLeadPriority(request.leadPriority ?? "normal");
     setFollowUpDate(request.followUpDate?.slice(0, 10) ?? "");
     setCrmNotes(request.crmNotes ?? "");
+    setPatientSatisfaction(
+      request.patientSatisfaction != null ? String(request.patientSatisfaction) : "",
+    );
+    setPatientFeedback(request.patientFeedback ?? "");
     setMessage(null);
   }, [request]);
 
@@ -135,6 +141,8 @@ export function RequestDetailDrawer({
         leadPriority,
         followUpDate: followUpDate || null,
         crmNotes,
+        patientSatisfaction: patientSatisfaction ? Number(patientSatisfaction) : null,
+        patientFeedback,
       });
       setMessage(result.message ?? null);
       if (result.ok) router.refresh();
@@ -152,6 +160,7 @@ export function RequestDetailDrawer({
     <PanelDrawer
       open={Boolean(request)}
       onClose={onClose}
+      allowFullscreen
       title={request?.name ?? "Talep"}
       subtitle={
         request
@@ -323,6 +332,39 @@ export function RequestDetailDrawer({
                       className="panel-input w-full"
                     />
                   </Field>
+
+                  <div className="rounded-xl border border-violet-200/80 bg-violet-50/50 p-3">
+                    <p className="text-xs font-bold uppercase tracking-wide text-violet-800">
+                      Memnuniyet
+                    </p>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <Field label="Memnuniyet puanı (1–5)">
+                        <select
+                          value={patientSatisfaction}
+                          onChange={(e) => setPatientSatisfaction(e.target.value)}
+                          className="panel-input w-full"
+                        >
+                          <option value="">Seçilmedi</option>
+                          {[1, 2, 3, 4, 5].map((n) => (
+                            <option key={n} value={String(n)}>
+                              {n} — {n >= 4 ? "İyi" : n >= 3 ? "Orta" : "Düşük"}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+                      <div className="sm:col-span-2">
+                        <Field label="Hasta geri bildirimi">
+                          <textarea
+                            value={patientFeedback}
+                            onChange={(e) => setPatientFeedback(e.target.value)}
+                            rows={2}
+                            className="panel-input w-full"
+                            placeholder="Google yorumu, takip araması notu…"
+                          />
+                        </Field>
+                      </div>
+                    </div>
+                  </div>
 
                   <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3">
                     <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">

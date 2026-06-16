@@ -23,8 +23,35 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PanelNavCounts } from "@/lib/panel/nav-counts";
+import {
+  PANEL_PERMISSIONS,
+  type PanelPermissionKey,
+} from "@/lib/panel/permissions";
 import type { User } from "@/payload-types";
 import { usePanelSidebar } from "@/components/panel/panel-sidebar-context";
+
+const PERMISSION_ICONS: Record<
+  PanelPermissionKey,
+  React.ComponentType<{ className?: string }>
+> = {
+  "my-dashboard": LayoutDashboard,
+  appointments: CalendarDays,
+  operations: Stethoscope,
+  patients: UserRound,
+  requests: ClipboardList,
+  "health-tourism": Globe2,
+  leads: Users,
+  booking: CalendarPlus,
+  revenue: TrendingUp,
+};
+
+const PERMISSION_BADGES: Partial<Record<PanelPermissionKey, keyof PanelNavCounts>> = {
+  appointments: "appointments",
+  "health-tourism": "healthTourism",
+  requests: "requests",
+  leads: "pending",
+  booking: "appointments",
+};
 
 type NavItem = {
   href: string;
@@ -32,6 +59,7 @@ type NavItem = {
   icon: React.ComponentType<{ className?: string }>;
   roles?: User["role"][];
   badgeKey?: keyof PanelNavCounts;
+  permission?: PanelPermissionKey;
 };
 
 const generalNav: NavItem[] = [
@@ -89,6 +117,16 @@ const toolsNav: NavItem[] = [
   { href: "/panel/settings", labelKey: "settings", icon: Settings, roles: ["admin"] },
 ];
 
+function buildDoctorNav(permissions: PanelPermissionKey[]): NavItem[] {
+  return PANEL_PERMISSIONS.filter((def) => permissions.includes(def.key)).map((def) => ({
+    href: def.href,
+    labelKey: def.labelKey,
+    icon: PERMISSION_ICONS[def.key],
+    permission: def.key,
+    badgeKey: PERMISSION_BADGES[def.key],
+  }));
+}
+
 function NavLink({
   item,
   label,
@@ -145,6 +183,7 @@ function NavSection({
   title,
   items,
   role,
+  permissions,
   counts,
   collapsed,
   pendingBadge,
@@ -153,13 +192,17 @@ function NavSection({
   title: string;
   items: NavItem[];
   role: User["role"];
+  permissions: PanelPermissionKey[];
   counts: PanelNavCounts;
   collapsed: boolean;
   pendingBadge: number;
   isActive: (href: string) => boolean;
 }) {
   const t = useTranslations("panel.nav");
-  const visible = items.filter((item) => !item.roles || item.roles.includes(role));
+  const visible =
+    role === "doctor"
+      ? items
+      : items.filter((item) => !item.roles || item.roles.includes(role));
   if (visible.length === 0) return null;
 
   return (
@@ -195,9 +238,11 @@ function NavSection({
 
 export function PanelNav({
   role,
+  permissions,
   counts,
 }: {
   role: User["role"];
+  permissions: PanelPermissionKey[];
   counts: PanelNavCounts;
 }) {
   const t = useTranslations("panel.nav");
@@ -205,6 +250,7 @@ export function PanelNav({
   const { collapsed } = usePanelSidebar();
 
   const isActive = (href: string) => {
+    if (href === "/panel/me") return pathname.startsWith("/panel/me");
     if (href === "/panel") return pathname === "/panel";
     if (href === "/admin") return pathname.startsWith("/admin");
     if (href === "/panel/revenue") return pathname.startsWith("/panel/revenue");
@@ -212,6 +258,24 @@ export function PanelNav({
   };
 
   const pendingBadge = counts.pending;
+  const doctorNav = buildDoctorNav(permissions);
+
+  if (role === "doctor") {
+    return (
+      <nav className="space-y-4">
+        <NavSection
+          title={t("doctorWorkspace")}
+          items={doctorNav}
+          role={role}
+          permissions={permissions}
+          counts={counts}
+          collapsed={collapsed}
+          pendingBadge={pendingBadge}
+          isActive={isActive}
+        />
+      </nav>
+    );
+  }
 
   return (
     <nav className="space-y-4">
@@ -219,6 +283,7 @@ export function PanelNav({
         title={t("general")}
         items={generalNav}
         role={role}
+        permissions={permissions}
         counts={counts}
         collapsed={collapsed}
         pendingBadge={pendingBadge}
@@ -235,6 +300,7 @@ export function PanelNav({
         title={t("content")}
         items={contentNav}
         role={role}
+        permissions={permissions}
         counts={counts}
         collapsed={collapsed}
         pendingBadge={pendingBadge}
@@ -245,6 +311,7 @@ export function PanelNav({
         title={t("tools")}
         items={toolsNav}
         role={role}
+        permissions={permissions}
         counts={counts}
         collapsed={collapsed}
         pendingBadge={pendingBadge}
