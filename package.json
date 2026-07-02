@@ -9,6 +9,7 @@
     "lint": "eslint",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "seed:seo": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/seo-sync.ts",
+    "seed:doctors": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/doctor-sync-run.ts",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "payload": "payload",

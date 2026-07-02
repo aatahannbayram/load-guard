@@ -44,13 +44,13 @@ const SERVICE_SLUG_IMAGES: Record<string, string> = {
 };
 
 const DOCTOR_PORTRAITS: Record<string, string> = {
-  "dr-rubin-topi": "/assets/doctors/clinic-portrait.jpg",
-  "rubin-topi": "/assets/doctors/clinic-portrait.jpg",
+  "dr-rubin-topi": "/assets/doctors/dr-rubin-topi.png",
+  "rubin-topi": "/assets/doctors/dr-rubin-topi.png",
   "op-dr-sefik-can-ipek": "/assets/clinic-team.jpg",
   "sefik-can-ipek": "/assets/clinic-team.jpg",
-  "sibel-vatansever": "/assets/doctors/sibel-vatansever.jpg",
+  "duygu-donmez": "/assets/doctors/duygu-donmez.png",
+  "sibel-vatansever": "/assets/doctors/sibel-vatansever.png",
   "kristiana-pasho": "/assets/clinic-2.jpg",
-  "duygu-donmez": CLINIC_BANNERS.examTopographer,
 };
 
 export function getServiceVisual(slug: string, category: ServiceCategory): string {

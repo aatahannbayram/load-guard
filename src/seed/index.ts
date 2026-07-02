@@ -309,7 +309,7 @@ const doctors = [
     slug: "op-dr-sefik-can-ipek",
     title: "Ophthalmologist",
     specialty: "Eye surgery",
-    order: 2,
+    order: 3,
     bio: [
       "Op. Dr. Şefik Can İpek is part of the Turkish specialist team at See Well, providing surgical eye care for patients in Tirana.",
     ],
@@ -319,7 +319,7 @@ const doctors = [
     slug: "sibel-vatansever",
     title: "Assistant",
     specialty: "Patient care",
-    order: 3,
+    order: 4,
     bio: [
       "Sibel Vatansever supports the medical team and assists patients throughout their examinations and treatments at See Well.",
     ],
@@ -329,7 +329,7 @@ const doctors = [
     slug: "kristiana-pasho",
     title: "Assistant",
     specialty: "Patient care",
-    order: 4,
+    order: 5,
     bio: [
       "Kristiana Pasho supports the medical team and assists patients throughout their examinations and treatments at See Well.",
     ],
@@ -339,7 +339,7 @@ const doctors = [
     slug: "duygu-donmez",
     title: "Coordinator",
     specialty: "International patient coordination",
-    order: 5,
+    order: 2,
     bio: [
       "Duygu Dönmez coordinates patient services at See Well, including support for international and health-tourism patients.",
     ],
@@ -394,7 +394,12 @@ const run = async () => {
       limit: 1,
     });
     if (existing.totalDocs > 0) {
-      console.log(`✓ Doctor exists, skipping: ${d.slug}`);
+      await payload.update({
+        collection: "doctors",
+        id: existing.docs[0].id,
+        data: { order: d.order },
+      });
+      console.log(`✓ Doctor order updated: ${d.slug} → ${d.order}`);
       continue;
     }
 
@@ -431,6 +436,9 @@ const run = async () => {
 
   const { syncAllSeo } = await import("./seo-sync");
   await syncAllSeo(payload);
+
+  const { syncDoctorOrder } = await import("./doctor-sync");
+  await syncDoctorOrder(payload);
 
   console.log(
     "Seed complete. NOTE: photos were not seeded, upload high-resolution photos via Media and link them to doctors/services.",
