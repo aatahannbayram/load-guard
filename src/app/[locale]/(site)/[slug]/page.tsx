@@ -1,10 +1,10 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
-import { routing } from "@/i18n/routing";
 import { reservedSlugs } from "@/config/navigation";
 import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
-import { getPageBySlug, getPayloadClient } from "@/lib/payload";
+import { getPageBySlug } from "@/lib/payload";
+import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
 import { getPageHeroFallback } from "@/lib/visual-assets";
 import { SiteShell } from "@/components/layout/site-shell";
 import {
@@ -16,20 +16,11 @@ import { PageFormExtras } from "@/components/forms/page-form-extras";
 import { HealthTourismVisualSections } from "@/components/pages/health-tourism-visual-sections";
 import { ContactVisualSections } from "@/components/pages/contact-visual-sections";
 
-export async function generateStaticParams() {
-  const payload = await getPayloadClient();
-  const pages = await payload.find({
-    collection: "pages",
-    where: { _status: { equals: "published" } },
-    limit: 100,
-    depth: 0,
-  });
+export const dynamicParams = true;
+export const revalidate = CMS_PAGE_REVALIDATE;
 
-  return routing.locales.flatMap((locale) =>
-    pages.docs
-      .filter((page) => !reservedSlugs.has(page.slug))
-      .map((page) => ({ locale, slug: page.slug })),
-  );
+export async function generateStaticParams() {
+  return generateCmsSlugParams();
 }
 
 export async function generateMetadata({

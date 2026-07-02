@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
-import { routing } from "@/i18n/routing";
 import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
-import { getDepartmentBySlug, getDepartments, getPayloadClient } from "@/lib/payload";
+import { getDepartmentBySlug, getDepartments } from "@/lib/payload";
+import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
 import { SiteShell } from "@/components/layout/site-shell";
 import { RichTextBody } from "@/components/content/rich-text-body";
 import { lexicalToBlocks } from "@/lib/richtext";
@@ -14,17 +14,11 @@ import { getMediaAlt, getMediaUrl } from "@/lib/media";
 import { Reveal } from "@/components/ui/reveal";
 import type { Service } from "@/payload-types";
 
-export async function generateStaticParams() {
-  const payload = await getPayloadClient();
-  const departments = await payload.find({
-    collection: "departments",
-    limit: 50,
-    depth: 0,
-  });
+export const dynamicParams = true;
+export const revalidate = CMS_PAGE_REVALIDATE;
 
-  return routing.locales.flatMap((locale) =>
-    departments.docs.map((dept) => ({ locale, slug: dept.slug })),
-  );
+export async function generateStaticParams() {
+  return generateCmsSlugParams();
 }
 
 export async function generateMetadata({

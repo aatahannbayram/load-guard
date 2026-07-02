@@ -6,10 +6,10 @@ import { absoluteUrl } from "@/lib/seo/site-url";
 import { FaqPageJsonLd, MedicalBusinessJsonLd, WebPageJsonLd } from "@/components/seo/json-ld";
 import { routing } from "@/i18n/routing";
 import {
-  getPayloadClient,
   getRelatedServices,
   getServiceBySlug,
 } from "@/lib/payload";
+import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { DetailHero } from "@/components/layout/detail-hero";
@@ -21,21 +21,11 @@ import { getServiceVisual, getServiceVisualAlt } from "@/lib/visual-assets";
 import { ServiceArticleVisual } from "@/components/services/service-article-visual";
 import { ServiceDetailFacts } from "@/components/services/service-detail-facts";
 
-export async function generateStaticParams() {
-  const payload = await getPayloadClient();
-  const services = await payload.find({
-    collection: "services",
-    where: { _status: { equals: "published" } },
-    limit: 100,
-    depth: 0,
-  });
+export const dynamicParams = true;
+export const revalidate = CMS_PAGE_REVALIDATE;
 
-  return routing.locales.flatMap((locale) =>
-    services.docs.map((service) => ({
-      locale,
-      slug: service.slug,
-    })),
-  );
+export async function generateStaticParams() {
+  return generateCmsSlugParams();
 }
 
 export async function generateMetadata({

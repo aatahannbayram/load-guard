@@ -4,9 +4,9 @@ import type { Locale } from "@/i18n/routing";
 import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import {
   getDoctorBySlug,
-  getPayloadClient,
   getRelatedDoctors,
 } from "@/lib/payload";
+import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { DetailHero } from "@/components/layout/detail-hero";
@@ -17,23 +17,13 @@ import { lexicalToParagraphs } from "@/lib/richtext";
 import { getMediaUrl } from "@/lib/media";
 import { getDoctorPortrait, getClinicImageByIndex } from "@/lib/visual-assets";
 import { DoctorProfileGallery } from "@/components/doctors/doctor-profile-gallery";
-import { routing } from "@/i18n/routing";
 import type { TeamSchedule } from "@/payload-types";
 
-export async function generateStaticParams() {
-  const payload = await getPayloadClient();
-  const doctors = await payload.find({
-    collection: "doctors",
-    limit: 50,
-    depth: 0,
-  });
+export const dynamicParams = true;
+export const revalidate = CMS_PAGE_REVALIDATE;
 
-  return routing.locales.flatMap((locale) =>
-    doctors.docs.map((doctor) => ({
-      locale,
-      slug: doctor.slug,
-    })),
-  );
+export async function generateStaticParams() {
+  return generateCmsSlugParams();
 }
 
 export async function generateMetadata({

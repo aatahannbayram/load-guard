@@ -17,10 +17,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Supabase free tier has limited Postgres connections — keep SSG concurrency low.
+  // Supabase session pooler allows ~15 connections — keep SSG workers minimal.
   experimental: {
     staticGenerationRetryCount: 2,
-    staticGenerationMaxConcurrency: 2,
+    staticGenerationMaxConcurrency: 1,
     staticGenerationMinPagesPerWorker: 50,
   },
 };

@@ -1,13 +1,12 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
-import { routing } from "@/i18n/routing";
 import { buildLocaleMetadata } from "@/lib/seo/metadata";
 import {
   getBlogPostBySlug,
-  getPayloadClient,
   getRelatedBlogPosts,
 } from "@/lib/payload";
+import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { DetailHero } from "@/components/layout/detail-hero";
@@ -19,18 +18,11 @@ import { getMediaAlt, getMediaUrl } from "@/lib/media";
 import { CLINIC_BANNERS } from "@/lib/visual-assets";
 import type { Doctor } from "@/payload-types";
 
-export async function generateStaticParams() {
-  const payload = await getPayloadClient();
-  const posts = await payload.find({
-    collection: "blog-posts",
-    where: { _status: { equals: "published" } },
-    limit: 100,
-    depth: 0,
-  });
+export const dynamicParams = true;
+export const revalidate = CMS_PAGE_REVALIDATE;
 
-  return routing.locales.flatMap((locale) =>
-    posts.docs.map((post) => ({ locale, slug: post.slug })),
-  );
+export async function generateStaticParams() {
+  return generateCmsSlugParams();
 }
 
 export async function generateMetadata({

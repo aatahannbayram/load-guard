@@ -17,6 +17,8 @@ import { BlogPosts } from "@/collections/BlogPosts";
 import { Pages } from "@/collections/Pages";
 import { Appointments } from "@/collections/Appointments";
 import { HealthTourismRequests } from "@/collections/HealthTourismRequests";
+import { Patients } from "@/collections/Patients";
+import { PatientFiles } from "@/collections/PatientFiles";
 import { TeamSchedule } from "@/collections/TeamSchedule";
 import { AuditLogs } from "@/collections/AuditLogs";
 import { Settings } from "@/globals/Settings";
@@ -67,6 +69,8 @@ export default buildConfig({
     Media,
     TeamSchedule,
     // Requests (patient data)
+    Patients,
+    PatientFiles,
     Appointments,
     HealthTourismRequests,
     // System
@@ -82,7 +86,7 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || "",
-      max: 3,
+      max: 1,
       idleTimeoutMillis: 10_000,
     },
     // Schema changes are applied via migrations (npm run migrate),
