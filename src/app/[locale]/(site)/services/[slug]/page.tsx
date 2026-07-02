@@ -9,7 +9,7 @@ import {
   getRelatedServices,
   getServiceBySlug,
 } from "@/lib/payload";
-import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
+import { generateCmsSlugParams } from "@/lib/cms-page-config";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { DetailHero } from "@/components/layout/detail-hero";
@@ -22,7 +22,7 @@ import { ServiceArticleVisual } from "@/components/services/service-article-visu
 import { ServiceDetailFacts } from "@/components/services/service-detail-facts";
 
 export const dynamicParams = true;
-export const revalidate = CMS_PAGE_REVALIDATE;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return generateCmsSlugParams();

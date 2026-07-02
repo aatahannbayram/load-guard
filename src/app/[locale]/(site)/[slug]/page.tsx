@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { reservedSlugs } from "@/config/navigation";
 import { buildLocaleMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import { getPageBySlug } from "@/lib/payload";
-import { CMS_PAGE_REVALIDATE, generateCmsSlugParams } from "@/lib/cms-page-config";
+import { generateCmsSlugParams } from "@/lib/cms-page-config";
 import { getPageHeroFallback } from "@/lib/visual-assets";
 import { SiteShell } from "@/components/layout/site-shell";
 import {
@@ -17,7 +17,7 @@ import { HealthTourismVisualSections } from "@/components/pages/health-tourism-v
 import { ContactVisualSections } from "@/components/pages/contact-visual-sections";
 
 export const dynamicParams = true;
-export const revalidate = CMS_PAGE_REVALIDATE;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return generateCmsSlugParams();
