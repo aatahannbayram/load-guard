@@ -6,6 +6,8 @@ import * as migration_20260613_clinical_cycle from './20260613_clinical_cycle';
 import * as migration_20260614_financial_crm from './20260614_financial_crm';
 import * as migration_20260615_settings_analytics from './20260615_settings_analytics';
 import * as migration_20260616_patient_satisfaction from './20260616_patient_satisfaction';
+import * as migration_20260619_180756 from './20260619_180756';
+import * as migration_20260619_183206 from './20260619_183206';
 
 export const migrations = [
   {
@@ -41,11 +43,21 @@ export const migrations = [
   {
     up: migration_20260615_settings_analytics.up,
     down: migration_20260615_settings_analytics.down,
-    name: '20260615_settings_analytics'
+    name: '20260615_settings_analytics',
   },
   {
     up: migration_20260616_patient_satisfaction.up,
     down: migration_20260616_patient_satisfaction.down,
     name: '20260616_patient_satisfaction',
+  },
+  {
+    up: migration_20260619_180756.up,
+    down: migration_20260619_180756.down,
+    name: '20260619_180756',
+  },
+  {
+    up: migration_20260619_183206.up,
+    down: migration_20260619_183206.down,
+    name: '20260619_183206'
   },
 ];
