@@ -75,6 +75,8 @@ export interface Config {
     gallery: Gallery;
     media: Media;
     'team-schedule': TeamSchedule;
+    patients: Patient;
+    'patient-files': PatientFile;
     appointments: Appointment;
     'health-tourism-requests': HealthTourismRequest;
     users: User;
@@ -94,6 +96,8 @@ export interface Config {
     gallery: GallerySelect<false> | GallerySelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'team-schedule': TeamScheduleSelect<false> | TeamScheduleSelect<true>;
+    patients: PatientsSelect<false> | PatientsSelect<true>;
+    'patient-files': PatientFilesSelect<false> | PatientFilesSelect<true>;
     appointments: AppointmentsSelect<false> | AppointmentsSelect<true>;
     'health-tourism-requests': HealthTourismRequestsSelect<false> | HealthTourismRequestsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -641,6 +645,60 @@ export interface Gallery {
   createdAt: string;
 }
 /**
+ * Merkezi hasta kaydı. Her hasta benzersiz bir SW-YYYY-NNNN ID alır.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patients".
+ */
+export interface Patient {
+  id: number;
+  /**
+   * Otomatik oluşturulur — SW-YYYY-NNNN
+   */
+  patientId?: string | null;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email?: string | null;
+  dateOfBirth?: string | null;
+  /**
+   * KVKK kapsamında koruma altında.
+   */
+  nationalId?: string | null;
+  bloodType?: ('A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | '0+' | '0-') | null;
+  /**
+   * KVKK kapsamında koruma altında.
+   */
+  knownAllergies?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Röntgen, film, onam formu ve diğer hasta belgeleri.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patient-files".
+ */
+export interface PatientFile {
+  id: number;
+  fileType: 'xray' | 'film' | 'consent' | 'other';
+  patient?: (number | null) | Patient;
+  appointmentRef?: (number | null) | Appointment;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -648,6 +706,10 @@ export interface Gallery {
  */
 export interface Appointment {
   id: number;
+  /**
+   * Merkezi hasta kaydına bağla.
+   */
+  patient?: (number | null) | Patient;
   firstName: string;
   lastName: string;
   phone: string;
@@ -669,6 +731,10 @@ export interface Appointment {
    */
   scheduledTime?: string | null;
   carePhase?: ('intake' | 'pre-op' | 'operation' | 'post-op' | 'follow-up' | 'completed') | null;
+  arrivalDate?: string | null;
+  departureDate?: string | null;
+  amountPaid?: number | null;
+  paymentMethod?: ('cash' | 'card' | 'transfer' | 'insurance') | null;
   /**
    * Procedure / indication.
    */
@@ -685,6 +751,18 @@ export interface Appointment {
    * Results / outcome summary.
    */
   clinicalOutcome?: string | null;
+  examDate?: string | null;
+  doctorSignedAt?: string | null;
+  chiefComplaint?: string | null;
+  vaOD?: string | null;
+  vaOS?: string | null;
+  iopOD?: string | null;
+  iopOS?: string | null;
+  examFindings?: string | null;
+  examDiagnosis?: string | null;
+  prescription?: string | null;
+  followUpInstructions?: string | null;
+  patientFiles?: (number | PatientFile)[] | null;
   /**
    * Hasta memnuniyet puanı (1–5).
    */
@@ -899,6 +977,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'team-schedule';
         value: number | TeamSchedule;
+      } | null)
+    | ({
+        relationTo: 'patients';
+        value: number | Patient;
+      } | null)
+    | ({
+        relationTo: 'patient-files';
+        value: number | PatientFile;
       } | null)
     | ({
         relationTo: 'appointments';
@@ -1270,9 +1356,49 @@ export interface TeamScheduleSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patients_select".
+ */
+export interface PatientsSelect<T extends boolean = true> {
+  patientId?: T;
+  firstName?: T;
+  lastName?: T;
+  phone?: T;
+  email?: T;
+  dateOfBirth?: T;
+  nationalId?: T;
+  bloodType?: T;
+  knownAllergies?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patient-files_select".
+ */
+export interface PatientFilesSelect<T extends boolean = true> {
+  fileType?: T;
+  patient?: T;
+  appointmentRef?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "appointments_select".
  */
 export interface AppointmentsSelect<T extends boolean = true> {
+  patient?: T;
   firstName?: T;
   lastName?: T;
   phone?: T;
@@ -1285,10 +1411,26 @@ export interface AppointmentsSelect<T extends boolean = true> {
   panelNotes?: T;
   scheduledTime?: T;
   carePhase?: T;
+  arrivalDate?: T;
+  departureDate?: T;
+  amountPaid?: T;
+  paymentMethod?: T;
   operationReason?: T;
   allergies?: T;
   clinicalNotes?: T;
   clinicalOutcome?: T;
+  examDate?: T;
+  doctorSignedAt?: T;
+  chiefComplaint?: T;
+  vaOD?: T;
+  vaOS?: T;
+  iopOD?: T;
+  iopOS?: T;
+  examFindings?: T;
+  examDiagnosis?: T;
+  prescription?: T;
+  followUpInstructions?: T;
+  patientFiles?: T;
   patientSatisfaction?: T;
   patientFeedback?: T;
   quotedPrice?: T;
