@@ -2,22 +2,16 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { getHomepageData } from "@/lib/site";
-import { FaqPageJsonLd, MedicalBusinessJsonLd } from "@/components/seo/json-ld";
+import { FaqPageJsonLd, OrganizationJsonLd } from "@/components/seo/json-ld";
 import { buildLocaleMetadata } from "@/lib/seo/metadata";
-import { getListPageSeo } from "@/lib/content/seo";
+import { getPageSeo } from "@/lib/content/seo";
 import { absoluteUrl } from "@/lib/seo/site-url";
 import { SiteShell } from "@/components/layout/site-shell";
-import { HeroSection } from "@/components/home/hero-section";
-import { ClinicVideoScrollSection } from "@/components/home/clinic-video-scroll-section";
-import { StatsBar } from "@/components/home/stats-bar";
-import { ServicesBento } from "@/components/home/services-bento";
-import { CareProcessSection } from "@/components/home/care-process-section";
-import { ClinicStoryParallax } from "@/components/home/clinic-story-parallax";
-import { DoctorsSection } from "@/components/home/doctors-section";
-import { TestimonialsSection } from "@/components/home/testimonials-section";
+import { VideoHero } from "@/components/home/video-hero";
+import { SolutionsByModeSection } from "@/components/home/solutions-by-mode-section";
+import { TrustSection } from "@/components/home/trust-section";
+import { ExportInfoSection } from "@/components/home/export-info-section";
 import { FaqSection } from "@/components/home/faq-section";
-import { HealthTourismProcessSection } from "@/components/home/health-tourism-process-section";
-import { HealthTourismCta } from "@/components/home/health-tourism-cta";
 import { LocationSection } from "@/components/home/location-section";
 
 export async function generateMetadata({
@@ -26,12 +20,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const seo = getListPageSeo("home", locale as Locale);
+  const seo = getPageSeo("home", locale as Locale);
   return buildLocaleMetadata({
     locale,
     path: "/",
-    title: seo.metaTitle,
-    description: seo.metaDescription,
+    title: seo?.metaTitle,
+    description: seo?.metaDescription,
   });
 }
 
@@ -45,29 +39,25 @@ export default async function HomePage({
 
   const data = await getHomepageData(locale as Locale);
   const tFaq = await getTranslations({ locale, namespace: "home.faq" });
-  const tFooter = await getTranslations({ locale, namespace: "footer" });
   const tHome = await getTranslations({ locale, namespace: "home" });
   const faqItems = tFaq.raw("items") as Array<{ question: string; answer: string }>;
+  const catalog = data.settings?.exportInfo?.catalog;
+  const catalogUrl = typeof catalog === "object" && catalog ? catalog.url : null;
 
   return (
     <SiteShell locale={locale as Locale}>
-      <MedicalBusinessJsonLd
+      <OrganizationJsonLd
         url={absoluteUrl(locale, "/")}
-        telephone={tFooter("phone").replace(/\s/g, "")}
+        telephone={data.settings?.contact?.phone ?? undefined}
+        email={data.settings?.contact?.email ?? undefined}
         description={tHome("metaDescription")}
       />
       {faqItems.length > 0 ? <FaqPageJsonLd items={faqItems} /> : null}
-      <HeroSection leadDoctor={data.leadDoctor} />
-      <ClinicVideoScrollSection />
-      <StatsBar doctorCount={data.doctorCount} />
-      <ServicesBento services={data.services} />
-      <CareProcessSection />
-      <ClinicStoryParallax />
-      <DoctorsSection doctors={data.doctors} />
-      <TestimonialsSection />
-      <HealthTourismProcessSection />
+      <VideoHero catalogUrl={catalogUrl} />
+      <SolutionsByModeSection />
+      <TrustSection settings={data.settings} />
+      <ExportInfoSection settings={data.settings} />
       <FaqSection />
-      <HealthTourismCta />
       <LocationSection settings={data.settings} />
     </SiteShell>
   );

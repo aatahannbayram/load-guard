@@ -7,7 +7,6 @@ import { VisualPageHero } from "@/components/layout/visual-page-hero";
 import { PillButtonLink } from "@/components/ui/pill-button-link";
 import { lexicalToBlocks } from "@/lib/richtext";
 import { getMediaAlt, getMediaUrl } from "@/lib/media";
-import { getPageHeroFallback } from "@/lib/visual-assets";
 import { cn } from "@/lib/utils";
 import type { Page } from "@/payload-types";
 
@@ -22,7 +21,7 @@ function HeroBlock({
   slug?: string;
   eyebrow: string;
 }) {
-  const imageUrl = getMediaUrl(block.image, "hero") ?? getPageHeroFallback(slug);
+  const imageUrl = getMediaUrl(block.image, "hero");
   const title = (
     <>
       {block.heading}{" "}
@@ -195,16 +194,9 @@ export async function PageBlocks({
 
   if (!blocks.length) return null;
 
-  const tHome = await getTranslations("home");
-  const tHt = await getTranslations("pages.healthTourismVisual.gallery");
+  const tEyebrow = await getTranslations("pages.eyebrow");
   const heroEyebrow =
-    slug === "health-tourism"
-      ? tHt("eyebrow")
-      : slug === "contact"
-        ? tHome("location.eyebrow")
-        : slug === "about"
-          ? tHome("doctors.eyebrow")
-          : "See Well";
+    slug === "contact" ? tEyebrow("contact") : slug === "about" ? tEyebrow("about") : tEyebrow("default");
 
   return (
     <>

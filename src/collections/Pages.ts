@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
+import { anyone, isAdmin } from "@/access/roles";
 import { seoField, slugField } from "@/fields/seo";
 import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
@@ -13,8 +13,8 @@ export const Pages: CollectionConfig = {
   versions: { drafts: true },
   access: {
     read: anyone,
-    create: isAdminOrEditor,
-    update: isAdminOrEditor,
+    create: isAdmin,
+    update: isAdmin,
     delete: isAdmin,
   },
   fields: [

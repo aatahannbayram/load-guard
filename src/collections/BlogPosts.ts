@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin, isAdminOrEditor } from "@/access/roles";
+import { anyone, isAdmin } from "@/access/roles";
 import { seoField, slugField } from "@/fields/seo";
 import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
@@ -14,8 +14,8 @@ export const BlogPosts: CollectionConfig = {
   versions: { drafts: true },
   access: {
     read: anyone,
-    create: isAdminOrEditor,
-    update: isAdminOrEditor,
+    create: isAdmin,
+    update: isAdmin,
     delete: isAdmin,
   },
   fields: [
@@ -27,11 +27,10 @@ export const BlogPosts: CollectionConfig = {
       name: "category",
       type: "select",
       options: [
-        { label: "Eye Health", value: "eye-health" },
-        { label: "Treatments", value: "treatments" },
-        { label: "Aesthetics", value: "aesthetics" },
-        { label: "Health Tourism", value: "health-tourism" },
-        { label: "Clinic News", value: "news" },
+        { label: "Industry News", value: "industry-news" },
+        { label: "Guides", value: "guides" },
+        { label: "Case Studies", value: "case-studies" },
+        { label: "Company News", value: "company-news" },
       ],
       admin: { position: "sidebar" },
     },
@@ -41,9 +40,8 @@ export const BlogPosts: CollectionConfig = {
       fields: [{ name: "tag", type: "text", localized: true }],
     },
     {
-      name: "author",
-      type: "relationship",
-      relationTo: "doctors",
+      name: "authorName",
+      type: "text",
       admin: { position: "sidebar" },
     },
     {

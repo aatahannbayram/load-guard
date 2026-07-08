@@ -2,14 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Search, Settings, Shield, Users, BarChart3 } from "lucide-react";
 import { requirePanelUser } from "@/lib/panel/auth";
-import { getDoctorPanelUsers } from "@/actions/panel-permissions";
-import { PanelPermissionsSettings } from "@/components/panel/panel-permissions-settings";
 
 export default async function PanelSettingsPage() {
   const user = await requirePanelUser();
   if (user.role !== "admin") redirect("/panel");
-
-  const doctorUsers = await getDoctorPanelUsers();
 
   const links = [
     {
@@ -20,14 +16,14 @@ export default async function PanelSettingsPage() {
     },
     {
       href: "/admin/collections/audit-logs",
-      label: "Erişim günlükleri",
-      description: "Hasta verisi erişim kayıtları (KVKK/GDPR).",
+      label: "Denetim kayıtları",
+      description: "Kim, ne zaman, hangi kaydı değiştirdi.",
       icon: Shield,
     },
     {
       href: "/admin/globals/settings",
       label: "Site ayarları",
-      description: "Genel klinik bilgileri ve iletişim.",
+      description: "İletişim bilgileri, ihracat bilgileri ve sertifikalar.",
       icon: Settings,
     },
     {
@@ -52,8 +48,6 @@ export default async function PanelSettingsPage() {
           Yönetim bağlantıları Payload CMS üzerinden açılır.
         </p>
       </div>
-
-      <PanelPermissionsSettings doctors={doctorUsers} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         {links.map(({ href, label, description, icon: Icon }) => (

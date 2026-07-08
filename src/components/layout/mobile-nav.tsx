@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { mainNavItems } from "@/config/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 import { PillButtonLink } from "@/components/ui/pill-button-link";
@@ -49,14 +49,17 @@ export function MobileNav() {
               className="fixed inset-y-0 right-0 z-[110] flex w-full max-w-[min(100vw,22rem)] flex-col border-l border-cream-300 bg-cream-50 shadow-lift"
             >
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream-300/80 px-5 py-4">
-                <Link href="/" className="shrink-0" onClick={close}>
+                <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={close}>
                   <Image
-                    src="/assets/logo.png"
-                    alt="See Well Eye Clinic"
-                    width={140}
-                    height={40}
+                    src="/assets/brand/logo-mark.png"
+                    alt="Load Guard Solutions"
+                    width={54}
+                    height={36}
                     className="h-9 w-auto"
                   />
+                  <span className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-primary-900">
+                    Load Guard
+                  </span>
                 </Link>
                 <button
                   type="button"
@@ -70,13 +73,6 @@ export function MobileNav() {
 
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream-300/60 px-5 py-3">
                 <LanguageSwitcher />
-                <a
-                  href="tel:+35542337777"
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-ink-700 hover:bg-cream-200"
-                >
-                  <Phone className="size-4 shrink-0" aria-hidden />
-                  <span className="tabular-nums">+355 42 337777</span>
-                </a>
               </div>
 
               <nav
@@ -103,7 +99,7 @@ export function MobileNav() {
                   className="w-full justify-center"
                   onClick={close}
                 >
-                  {tCommon("bookShort")}
+                  {tCommon("requestQuote")}
                 </PillButtonLink>
               </div>
             </aside>

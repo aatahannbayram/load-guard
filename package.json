@@ -1,5 +1,5 @@
 {
-  "name": "see-well",
+  "name": "load-guard-solutions",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,8 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
-    "seed:seo": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/seo-sync.ts",
-    "seed:doctors": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/doctor-sync-run.ts",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "payload": "payload",
@@ -18,6 +16,9 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.83",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "^5.4.0",
     "@payloadcms/db-postgres": "^3.85.1",
     "@payloadcms/next": "^3.85.1",
@@ -32,6 +33,7 @@
     "next": "16.2.9",
     "next-intl": "^4.13.0",
     "payload": "^3.85.1",
+    "pdfkit": "^0.19.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.78.0",
@@ -45,6 +47,7 @@
     "@tailwindcss/postcss": "^4",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",
+    "@types/pdfkit": "^0.17.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "cross-env": "^10.1.0",

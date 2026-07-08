@@ -10,39 +10,37 @@ import {
 } from "@/actions/panel-ai";
 import { cn } from "@/lib/utils";
 
-type Tab = "content" | "translate" | "seo" | "tourism";
+type Tab = "content" | "translate" | "seo" | "export";
 
-const tourismUseCases = [
+const exportUseCases = [
   {
-    title: "Hasta yanıt taslağı",
-    description:
-      "Sağlık turizmi talebine çok dilli (EN/SQ/TR) profesyonel yanıt metni üretin.",
+    title: "Teklif takip e-postası",
+    description: "Numune/teklif sonrası müşteriye kibar takip e-postası taslağı üretin.",
     prompt:
-      "See Well göz kliniği için sağlık turizmi talebine yanıt: prosedür özeti, tahmini süre, gerekli belgeler, nazik ton.",
+      "Load Guard Solutions için numune/teklif gönderilmiş bir müşteriye takip e-postası taslağı: teklif özeti hatırlatma, sorular için açık kapı, nazik ve profesyonel ton.",
   },
   {
-    title: "Seyahat koordinasyon checklist",
-    description: "Uçuş, konaklama, tercüman ve transfer adımlarını listeleyin.",
+    title: "İhracat belge checklist",
+    description: "Incoterm'e göre gerekli ihracat belgelerini listeleyin.",
     prompt:
-      "Göz ameliyatı sağlık turizmi için hasta seyahat koordinasyon checklist: varış öncesi, ameliyat günü, taburcu sonrası.",
+      "FOB deniz yolu konteyner sevkiyatı için ihracat belge checklist: ticari fatura, packing list, konşimento, menşe şahadetnamesi, gerekirse sertifikalar.",
   },
   {
     title: "Ülke bazlı SSS",
-    description: "Kaynak ülkeye göre sık sorulan sorular ve cevaplar.",
+    description: "Hedef pazara göre sık sorulan sorular ve cevaplar.",
     prompt:
-      "Almanya'dan gelen katarakt ameliyatı hastası için SSS: vize, dil, takip randevusu, garanti.",
+      "Almanya'daki otomotiv sektörü alıcıları için şişirilebilir dunnage bag SSS: MOQ, üretim süresi, sertifikalar, teslim şekli.",
   },
   {
-    title: "Operasyon özeti (iç)",
-    description: "Resepsiyon için doktor ataması ve operasyon notu taslağı.",
+    title: "Fırsat özeti (iç)",
+    description: "Satış hattındaki bir fırsat için iç ekip özeti taslağı.",
     prompt:
-      "Panel notu: telefon randevusu, tercih edilen tarih, atanacak doktor, ön muayene gereksinimi.",
+      "Panel notu: firma, konteyner sayısı, hedef fiyat aralığı, incoterm, öncelik seviyesi ve bir sonraki adım.",
   },
 ] as const;
 
 const locales = [
   { value: "en", label: "English" },
-  { value: "sq", label: "Shqip" },
   { value: "tr", label: "Türkçe" },
 ] as const;
 
@@ -81,8 +79,8 @@ export function PanelAiTools() {
       <div>
         <h1 className="font-display text-h1 font-medium text-ink-950">AI Araçları</h1>
         <p className="mt-2 max-w-2xl text-sm text-ink-500">
-          İçerik taslağı, çeviri, SEO ve sağlık turizmi koordinasyonu. Tüm çıktılar yayınlanmadan
-          önce insan onayı gerektirir, otomatik kayıt yapılmaz.
+          İçerik taslağı, çeviri, SEO ve ihracat operasyon yardımcıları. Tüm çıktılar
+          yayınlanmadan önce insan onayı gerektirir, otomatik kayıt yapılmaz.
         </p>
       </div>
 
@@ -96,8 +94,8 @@ export function PanelAiTools() {
         <TabButton active={tab === "seo"} onClick={() => setTab("seo")} icon={Search}>
           SEO meta
         </TabButton>
-        <TabButton active={tab === "tourism"} onClick={() => setTab("tourism")} icon={Globe2}>
-          Sağlık turizmi
+        <TabButton active={tab === "export"} onClick={() => setTab("export")} icon={Globe2}>
+          İhracat asistanı
         </TabButton>
       </div>
 
@@ -207,14 +205,14 @@ export function PanelAiTools() {
           </div>
         ) : null}
 
-        {tab === "tourism" ? (
+        {tab === "export" ? (
           <div className="space-y-4">
             <p className="text-sm text-ink-600">
-              Aşağıdaki senaryolar resepsiyon ve koordinasyon ekibine yöneliktir. Bir kart
-              seçerek içerik taslağı sekmesine örnek brief aktarın.
+              Aşağıdaki senaryolar satış ve operasyon ekibine yöneliktir. Bir kart seçerek
+              içerik taslağı sekmesine örnek brief aktarın.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
-              {tourismUseCases.map((item) => (
+              {exportUseCases.map((item) => (
                 <button
                   key={item.title}
                   type="button"
@@ -261,7 +259,7 @@ export function PanelAiTools() {
                 value={seoTopic}
                 onChange={(e) => setSeoTopic(e.target.value)}
                 className={inputClass}
-                placeholder="e.g. Cataract surgery in Tirana"
+                placeholder="e.g. Inflatable dunnage bags for container shipping"
               />
             </Field>
             <Field label="Content summary">

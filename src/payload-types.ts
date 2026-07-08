@@ -67,18 +67,16 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    services: Service;
-    doctors: Doctor;
-    departments: Department;
+    products: Product;
     'blog-posts': BlogPost;
     pages: Page;
-    gallery: Gallery;
     media: Media;
-    'team-schedule': TeamSchedule;
-    patients: Patient;
-    'patient-files': PatientFile;
-    appointments: Appointment;
-    'health-tourism-requests': HealthTourismRequest;
+    documents: Document;
+    companies: Company;
+    contacts: Contact;
+    deals: Deal;
+    quotes: Quote;
+    activities: Activity;
     users: User;
     'audit-logs': AuditLog;
     'payload-kv': PayloadKv;
@@ -88,18 +86,16 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    services: ServicesSelect<false> | ServicesSelect<true>;
-    doctors: DoctorsSelect<false> | DoctorsSelect<true>;
-    departments: DepartmentsSelect<false> | DepartmentsSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
-    gallery: GallerySelect<false> | GallerySelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'team-schedule': TeamScheduleSelect<false> | TeamScheduleSelect<true>;
-    patients: PatientsSelect<false> | PatientsSelect<true>;
-    'patient-files': PatientFilesSelect<false> | PatientFilesSelect<true>;
-    appointments: AppointmentsSelect<false> | AppointmentsSelect<true>;
-    'health-tourism-requests': HealthTourismRequestsSelect<false> | HealthTourismRequestsSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    companies: CompaniesSelect<false> | CompaniesSelect<true>;
+    contacts: ContactsSelect<false> | ContactsSelect<true>;
+    deals: DealsSelect<false> | DealsSelect<true>;
+    quotes: QuotesSelect<false> | QuotesSelect<true>;
+    activities: ActivitiesSelect<false> | ActivitiesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -110,14 +106,14 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'sq' | 'tr') | ('en' | 'sq' | 'tr')[];
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'tr') | ('en' | 'tr')[];
   globals: {
     settings: Setting;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
   };
-  locale: 'en' | 'sq' | 'tr';
+  locale: 'en' | 'tr';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -147,79 +143,37 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
+ * via the `definition` "products".
  */
-export interface Service {
+export interface Product {
   id: number;
-  title: string;
+  name: string;
+  mode: ('road' | 'sea' | 'rail' | 'air')[];
   /**
-   * URL segment, e.g. “cataract-surgery”. Same for all languages.
+   * e.g. 1200mm x 1800mm
    */
-  slug: string;
-  category: 'examination' | 'surgery' | 'oculofacial';
+  size?: string | null;
   /**
-   * Short summary for cards and meta description fallback.
+   * e.g. 2-ply kraft paper
    */
-  excerpt?: string | null;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  ply?: string | null;
   /**
-   * Typical procedure or visit length (shown on detail page).
+   * e.g. 0.3 bar
    */
-  procedureDuration?: string | null;
+  pressureRating?: string | null;
+  useCase?: string | null;
   /**
-   * Expected recovery or downtime.
+   * Only list certifications actually held.
    */
-  recoveryTime?: string | null;
-  /**
-   * Who is a suitable candidate for this service.
-   */
-  candidacy?: string | null;
-  images?: (number | Media)[] | null;
-  relatedServices?: (number | Service)[] | null;
+  certifications?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  image?: (number | null) | Media;
+  specSheet?: (number | null) | Document;
   order?: number | null;
-  /**
-   * Search engine settings. Leave empty to fall back to the document title/excerpt.
-   */
-  seo?: {
-    /**
-     * Max 70 characters.
-     */
-    metaTitle?: string | null;
-    /**
-     * Max 160 characters.
-     */
-    metaDescription?: string | null;
-    ogImage?: (number | null) | Media;
-    focusKeyphrase?: string | null;
-    /**
-     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
-     */
-    aeoSummary?: string | null;
-    /**
-     * Q&A pairs for FAQ schema and AI answers.
-     */
-    faqItems?:
-      | {
-          question: string;
-          answer: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -283,163 +237,22 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "doctors".
+ * via the `definition` "documents".
  */
-export interface Doctor {
-  id: number;
-  name: string;
-  /**
-   * URL segment, e.g. “cataract-surgery”. Same for all languages.
-   */
-  slug: string;
-  /**
-   * e.g. Ophthalmologist, Assistant, Coordinator
-   */
-  title: string;
-  /**
-   * e.g. Cataract & refractive surgery
-   */
-  specialty?: string | null;
-  photo?: (number | null) | Media;
-  bio?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Weekly availability used on the profile page.
-   */
-  schedule?: (number | null) | TeamSchedule;
-  /**
-   * Lower numbers appear first.
-   */
-  order?: number | null;
-  /**
-   * Search engine settings. Leave empty to fall back to the document title/excerpt.
-   */
-  seo?: {
-    /**
-     * Max 70 characters.
-     */
-    metaTitle?: string | null;
-    /**
-     * Max 160 characters.
-     */
-    metaDescription?: string | null;
-    ogImage?: (number | null) | Media;
-    focusKeyphrase?: string | null;
-    /**
-     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
-     */
-    aeoSummary?: string | null;
-    /**
-     * Q&A pairs for FAQ schema and AI answers.
-     */
-    faqItems?:
-      | {
-          question: string;
-          answer: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Haftalık müsaitlik şablonları, doktor profillerine bağlanır.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-schedule".
- */
-export interface TeamSchedule {
-  id: number;
-  /**
-   * e.g. “Dr. Rubin Topi, weekly schedule”
-   */
-  title: string;
-  entries?:
-    | {
-        day: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
-        from: string;
-        to: string;
-        note?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "departments".
- */
-export interface Department {
+export interface Document {
   id: number;
   title: string;
-  /**
-   * URL segment, e.g. “cataract-surgery”. Same for all languages.
-   */
-  slug: string;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  image?: (number | null) | Media;
-  services?: (number | Service)[] | null;
-  order?: number | null;
-  /**
-   * Search engine settings. Leave empty to fall back to the document title/excerpt.
-   */
-  seo?: {
-    /**
-     * Max 70 characters.
-     */
-    metaTitle?: string | null;
-    /**
-     * Max 160 characters.
-     */
-    metaDescription?: string | null;
-    ogImage?: (number | null) | Media;
-    focusKeyphrase?: string | null;
-    /**
-     * AEO: Short, clear answer for AI search (2–3 sentences). Write like a page summary.
-     */
-    aeoSummary?: string | null;
-    /**
-     * Q&A pairs for FAQ schema and AI answers.
-     */
-    faqItems?:
-      | {
-          question: string;
-          answer: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -449,7 +262,7 @@ export interface BlogPost {
   id: number;
   title: string;
   /**
-   * URL segment, e.g. “cataract-surgery”. Same for all languages.
+   * URL segment, e.g. “container-dunnage-bag”. Same for all languages.
    */
   slug: string;
   cover?: (number | null) | Media;
@@ -468,14 +281,14 @@ export interface BlogPost {
     };
     [k: string]: unknown;
   } | null;
-  category?: ('eye-health' | 'treatments' | 'aesthetics' | 'health-tourism' | 'news') | null;
+  category?: ('industry-news' | 'guides' | 'case-studies' | 'company-news') | null;
   tags?:
     | {
         tag?: string | null;
         id?: string | null;
       }[]
     | null;
-  author?: (number | null) | Doctor;
+  authorName?: string | null;
   publishedAt?: string | null;
   /**
    * Search engine settings. Leave empty to fall back to the document title/excerpt.
@@ -518,7 +331,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * URL segment, e.g. “cataract-surgery”. Same for all languages.
+   * URL segment, e.g. “container-dunnage-bag”. Same for all languages.
    */
   slug: string;
   layout?:
@@ -633,239 +446,83 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery".
+ * via the `definition` "companies".
  */
-export interface Gallery {
+export interface Company {
   id: number;
-  image: number | Media;
-  caption?: string | null;
-  category?: ('clinic' | 'team' | 'equipment' | 'procedures') | null;
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Merkezi hasta kaydı. Her hasta benzersiz bir SW-YYYY-NNNN ID alır.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "patients".
- */
-export interface Patient {
-  id: number;
-  /**
-   * Otomatik oluşturulur — SW-YYYY-NNNN
-   */
-  patientId?: string | null;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email?: string | null;
-  dateOfBirth?: string | null;
-  /**
-   * KVKK kapsamında koruma altında.
-   */
-  nationalId?: string | null;
-  bloodType?: ('A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | '0+' | '0-') | null;
-  /**
-   * KVKK kapsamında koruma altında.
-   */
-  knownAllergies?: string | null;
+  name: string;
+  country?: string | null;
+  industry?: string | null;
+  website?: string | null;
   notes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Röntgen, film, onam formu ve diğer hasta belgeleri.
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "patient-files".
+ * via the `definition` "contacts".
  */
-export interface PatientFile {
+export interface Contact {
   id: number;
-  fileType: 'xray' | 'film' | 'consent' | 'other';
-  patient?: (number | null) | Patient;
-  appointmentRef?: (number | null) | Appointment;
-  note?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "appointments".
- */
-export interface Appointment {
-  id: number;
-  /**
-   * Merkezi hasta kaydına bağla.
-   */
-  patient?: (number | null) | Patient;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  /**
-   * Optional. Encrypted at rest (KVKK/GDPR).
-   */
+  company?: (number | null) | Company;
+  name: string;
+  role?: string | null;
   email?: string | null;
-  service?: (number | null) | Service;
-  preferredDate?: string | null;
-  message?: string | null;
-  source?: ('web' | 'phone' | 'walk-in') | null;
-  assignedDoctor?: (number | null) | Doctor;
-  /**
-   * Internal notes, not visible to patients.
-   */
-  panelNotes?: string | null;
-  /**
-   * Planned arrival time (e.g. 09:30).
-   */
-  scheduledTime?: string | null;
-  carePhase?: ('intake' | 'pre-op' | 'operation' | 'post-op' | 'follow-up' | 'completed') | null;
-  arrivalDate?: string | null;
-  departureDate?: string | null;
-  amountPaid?: number | null;
-  paymentMethod?: ('cash' | 'card' | 'transfer' | 'insurance') | null;
-  /**
-   * Procedure / indication.
-   */
-  operationReason?: string | null;
-  /**
-   * Known allergies, KVKK protected.
-   */
-  allergies?: string | null;
-  /**
-   * Clinical notes for care team.
-   */
-  clinicalNotes?: string | null;
-  /**
-   * Results / outcome summary.
-   */
-  clinicalOutcome?: string | null;
-  examDate?: string | null;
-  doctorSignedAt?: string | null;
-  chiefComplaint?: string | null;
-  vaOD?: string | null;
-  vaOS?: string | null;
-  iopOD?: string | null;
-  iopOS?: string | null;
-  examFindings?: string | null;
-  examDiagnosis?: string | null;
-  prescription?: string | null;
-  followUpInstructions?: string | null;
-  patientFiles?: (number | PatientFile)[] | null;
-  /**
-   * Hasta memnuniyet puanı (1–5).
-   */
-  patientSatisfaction?: number | null;
-  /**
-   * Hasta geri bildirimi / yorum.
-   */
-  patientFeedback?: string | null;
-  /**
-   * Hastaya teklif edilen / tahsil edilecek tutar.
-   */
-  quotedPrice?: number | null;
-  /**
-   * Doktor hakediş / operasyon ücreti.
-   */
-  doctorPayout?: number | null;
-  /**
-   * Transfer, otel, tercüman vb.
-   */
-  otherCosts?: number | null;
-  currency?: ('eur' | 'usd' | 'try' | 'all') | null;
-  paymentStatus?: ('unpaid' | 'partial' | 'paid') | null;
-  leadStage?: ('inquiry' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost') | null;
-  leadPriority?: ('low' | 'normal' | 'high') | null;
-  followUpDate?: string | null;
-  /**
-   * Satış / koordinasyon notları.
-   */
-  crmNotes?: string | null;
-  status: 'new' | 'confirmed' | 'cancelled';
+  phone?: string | null;
+  whatsapp?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Patient data; access is logged under GDPR/KVKK.
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "health-tourism-requests".
+ * via the `definition` "deals".
  */
-export interface HealthTourismRequest {
+export interface Deal {
   id: number;
-  firstName: string;
-  lastName: string;
-  phone: string;
+  company: number | Company;
+  contact?: (number | null) | Contact;
+  title: string;
+  stage?: ('inquiry' | 'qualified' | 'sample_quote' | 'negotiation' | 'won' | 'lost') | null;
+  valueUsd?: number | null;
+  costUsd?: number | null;
+  containerCount?: number | null;
+  incoterm?: ('EXW' | 'FOB' | 'CFR' | 'CIF' | 'DAP' | 'DDP') | null;
+  expectedCloseDate?: string | null;
+  source?: ('web' | 'phone' | 'email' | 'referral') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quotes".
+ */
+export interface Quote {
+  id: number;
   /**
-   * Optional. Encrypted at rest (KVKK/GDPR).
+   * Auto-generated — LG-YYYY-NNNN
    */
-  email?: string | null;
-  country: string;
-  service?: (number | null) | Service;
-  preferredDate?: string | null;
-  message?: string | null;
-  source?: ('web' | 'phone' | 'referral') | null;
-  assignedDoctor?: (number | null) | Doctor;
-  /**
-   * Planned travel dates (e.g. 15–20 June 2026).
-   */
-  travelWindow?: string | null;
-  needsTranslator?: boolean | null;
-  accommodationNeeded?: boolean | null;
-  /**
-   * Internal coordination notes, GDPR/KVKK protected.
-   */
-  internalNotes?: string | null;
-  /**
-   * Planned arrival time (e.g. 09:30).
-   */
-  scheduledTime?: string | null;
-  carePhase?: ('intake' | 'pre-op' | 'operation' | 'post-op' | 'follow-up' | 'completed') | null;
-  operationReason?: string | null;
-  allergies?: string | null;
-  clinicalNotes?: string | null;
-  clinicalOutcome?: string | null;
-  /**
-   * Hasta memnuniyet puanı (1–5).
-   */
-  patientSatisfaction?: number | null;
-  /**
-   * Hasta geri bildirimi / yorum.
-   */
-  patientFeedback?: string | null;
-  /**
-   * Hastaya teklif edilen / tahsil edilecek tutar.
-   */
-  quotedPrice?: number | null;
-  /**
-   * Doktor hakediş / operasyon ücreti.
-   */
-  doctorPayout?: number | null;
-  /**
-   * Transfer, otel, tercüman vb.
-   */
-  otherCosts?: number | null;
-  currency?: ('eur' | 'usd' | 'try' | 'all') | null;
-  paymentStatus?: ('unpaid' | 'partial' | 'paid') | null;
-  leadStage?: ('inquiry' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost') | null;
-  leadPriority?: ('low' | 'normal' | 'high') | null;
+  quoteNo?: string | null;
+  deal: number | Deal;
+  amount?: number | null;
+  currency?: ('usd' | 'eur' | 'try') | null;
+  validUntil?: string | null;
+  pdfFile?: (number | null) | Document;
+  status?: ('draft' | 'sent' | 'accepted' | 'rejected' | 'expired') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activities".
+ */
+export interface Activity {
+  id: number;
+  deal?: (number | null) | Deal;
+  company?: (number | null) | Company;
+  type?: ('note' | 'call' | 'email' | 'meeting') | null;
+  content: string;
   followUpDate?: string | null;
-  /**
-   * Satış / koordinasyon notları.
-   */
-  crmNotes?: string | null;
-  status: 'new' | 'confirmed' | 'cancelled';
+  isDone?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -876,17 +533,7 @@ export interface HealthTourismRequest {
 export interface User {
   id: number;
   name: string;
-  role: 'admin' | 'editor' | 'reception' | 'doctor';
-  /**
-   * Doktor panel hesabının bağlı olduğu profil.
-   */
-  linkedDoctor?: (number | null) | Doctor;
-  /**
-   * Panel ekran izinleri. Boş bırakılırsa varsayılan izinler uygulanır. Yeni ekranlar src/lib/panel/permissions.ts dosyasından eklenir.
-   */
-  panelPermissions?:
-    | ('appointments' | 'operations' | 'patients' | 'requests' | 'health-tourism' | 'leads' | 'booking' | 'revenue')[]
-    | null;
+  role: 'admin' | 'sales';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -947,16 +594,8 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'services';
-        value: number | Service;
-      } | null)
-    | ({
-        relationTo: 'doctors';
-        value: number | Doctor;
-      } | null)
-    | ({
-        relationTo: 'departments';
-        value: number | Department;
+        relationTo: 'products';
+        value: number | Product;
       } | null)
     | ({
         relationTo: 'blog-posts';
@@ -967,32 +606,32 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
-        relationTo: 'gallery';
-        value: number | Gallery;
-      } | null)
-    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'team-schedule';
-        value: number | TeamSchedule;
+        relationTo: 'documents';
+        value: number | Document;
       } | null)
     | ({
-        relationTo: 'patients';
-        value: number | Patient;
+        relationTo: 'companies';
+        value: number | Company;
       } | null)
     | ({
-        relationTo: 'patient-files';
-        value: number | PatientFile;
+        relationTo: 'contacts';
+        value: number | Contact;
       } | null)
     | ({
-        relationTo: 'appointments';
-        value: number | Appointment;
+        relationTo: 'deals';
+        value: number | Deal;
       } | null)
     | ({
-        relationTo: 'health-tourism-requests';
-        value: number | HealthTourismRequest;
+        relationTo: 'quotes';
+        value: number | Quote;
+      } | null)
+    | ({
+        relationTo: 'activities';
+        value: number | Activity;
       } | null)
     | ({
         relationTo: 'users';
@@ -1046,101 +685,27 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services_select".
+ * via the `definition` "products_select".
  */
-export interface ServicesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  category?: T;
-  excerpt?: T;
-  content?: T;
-  procedureDuration?: T;
-  recoveryTime?: T;
-  candidacy?: T;
-  images?: T;
-  relatedServices?: T;
-  order?: T;
-  seo?:
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  mode?: T;
+  size?: T;
+  ply?: T;
+  pressureRating?: T;
+  useCase?: T;
+  certifications?:
     | T
     | {
-        metaTitle?: T;
-        metaDescription?: T;
-        ogImage?: T;
-        focusKeyphrase?: T;
-        aeoSummary?: T;
-        faqItems?:
-          | T
-          | {
-              question?: T;
-              answer?: T;
-              id?: T;
-            };
+        name?: T;
+        id?: T;
       };
+  image?: T;
+  specSheet?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "doctors_select".
- */
-export interface DoctorsSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  title?: T;
-  specialty?: T;
-  photo?: T;
-  bio?: T;
-  schedule?: T;
-  order?: T;
-  seo?:
-    | T
-    | {
-        metaTitle?: T;
-        metaDescription?: T;
-        ogImage?: T;
-        focusKeyphrase?: T;
-        aeoSummary?: T;
-        faqItems?:
-          | T
-          | {
-              question?: T;
-              answer?: T;
-              id?: T;
-            };
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "departments_select".
- */
-export interface DepartmentsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  description?: T;
-  image?: T;
-  services?: T;
-  order?: T;
-  seo?:
-    | T
-    | {
-        metaTitle?: T;
-        metaDescription?: T;
-        ogImage?: T;
-        focusKeyphrase?: T;
-        aeoSummary?: T;
-        faqItems?:
-          | T
-          | {
-              question?: T;
-              answer?: T;
-              id?: T;
-            };
-      };
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1158,7 +723,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
         tag?: T;
         id?: T;
       };
-  author?: T;
+  authorName?: T;
   publishedAt?: T;
   seo?:
     | T
@@ -1263,18 +828,6 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery_select".
- */
-export interface GallerySelect<T extends boolean = true> {
-  image?: T;
-  caption?: T;
-  category?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1338,49 +891,10 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-schedule_select".
+ * via the `definition` "documents_select".
  */
-export interface TeamScheduleSelect<T extends boolean = true> {
+export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
-  entries?:
-    | T
-    | {
-        day?: T;
-        from?: T;
-        to?: T;
-        note?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "patients_select".
- */
-export interface PatientsSelect<T extends boolean = true> {
-  patientId?: T;
-  firstName?: T;
-  lastName?: T;
-  phone?: T;
-  email?: T;
-  dateOfBirth?: T;
-  nationalId?: T;
-  bloodType?: T;
-  knownAllergies?: T;
-  notes?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "patient-files_select".
- */
-export interface PatientFilesSelect<T extends boolean = true> {
-  fileType?: T;
-  patient?: T;
-  appointmentRef?: T;
-  note?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1395,94 +909,75 @@ export interface PatientFilesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "appointments_select".
+ * via the `definition` "companies_select".
  */
-export interface AppointmentsSelect<T extends boolean = true> {
-  patient?: T;
-  firstName?: T;
-  lastName?: T;
-  phone?: T;
+export interface CompaniesSelect<T extends boolean = true> {
+  name?: T;
+  country?: T;
+  industry?: T;
+  website?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts_select".
+ */
+export interface ContactsSelect<T extends boolean = true> {
+  company?: T;
+  name?: T;
+  role?: T;
   email?: T;
-  service?: T;
-  preferredDate?: T;
-  message?: T;
+  phone?: T;
+  whatsapp?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "deals_select".
+ */
+export interface DealsSelect<T extends boolean = true> {
+  company?: T;
+  contact?: T;
+  title?: T;
+  stage?: T;
+  valueUsd?: T;
+  costUsd?: T;
+  containerCount?: T;
+  incoterm?: T;
+  expectedCloseDate?: T;
   source?: T;
-  assignedDoctor?: T;
-  panelNotes?: T;
-  scheduledTime?: T;
-  carePhase?: T;
-  arrivalDate?: T;
-  departureDate?: T;
-  amountPaid?: T;
-  paymentMethod?: T;
-  operationReason?: T;
-  allergies?: T;
-  clinicalNotes?: T;
-  clinicalOutcome?: T;
-  examDate?: T;
-  doctorSignedAt?: T;
-  chiefComplaint?: T;
-  vaOD?: T;
-  vaOS?: T;
-  iopOD?: T;
-  iopOS?: T;
-  examFindings?: T;
-  examDiagnosis?: T;
-  prescription?: T;
-  followUpInstructions?: T;
-  patientFiles?: T;
-  patientSatisfaction?: T;
-  patientFeedback?: T;
-  quotedPrice?: T;
-  doctorPayout?: T;
-  otherCosts?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quotes_select".
+ */
+export interface QuotesSelect<T extends boolean = true> {
+  quoteNo?: T;
+  deal?: T;
+  amount?: T;
   currency?: T;
-  paymentStatus?: T;
-  leadStage?: T;
-  leadPriority?: T;
-  followUpDate?: T;
-  crmNotes?: T;
+  validUntil?: T;
+  pdfFile?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "health-tourism-requests_select".
+ * via the `definition` "activities_select".
  */
-export interface HealthTourismRequestsSelect<T extends boolean = true> {
-  firstName?: T;
-  lastName?: T;
-  phone?: T;
-  email?: T;
-  country?: T;
-  service?: T;
-  preferredDate?: T;
-  message?: T;
-  source?: T;
-  assignedDoctor?: T;
-  travelWindow?: T;
-  needsTranslator?: T;
-  accommodationNeeded?: T;
-  internalNotes?: T;
-  scheduledTime?: T;
-  carePhase?: T;
-  operationReason?: T;
-  allergies?: T;
-  clinicalNotes?: T;
-  clinicalOutcome?: T;
-  patientSatisfaction?: T;
-  patientFeedback?: T;
-  quotedPrice?: T;
-  doctorPayout?: T;
-  otherCosts?: T;
-  currency?: T;
-  paymentStatus?: T;
-  leadStage?: T;
-  leadPriority?: T;
+export interface ActivitiesSelect<T extends boolean = true> {
+  deal?: T;
+  company?: T;
+  type?: T;
+  content?: T;
   followUpDate?: T;
-  crmNotes?: T;
-  status?: T;
+  isDone?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1493,8 +988,6 @@ export interface HealthTourismRequestsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
-  linkedDoctor?: T;
-  panelPermissions?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1582,10 +1075,30 @@ export interface Setting {
   social?: {
     facebook?: string | null;
     instagram?: string | null;
+    linkedin?: string | null;
   };
   workingHours?: {
     weekdays?: string | null;
     saturday?: string | null;
+  };
+  /**
+   * Real production/export facts only — leave a field blank rather than estimate. Rendered on the public site only when filled in.
+   */
+  exportInfo?: {
+    productionCapacity?: string | null;
+    moq?: string | null;
+    leadTime?: string | null;
+    incoterms?: ('EXW' | 'FOB' | 'CIF' | 'CFR' | 'DAP' | 'DDP')[] | null;
+    /**
+     * Only list certifications actually held.
+     */
+    certifications?:
+      | {
+          name: string;
+          id?: string | null;
+        }[]
+      | null;
+    catalog?: (number | null) | Document;
   };
   /**
    * GA4, GTM, Meta Pixel ve Google Ads kimlikleri. API anahtarları .env dosyasında tutulur.
@@ -1620,12 +1133,28 @@ export interface SettingsSelect<T extends boolean = true> {
     | {
         facebook?: T;
         instagram?: T;
+        linkedin?: T;
       };
   workingHours?:
     | T
     | {
         weekdays?: T;
         saturday?: T;
+      };
+  exportInfo?:
+    | T
+    | {
+        productionCapacity?: T;
+        moq?: T;
+        leadTime?: T;
+        incoterms?: T;
+        certifications?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
+        catalog?: T;
       };
   analytics?:
     | T

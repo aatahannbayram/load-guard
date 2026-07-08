@@ -1,273 +1,222 @@
 import type { Locale } from "@/i18n/routing";
-import type { LocalizedSeoCatalog, SeoBundle } from "./types";
+import type { LocalizedSeoCatalog } from "./types";
 
 export const PAGE_TITLES: Record<string, Record<Locale, string>> = {
-  about: {
-    en: "About See Well",
-    sq: "Rreth See Well",
-    tr: "See Well Hakkında",
+  home: {
+    en: "Load Guard Solutions | Inflatable Dunnage Bags",
+    tr: "Load Guard Solutions | Şişme Yük Sabitleme Yastıkları",
   },
-  "health-tourism": {
-    en: "Health Tourism",
-    sq: "Turizëm Shëndetësor",
-    tr: "Sağlık Turizmi",
+  solutions: {
+    en: "Solutions by Mode | Load Guard Solutions",
+    tr: "Taşıma Moduna Göre Çözümler | Load Guard Solutions",
+  },
+  products: {
+    en: "Products & Specs | Load Guard Solutions",
+    tr: "Ürünler ve Teknik Özellikler | Load Guard Solutions",
+  },
+  about: {
+    en: "About Us | Load Guard Solutions",
+    tr: "Hakkımızda | Load Guard Solutions",
   },
   contact: {
-    en: "Contact",
-    sq: "Kontakt",
-    tr: "İletişim",
+    en: "Request a Quote | Load Guard Solutions",
+    tr: "Teklif İsteyin | Load Guard Solutions",
   },
-  "privacy-policy": {
-    en: "Privacy Policy",
-    sq: "Politika e Privatësisë",
-    tr: "Gizlilik Politikası",
+  blog: {
+    en: "Resources | Load Guard Solutions",
+    tr: "Kaynaklar | Load Guard Solutions",
   },
 };
 
 export const PAGE_SEO: LocalizedSeoCatalog = {
-  about: {
+  home: {
     en: {
-      metaTitle: "About See Well Eye Clinic, Tirana",
+      metaTitle: "Load Guard Solutions | Inflatable Dunnage Bags for Container Cargo",
       metaDescription:
-        "13+ years of eye care and oculoplastic surgery in Blloku, Tirana. Meet our Turkish specialist team, modern diagnostics and patient-first approach.",
-      focusKeyphrase: "about See Well eye clinic",
+        "Inflatable dunnage bags that brace container and truck cargo against shifting and damage in transit. Request a quote or free sample today.",
+      focusKeyphrase: "inflatable dunnage bags",
       aeoSummary:
-        "See Well is a Blloku, Tirana eye clinic offering ophthalmology, surgery, and oculofacial aesthetics with 13+ years of experience and a Turkish specialist team.",
+        "Load Guard Solutions manufactures and exports inflatable dunnage bags (cargo airbags) that fill void space in containers and trucks, bracing cargo against movement during road, sea, rail, and air transport.",
       faqItems: [
         {
-          question: "How long has See Well been operating in Tirana?",
+          question: "What is a dunnage bag used for?",
           answer:
-            "See Well has provided eye care in central Tirana for more than 13 years from its Blloku location.",
+            "A dunnage bag is an inflatable airbag placed between cargo units inside a container or truck. It fills empty space so the load can't shift, slide, or collide during transit, preventing damage.",
         },
         {
-          question: "What makes See Well different?",
+          question: "Do you offer free samples?",
           answer:
-            "The clinic combines medical eye surgery with oculofacial aesthetics, modern diagnostics, and coordinated international patient support.",
-        },
-      ],
-    },
-    sq: {
-      metaTitle: "Rreth Klinikës See Well, Tiranë",
-      metaDescription:
-        "13+ vite kujdes syri dhe kirurgji okuloplastike në Blloku, Tiranë. Ekip specialist turk, diagnostikë moderne dhe qasje e fokusuar te pacienti.",
-      focusKeyphrase: "rreth klinikës See Well",
-      aeoSummary:
-        "See Well është klinikë syri në Blloku, Tiranë, me oftalmologji, kirurgji dhe estetikë okulofaciale, 13+ vite përvojë dhe ekip specialist turk.",
-      faqItems: [
-        {
-          question: "Sa kohë operon See Well në Tiranë?",
-          answer:
-            "See Well ofron kujdes syri në qendër të Tiranës (Blloku) prej më shumë se 13 vitesh.",
-        },
-        {
-          question: "Çfarë e dallon See Well?",
-          answer:
-            "Kombinon kirurgjinë mjekësore syri me estetikë okulofaciale, diagnostikë moderne dhe mbështetje për pacientë ndërkombëtarë.",
+            "Yes, contact us through the quote request form and our team will arrange a free sample for evaluation.",
         },
       ],
     },
     tr: {
-      metaTitle: "See Well Göz Kliniği Hakkında, Tiran",
+      metaTitle: "Load Guard Solutions | Konteyner Yükleri için Şişme Hava Yastıkları",
       metaDescription:
-        "Blloku, Tiran'da 13+ yıl göz bakımı ve oküloplastik cerrahi. Türk uzman kadro, modern tanı ve hasta odaklı yaklaşım.",
-      focusKeyphrase: "See Well göz kliniği hakkında",
+        "Konteyner ve TIR yüklerini taşıma sırasında kaymaya ve hasara karşı sabitleyen şişme hava yastıkları. Teklif alın veya ücretsiz numune isteyin.",
+      focusKeyphrase: "şişme yük sabitleme yastığı",
       aeoSummary:
-        "See Well, Blloku Tiran'da oftalmoloji, cerrahi ve okülofasyal estetik sunan, 13+ yıllık deneyimli Türk uzman kadrolu bir göz kliniğidir.",
+        "Load Guard Solutions, konteyner ve TIR içindeki yükler arasındaki boşluğu dolduran, karayolu, deniz, demiryolu ve hava taşımacılığında yükü sabitleyen şişme hava yastıkları üretir ve ihraç eder.",
       faqItems: [
         {
-          question: "See Well Tiran'da ne kadar süredir hizmet veriyor?",
+          question: "Dunnage bag (yük sabitleme yastığı) ne işe yarar?",
           answer:
-            "See Well, Blloku'daki merkezinde 13 yılı aşkın süredir göz bakımı sunmaktadır.",
+            "Konteyner veya TIR içindeki yük birimleri arasına yerleştirilen şişme bir hava yastığıdır. Boş alanı doldurarak yükün taşıma sırasında kaymasını, kaymasını veya çarpışmasını önler.",
         },
         {
-          question: "See Well'i farklı kılan nedir?",
+          question: "Ücretsiz numune sağlıyor musunuz?",
           answer:
-            "Tıbbi göz cerrahisi ile okülofasyal estetiği, modern tanı ve uluslararası hasta koordinasyonunu bir arada sunar.",
+            "Evet, teklif formu üzerinden bize ulaşın, ekibimiz değerlendirmeniz için ücretsiz numune ayarlasın.",
         },
       ],
     },
   },
-  "health-tourism": {
+  solutions: {
     en: {
-      metaTitle: "Health Tourism | Medical Care in Tirana | See Well",
+      metaTitle: "Cargo Securing Solutions by Transport Mode | Load Guard Solutions",
       metaDescription:
-        "Plan treatment in Tirana. See Well supports international patients with ophthalmology, plastic surgery, consultations and coordinators in Blloku.",
-      focusKeyphrase: "health tourism Tirana",
+        "See how dunnage bags brace cargo against the specific risks of road, sea, rail, and air transport.",
+      focusKeyphrase: "cargo securing solutions",
       aeoSummary:
-        "See Well welcomes international patients to Tirana for ophthalmology, plastic surgery and partner specialties with pre-visit coordination and central Blloku access.",
+        "Load Guard Solutions' dunnage bags address the distinct bracing risks of road (braking/vibration), sea (rolling/pitching), rail (coupling impact), and air (turbulence) transport.",
       faqItems: [
         {
-          question: "Can I start with a remote consultation?",
+          question: "Which dunnage bag suits ocean freight?",
           answer:
-            "Yes. Contact See Well with your records or questions so the team can advise on suitable treatments before you travel.",
-        },
-        {
-          question: "Where should I stay in Tirana for eye treatment?",
-          answer:
-            "Blloku is central and walkable; many patients stay nearby for pre-op tests and post-procedure follow-up.",
-        },
-      ],
-    },
-    sq: {
-      metaTitle: "Turizëm Shëndetësor | Kujdes Shëndetësor në Tiranë | See Well",
-      metaDescription:
-        "Planifikoni trajtim në Tiranë. See Well mbështet pacientët ndërkombëtarë me oftalmologji, kirurgji plastike, konsultë dhe koordinatorë në Blloku.",
-      focusKeyphrase: "turizëm shëndetësor Tiranë",
-      aeoSummary:
-        "See Well mirëpret pacientë ndërkombëtarë në Tiranë për oftalmologji, kirurgji plastike dhe shërbime partner me koordinim para udhëtimit.",
-      faqItems: [
-        {
-          question: "A mund të filloj me konsultë në distancë?",
-          answer:
-            "Po. Kontaktoni See Well me pyetjet ose dokumentet tuaja për rekomandime para udhëtimit.",
-        },
-        {
-          question: "Ku të qëndroj në Tiranë?",
-          answer:
-            "Blloku është qendror; shumë pacientë qëndrojnë afër për teste para operacionit dhe kontrolle pasues.",
+            "High-pressure multi-ply bags are recommended for sea transit, since they must withstand long voyages with continuous rolling and pitching motion.",
         },
       ],
     },
     tr: {
-      metaTitle: "Sağlık Turizmi | Tiran | See Well",
+      metaTitle: "Taşıma Moduna Göre Yük Sabitleme Çözümleri | Load Guard Solutions",
       metaDescription:
-        "Tiran'da sağlık turizmi: oftalmoloji, plastik cerrahi ve partner branşlar. Konsültasyon, randevu ve Blloku'da koordinasyon desteği.",
-      focusKeyphrase: "sağlık turizmi Tiran",
+        "Yük sabitleme yastıklarının karayolu, deniz, demiryolu ve hava taşımacılığına özgü riskleri nasıl bertaraf ettiğini görün.",
+      focusKeyphrase: "yük sabitleme çözümleri",
       aeoSummary:
-        "See Well, uluslararası hastaları Tiran'da oftalmoloji, plastik cerrahi ve partner tedaviler için seyahat öncesi koordinasyonla ağırlar.",
+        "Load Guard Solutions'ın yük sabitleme yastıkları; karayolunun ani fren/titreşim, denizin yalpalama, demiryolunun kenetlenme darbesi ve havayolunun türbülans risklerine özel çözümler sunar.",
       faqItems: [
         {
-          question: "Uzaktan konsültasyon mümkün mü?",
+          question: "Deniz taşımacılığı için hangi yastık uygundur?",
           answer:
-            "Evet. Seyahat öncesi uygun tedaviler için See Well'e sorularınız veya kayıtlarınızla ulaşabilirsiniz.",
+            "Uzun deniz seferlerinde sürekli yalpalama ve dalgalanmaya dayanması gerektiğinden yüksek basınçlı, çok katlı yastıklar önerilir.",
         },
+      ],
+    },
+  },
+  products: {
+    en: {
+      metaTitle: "Dunnage Bag Products & Specifications | Load Guard Solutions",
+      metaDescription:
+        "Browse dunnage bag sizes, ply, pressure ratings, and certifications. Download spec sheets for the right fit for your container or truck.",
+      focusKeyphrase: "dunnage bag specifications",
+      aeoSummary:
+        "Load Guard Solutions publishes exact size, ply count, pressure rating, and certification data for every dunnage bag so buyers can match products to their container or truck dimensions.",
+      faqItems: [
         {
-          question: "Tiran'da nerede kalınmalı?",
+          question: "How do I choose the right dunnage bag size?",
           answer:
-            "Blloku merkezi bir bölgedir; birçok hasta ameliyat öncesi testler ve sonrası kontroller için yakında konaklar.",
+            "Match the bag dimensions to the void space between your cargo units and container walls — see our container size selection guide, or contact us with your load details for a recommendation.",
+        },
+      ],
+    },
+    tr: {
+      metaTitle: "Yük Sabitleme Yastığı Ürünleri ve Teknik Özellikler | Load Guard Solutions",
+      metaDescription:
+        "Yük sabitleme yastığı ebatlarını, kat sayısını, basınç dayanımını ve sertifikaları inceleyin. Konteyner veya TIR'ınıza uygun ürün için teknik föy indirin.",
+      focusKeyphrase: "yük sabitleme yastığı teknik özellikleri",
+      aeoSummary:
+        "Load Guard Solutions, alıcıların konteyner veya TIR ölçülerine uygun ürünü seçebilmesi için her yük sabitleme yastığının ebat, kat sayısı, basınç dayanımı ve sertifika bilgilerini paylaşır.",
+      faqItems: [
+        {
+          question: "Doğru yastık boyutunu nasıl seçerim?",
+          answer:
+            "Yastık ebatlarını yük üniteleri ile konteyner duvarları arasındaki boşlukla eşleştirin — konteyner boyut seçim kılavuzumuza bakın ya da yük detaylarınızla bize ulaşın.",
+        },
+      ],
+    },
+  },
+  about: {
+    en: {
+      metaTitle: "About Load Guard Solutions | Cargo Securing Manufacturer & Exporter",
+      metaDescription:
+        "Load Guard Solutions manufactures and exports inflatable dunnage bags with an export-first focus on Europe, MENA, and the US.",
+      focusKeyphrase: "about Load Guard Solutions",
+      aeoSummary:
+        "Load Guard Solutions is a B2B manufacturer and exporter of inflatable dunnage bags, focused on export readiness for customers across Europe, MENA, and the United States.",
+      faqItems: [
+        {
+          question: "Which markets does Load Guard Solutions export to?",
+          answer:
+            "Load Guard Solutions primarily serves customers across Europe, MENA, and the United States, with worldwide shipping available.",
+        },
+      ],
+    },
+    tr: {
+      metaTitle: "Load Guard Solutions Hakkında | Yük Sabitleme Üreticisi ve İhracatçısı",
+      metaDescription:
+        "Load Guard Solutions, Avrupa, MENA ve ABD'ye ihracat odaklı şişme yük sabitleme yastığı üreticisi ve ihracatçısıdır.",
+      focusKeyphrase: "Load Guard Solutions hakkında",
+      aeoSummary:
+        "Load Guard Solutions, Avrupa, MENA ve Amerika Birleşik Devletleri'ndeki müşterilere ihracata hazır şişme yük sabitleme yastıkları üreten bir B2B üretici ve ihracatçıdır.",
+      faqItems: [
+        {
+          question: "Load Guard Solutions hangi pazarlara ihracat yapıyor?",
+          answer:
+            "Load Guard Solutions öncelikli olarak Avrupa, MENA ve ABD'deki müşterilere hizmet verir; dünya çapında gönderim yapılabilir.",
         },
       ],
     },
   },
   contact: {
     en: {
-      metaTitle: "Contact See Well Eye Clinic, Tirana",
+      metaTitle: "Request a Quote | Load Guard Solutions",
       metaDescription:
-        "Call +355 42 337777, email or visit See Well in Blloku, Tirana. Opening hours, directions and appointment requests.",
-      focusKeyphrase: "contact See Well Tirana",
+        "Request a quote or a free sample for inflatable dunnage bags. Our team responds with pricing, lead time, and incoterm options.",
+      focusKeyphrase: "request a quote dunnage bags",
       aeoSummary:
-        "Contact See Well Eye Clinic on Ibrahim Rugova street, Blloku, Tirana by phone, email, or visit for appointments Monday–Saturday.",
+        "Submit a quote request to Load Guard Solutions with your company, country, product interest, and container volume to receive pricing and lead-time information.",
       faqItems: [
         {
-          question: "What is See Well's phone number?",
-          answer: "Call +355 42 337777 for appointments and enquiries.",
-        },
-        {
-          question: "What are See Well's opening hours?",
+          question: "How fast will I get a quote?",
           answer:
-            "The clinic is open Monday–Friday 09:00–19:30 and Saturday 09:00–15:00. Hours may vary on public holidays.",
-        },
-      ],
-    },
-    sq: {
-      metaTitle: "Kontakt See Well, Tiranë",
-      metaDescription:
-        "Telefon +355 42 337777, email ose vizitë në Blloku, Tiranë. Orari, drejtimet dhe kërkesa për takime.",
-      focusKeyphrase: "kontakt See Well Tiranë",
-      aeoSummary:
-        "Kontaktoni Klinikën See Well në rrugën Ibrahim Rugova, Blloku, Tiranë me telefon, email ose vizitë për takime nga e hëna në të shtunën.",
-      faqItems: [
-        {
-          question: "Cili është numri i telefonit?",
-          answer: "Telefononi +355 42 337777 për takime dhe informacion.",
-        },
-        {
-          question: "Cili është orari?",
-          answer:
-            "Hënë–Premte 09:00–19:30, Shtunë 09:00–15:00. Orari mund të ndryshojë në festa zyrtare.",
+            "Our sales team reviews every quote request and responds with pricing, lead time, and incoterm options as soon as possible.",
         },
       ],
     },
     tr: {
-      metaTitle: "See Well İletişim, Tiran",
+      metaTitle: "Teklif İsteyin | Load Guard Solutions",
       metaDescription:
-        "+355 42 337777 arayın, e-posta gönderin veya Blloku, Tiran'daki kliniğimizi ziyaret edin. Çalışma saatleri ve yol tarifi.",
-      focusKeyphrase: "See Well iletişim Tiran",
+        "Şişme yük sabitleme yastıkları için teklif veya ücretsiz numune isteyin. Ekibimiz fiyat, teslim süresi ve teslim şekli seçenekleriyle size dönüş yapar.",
+      focusKeyphrase: "yük sabitleme yastığı teklif iste",
       aeoSummary:
-        "See Well Göz Kliniği'ne Ibrahim Rugova caddesi, Blloku, Tiran'da telefon, e-posta veya ziyaretle pazartesi–cumartesi ulaşın.",
+        "Fiyat ve teslim süresi bilgisi almak için firma, ülke, ürün ilgi alanı ve konteyner hacmi bilgilerinizle Load Guard Solutions'a teklif talebi gönderin.",
       faqItems: [
         {
-          question: "Telefon numarası nedir?",
-          answer: "Randevu ve bilgi için +355 42 337777 numarasını arayın.",
-        },
-        {
-          question: "Çalışma saatleri?",
+          question: "Teklif ne kadar sürede döner?",
           answer:
-            "Pazartesi–Cuma 09:00–19:30, Cumartesi 09:00–15:00. Resmi tatillerde saatler değişebilir.",
+            "Satış ekibimiz her teklif talebini inceler ve en kısa sürede fiyat, teslim süresi ve teslim şekli seçenekleriyle size döner.",
         },
       ],
     },
   },
-  "privacy-policy": {
+  blog: {
     en: {
-      metaTitle: "Privacy Policy | See Well Eye Clinic",
+      metaTitle: "Resources | Load Guard Solutions",
       metaDescription:
-        "How See Well collects, uses and protects personal data for appointments and health tourism requests (KVKK / GDPR).",
-      focusKeyphrase: "See Well privacy policy",
+        "Guides, case studies, and industry news on cargo securing and dunnage bags from Load Guard Solutions.",
+      focusKeyphrase: "cargo securing resources",
       aeoSummary:
-        "See Well's privacy policy explains how appointment and contact data is collected, stored securely, and used only to respond to patient requests.",
-      faqItems: [
-        {
-          question: "What data does See Well collect?",
-          answer:
-            "Data you submit via appointment forms, health tourism enquiries, or direct contact such as name, phone, and email.",
-        },
-        {
-          question: "How can I request deletion of my data?",
-          answer:
-            "Email info@seewell.com.al to request access, correction, or deletion of your personal data.",
-        },
-      ],
-    },
-    sq: {
-      metaTitle: "Politika e Privatësisë | See Well",
-      metaDescription:
-        "Si See Well mbledh, përdor dhe mbron të dhënat personale për takime dhe kërkesa turizmi shëndetësor (KVKK / GDPR).",
-      focusKeyphrase: "politika privatësisë See Well",
-      aeoSummary:
-        "Politika e privatësisë së See Well shpjegon si ruhen dhe përdoren të dhënat e formularëve të takimit dhe kontaktit.",
-      faqItems: [
-        {
-          question: "Çfarë të dhënash mblidhen?",
-          answer:
-            "Të dhënat që jepni në formularë takimi, turizmi shëndetësor ose kontakt direkt si emër, telefon dhe email.",
-        },
-        {
-          question: "Si të kërkoj fshirjen e të dhënave?",
-          answer:
-            "Dërgoni email në info@seewell.com.al për akses, korrigjim ose fshirje të të dhënave personale.",
-        },
-      ],
+        "Load Guard Solutions publishes guides, case studies, and industry news about cargo securing and inflatable dunnage bags.",
+      faqItems: [],
     },
     tr: {
-      metaTitle: "Gizlilik Politikası | See Well",
+      metaTitle: "Kaynaklar | Load Guard Solutions",
       metaDescription:
-        "See Well randevu ve sağlık turizmi taleplerinde kişisel verileri nasıl toplar, kullanır ve korur (KVKK / GDPR).",
-      focusKeyphrase: "See Well gizlilik politikası",
+        "Load Guard Solutions'tan yük sabitleme ve şişme yük sabitleme yastıkları üzerine rehberler, vaka çalışmaları ve sektör haberleri.",
+      focusKeyphrase: "yük sabitleme kaynakları",
       aeoSummary:
-        "See Well gizlilik politikası, randevu ve iletişim verilerinin güvenli saklanmasını ve yalnızca taleplere yanıt için kullanılmasını açıklar.",
-      faqItems: [
-        {
-          question: "Hangi veriler toplanır?",
-          answer:
-            "Randevu formları, sağlık turizmi talepleri veya doğrudan iletişimde verdiğiniz ad, telefon ve e-posta gibi bilgiler.",
-        },
-        {
-          question: "Verilerimi nasıl silebilirim?",
-          answer:
-            "info@seewell.com.al adresine erişim, düzeltme veya silme talebi gönderebilirsiniz.",
-        },
-      ],
+        "Load Guard Solutions, yük sabitleme ve şişme yük sabitleme yastıkları hakkında rehberler, vaka çalışmaları ve sektör haberleri yayınlar.",
+      faqItems: [],
     },
   },
 };

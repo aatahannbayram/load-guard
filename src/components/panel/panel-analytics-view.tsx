@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -13,7 +12,6 @@ import {
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
-import { PanelTopBar } from "@/components/panel/panel-top-bar";
 import { AnalyticsTrafficChart } from "@/components/panel/analytics-traffic-chart";
 import { AnalyticsIntegrationHub } from "@/components/panel/analytics-integration-hub";
 import { Sparkline } from "@/components/panel/sparkline";
@@ -28,13 +26,8 @@ type PanelAnalyticsViewProps = {
   canEditIntegrations: boolean;
 };
 
-function TopBarFallback() {
-  return <div className="h-11 animate-pulse rounded-xl bg-panel-100" />;
-}
-
 export function PanelAnalyticsView({
   data,
-  period,
   canEditIntegrations,
 }: PanelAnalyticsViewProps) {
   const { fadeIn } = usePanelMotion();
@@ -48,10 +41,6 @@ export function PanelAnalyticsView({
   return (
     <div className="space-y-6 lg:space-y-8">
       <AnalyticsHero data={data} />
-
-      <Suspense fallback={<TopBarFallback />}>
-        <PanelTopBar period={period} search="" compact />
-      </Suspense>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {primaryKpis.map((kpi, index) => (
@@ -148,9 +137,9 @@ export function PanelAnalyticsView({
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            <ConversionStat label="Toplam form" value={data.conversions.formSubmissions} />
-            <ConversionStat label="Randevu" value={data.conversions.appointments} />
-            <ConversionStat label="Sağlık turizmi" value={data.conversions.healthTourism} />
+            <ConversionStat label="Web'den talep" value={data.conversions.formSubmissions} />
+            <ConversionStat label="Bu dönem" value={data.conversions.appointments} />
+            <ConversionStat label="Firma sayısı" value={data.conversions.healthTourism} />
           </div>
 
           <div className="mt-4 rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-4">
@@ -234,7 +223,7 @@ function AnalyticsHero({ data }: { data: AnalyticsDashboardData }) {
   return (
     <motion.section
       {...fadeIn}
-      className="relative overflow-hidden rounded-2xl border border-panel-border bg-gradient-to-br from-slate-950 via-panel-900 to-indigo-950 p-6 text-white shadow-panel-lg sm:p-8"
+      className="relative overflow-hidden rounded-2xl border border-panel-border bg-gradient-to-br from-black via-panel-900 to-panel-800 p-6 text-white shadow-panel-lg sm:p-8"
     >
       {data.dataSource !== "live" ? (
         <div className="relative mb-4 rounded-xl border border-amber-300/30 bg-amber-400/15 px-4 py-3 text-sm text-amber-50">
@@ -245,13 +234,13 @@ function AnalyticsHero({ data }: { data: AnalyticsDashboardData }) {
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 15% 20%, rgba(56,189,248,0.35), transparent 42%), radial-gradient(circle at 85% 0%, rgba(99,102,241,0.35), transparent 36%)",
+            "radial-gradient(circle at 15% 20%, rgba(254,187,1,0.30), transparent 42%), radial-gradient(circle at 85% 0%, rgba(254,187,1,0.12), transparent 36%)",
         }}
       />
       {!reduced ? (
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full bg-sky-400/20 blur-3xl"
+          className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full bg-accent-500/20 blur-3xl"
           animate={{ scale: [1, 1.12, 1], opacity: [0.25, 0.45, 0.25] }}
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
         />

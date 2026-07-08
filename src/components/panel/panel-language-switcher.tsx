@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 
 const labels: Record<Locale, string> = {
   en: "EN",
-  sq: "SQ",
   tr: "TR",
 };
 

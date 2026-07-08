@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Phone } from "lucide-react";
 import { mainNavItems } from "@/config/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
@@ -14,15 +13,18 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-cream-300/80 bg-cream-50/95 backdrop-blur-xl">
       <div className="relative mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="relative z-10 flex shrink-0 items-center">
+        <Link href="/" className="relative z-10 flex shrink-0 items-center gap-2.5">
           <Image
-            src="/assets/logo.png"
-            alt="See Well Eye Clinic"
-            width={168}
-            height={48}
-            className="h-10 w-auto sm:h-11"
+            src="/assets/brand/logo-mark.png"
+            alt="Load Guard Solutions"
+            width={54}
+            height={36}
+            className="h-9 w-auto"
             priority
           />
+          <span className="hidden font-display text-sm font-semibold uppercase tracking-[0.08em] text-primary-900 sm:inline">
+            Load Guard
+          </span>
         </Link>
 
         <nav
@@ -42,18 +44,8 @@ export async function SiteHeader() {
 
         <div className="relative z-10 flex items-center gap-2 sm:gap-2.5">
           <LanguageSwitcher className="hidden sm:flex" />
-          <a
-            href="tel:+35542337777"
-            aria-label="+355 42 337777"
-            className="hidden items-center justify-center rounded-lg p-2 text-ink-600 transition-colors hover:bg-cream-200 hover:text-ink-950 lg:inline-flex"
-          >
-            <Phone className="size-4" />
-          </a>
-          <span className="hidden text-sm font-medium tabular-nums text-ink-700 2xl:inline">
-            +355 42 337777
-          </span>
           <PillButtonLink href="/contact" size="sm" magnetic={false} className="hidden sm:inline-flex">
-            {tCommon("bookShort")}
+            {tCommon("requestQuote")}
           </PillButtonLink>
           <MobileNav />
         </div>

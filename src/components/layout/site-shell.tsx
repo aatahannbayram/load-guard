@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { getSettings } from "@/lib/payload";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { ClinicChatbot } from "@/components/chat/clinic-chatbot";
 import { PageTransition } from "@/components/motion/page-transition";
 import type { ReactNode } from "react";
 
@@ -30,7 +29,6 @@ export async function SiteShell({
         <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter settings={settings} />
-      <ClinicChatbot />
     </>
   );
 }

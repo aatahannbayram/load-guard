@@ -49,7 +49,7 @@ export function PillButtonLink({
 
   const variantClasses = {
     primary:
-      "bg-accent-600 text-white shadow-glow-brand hover:bg-accent-700 focus-visible:ring-offset-cream-100",
+      "bg-accent-500 text-ink-950 shadow-glow-brand hover:bg-accent-400 focus-visible:ring-offset-cream-100",
     light:
       "bg-cream-50 text-ink-950 shadow-soft hover:shadow-card border border-cream-300/80",
     dark: "bg-primary-900 text-cream-50 hover:bg-primary-950",
@@ -58,9 +58,9 @@ export function PillButtonLink({
   };
 
   const iconClasses = {
-    primary: "bg-white/20 text-white",
-    light: "bg-accent-600 text-white",
-    dark: "bg-accent-500 text-white",
+    primary: "bg-ink-950/15 text-ink-950",
+    light: "bg-primary-950 text-accent-500",
+    dark: "bg-accent-500 text-ink-950",
     outline: "bg-white/15 text-white",
   };
 

@@ -12,9 +12,8 @@ export function AdminDashboardBanner() {
   const copy = pickAdminCopy(i18n.language);
 
   const quickLinks = [
-    { href: "/admin/collections/doctors", label: copy.quickDoctors },
+    { href: "/admin/collections/products", label: copy.quickServices },
     { href: "/admin/collections/blog-posts", label: copy.quickBlog },
-    { href: "/admin/collections/services", label: copy.quickServices },
     { href: "/admin/collections/media", label: copy.quickMedia },
     { href: "/panel", label: copy.quickPanel },
   ] as const;

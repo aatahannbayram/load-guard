@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import { Inter } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -12,13 +12,19 @@ const inter = Inter({
   display: "swap",
 });
 
+const oswald = Oswald({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-oswald",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "See Well | Eye Clinic & Oculoplastic Surgery in Tirana",
-    template: "%s | See Well",
+    default: "Load Guard Solutions | Inflatable Dunnage Bags",
+    template: "%s | Load Guard Solutions",
   },
   description:
-    "Advanced eye care, eye surgery and oculoplastic aesthetics in Tirana, Albania. 13+ years of experience with a Turkish specialist team.",
+    "Inflatable dunnage bags that brace container and truck cargo against shifting and damage in transit. Exporting to Europe, MENA, and the US.",
   robots: {
     index: true,
     follow: true,
@@ -45,7 +51,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={inter.variable} data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      className={`${inter.variable} ${oswald.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body className="site-app antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}

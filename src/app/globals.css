@@ -1,51 +1,51 @@
 @import "tailwindcss";
 
 /* ============================================================
-   SEE WELL — Design Tokens
-   Logo palette: charcoal + coral · MedTrust-inspired clean UI
+   LOAD GUARD SOLUTIONS — Design Tokens
+   Brand palette: black + gold · from the official logo lockup
    ============================================================ */
 
 @theme {
-  /* --- Brand: charcoal (logo text) --- */
-  --color-primary-50: #f7f7f7;
-  --color-primary-100: #ececec;
-  --color-primary-200: #d9d9d9;
-  --color-primary-300: #b8b8b8;
-  --color-primary-400: #8a8a8a;
+  /* --- Brand: black (shield ink, "GUARD SOLUTIONS" wordmark) --- */
+  --color-primary-50: #f5f5f5;
+  --color-primary-100: #e6e6e6;
+  --color-primary-200: #cccccc;
+  --color-primary-300: #adadad;
+  --color-primary-400: #8c8c8c;
   --color-primary-500: #6b6b6b;
-  --color-primary-600: #4a4a4a;
-  --color-primary-700: #3d3d3d;
-  --color-primary-800: #333333;
-  --color-primary-900: #2a2a2a;
-  --color-primary-950: #1a1a1a;
+  --color-primary-600: #4c4c4c;
+  --color-primary-700: #333333;
+  --color-primary-800: #1a1a1a;
+  --color-primary-900: #121212;
+  --color-primary-950: #080808;
 
-  /* --- Accent: coral heart (logo mark) --- */
-  --color-accent-50: #fef2f2;
-  --color-accent-100: #fee2e2;
-  --color-accent-200: #fecaca;
-  --color-accent-300: #fca5a5;
-  --color-accent-400: #f87171;
-  --color-accent-500: #ef4444;
-  --color-accent-600: #e8554e;
-  --color-accent-700: #dc2626;
-  --color-accent-800: #b91c1c;
-  --color-accent-900: #991b1b;
+  /* --- Accent: brand gold (shield outline, "LOAD" wordmark) --- */
+  --color-accent-50: #fffaeb;
+  --color-accent-100: #fff1cc;
+  --color-accent-200: #ffe499;
+  --color-accent-300: #fed35c;
+  --color-accent-400: #fec62a;
+  --color-accent-500: #febb01;
+  --color-accent-600: #d59d01;
+  --color-accent-700: #b28301;
+  --color-accent-800: #8e6901;
+  --color-accent-900: #705200;
 
-  /* --- Surface: warm clinic neutrals --- */
+  /* --- Surface: neutral industrial grays --- */
   --color-cream-50: #ffffff;
   --color-cream-100: #fafafa;
-  --color-cream-200: #f5f5f4;
-  --color-cream-300: #e7e5e4;
-  --color-cream-400: #a8a29e;
-  --color-cream-500: #78716c;
+  --color-cream-200: #f1f1f1;
+  --color-cream-300: #dddddd;
+  --color-cream-400: #9a9a9a;
+  --color-cream-500: #6b6b6b;
 
-  /* --- Text: warm ink --- */
-  --color-ink-950: #1a1a1a;
-  --color-ink-900: #2a2a2a;
-  --color-ink-700: #444444;
+  /* --- Text: neutral ink --- */
+  --color-ink-950: #121212;
+  --color-ink-900: #1f1f1f;
+  --color-ink-700: #3d3d3d;
   --color-ink-500: #6b6b6b;
-  --color-ink-400: #9ca3af;
-  --color-ink-300: #d1d5db;
+  --color-ink-400: #9c9c9c;
+  --color-ink-300: #d1d1d1;
 
   /* --- Radius --- */
   --radius-sm: 8px;
@@ -63,7 +63,7 @@
   --shadow-lift:
     0 2px 4px rgb(15 23 42 / 0.06), 0 12px 28px rgb(15 23 42 / 0.1),
     0 24px 56px rgb(15 23 42 / 0.08);
-  --shadow-glow-brand: 0 4px 24px rgb(232 85 78 / 0.28);
+  --shadow-glow-brand: 0 4px 24px rgb(254 187 1 / 0.35);
 
   /* --- Fluid type scale (modular 1.25) --- */
   --text-display: clamp(2.85rem, 1.75rem + 4.5vw, 5.25rem);
@@ -83,23 +83,23 @@
   /* --- Easing --- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* --- Panel: cool blue (operations dashboard only) --- */
-  --color-panel-bg: #eef2f9;
+  /* --- Panel: Load Guard black + gold (operations dashboard) --- */
+  --color-panel-bg: #f4f4f2;
   --color-panel-surface: #ffffff;
-  --color-panel-50: #eff6ff;
-  --color-panel-100: #dbeafe;
-  --color-panel-200: #bfdbfe;
-  --color-panel-300: #93c5fd;
-  --color-panel-400: #60a5fa;
-  --color-panel-500: #3b82f6;
-  --color-panel-600: #2563eb;
-  --color-panel-700: #1d4ed8;
-  --color-panel-800: #1e40af;
-  --color-panel-900: #1e3a8a;
-  --color-panel-muted: #64748b;
-  --color-panel-border: #e2e8f0;
-  --color-panel-ink: #0f172a;
-  --color-panel-ink-muted: #64748b;
+  --color-panel-50: #f5f5f5;
+  --color-panel-100: #e6e6e6;
+  --color-panel-200: #cccccc;
+  --color-panel-300: #adadad;
+  --color-panel-400: #8c8c8c;
+  --color-panel-500: #4c4c4c;
+  --color-panel-600: #1a1a1a;
+  --color-panel-700: #121212;
+  --color-panel-800: #0d0d0d;
+  --color-panel-900: #080808;
+  --color-panel-muted: #6b6b6b;
+  --color-panel-border: #e2e2e0;
+  --color-panel-ink: #121212;
+  --color-panel-ink-muted: #6b6b6b;
   --shadow-panel:
     0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.06);
   --shadow-panel-lg:
@@ -107,8 +107,8 @@
 }
 
 @theme inline {
-  /* Inter — single family for headings and body */
-  --font-display: var(--font-inter);
+  /* Oswald for condensed industrial headings, Inter for body */
+  --font-display: var(--font-oswald);
   --font-sans: var(--font-inter);
 
   /* shadcn/ui semantic tokens mapped onto the brand palette */
@@ -140,14 +140,14 @@
   --card-foreground: var(--color-ink-950);
   --popover: var(--color-cream-50);
   --popover-foreground: var(--color-ink-950);
-  --primary: var(--color-accent-600);
-  --primary-foreground: #ffffff;
+  --primary: var(--color-accent-500);
+  --primary-foreground: var(--color-ink-950);
   --secondary: var(--color-cream-200);
   --secondary-foreground: var(--color-ink-900);
   --muted: var(--color-cream-200);
   --muted-foreground: var(--color-ink-500);
-  --accent: var(--color-accent-600);
-  --accent-foreground: #ffffff;
+  --accent: var(--color-accent-500);
+  --accent-foreground: var(--color-ink-950);
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: var(--color-cream-300);
@@ -271,8 +271,8 @@
   color: var(--color-ink-950);
   background: var(--color-cream-100);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(254 242 242 / 0.45), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(245 245 244 / 0.6), transparent);
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(254 187 1 / 0.06), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(241 241 241 / 0.8), transparent);
 }
 @utility panel-card {
   border-radius: 1.25rem;

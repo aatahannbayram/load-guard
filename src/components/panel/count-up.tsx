@@ -14,7 +14,7 @@ function AnimatedCount({ value }: { value: number }) {
       duration: 0.85,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => {
-        node.textContent = String(Math.round(v));
+        node.textContent = Math.round(v).toLocaleString("en-US");
       },
     });
 
@@ -28,7 +28,7 @@ export function CountUp({ value }: { value: number }) {
   const reduced = useReducedMotion();
 
   if (reduced) {
-    return <>{value}</>;
+    return <>{value.toLocaleString("en-US")}</>;
   }
 
   return <AnimatedCount value={value} />;

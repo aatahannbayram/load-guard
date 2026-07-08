@@ -1,10 +1,9 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "sq", "tr"],
+  locales: ["en", "tr"],
   defaultLocale: "en",
-  // en -> /, sq -> /sq/..., tr -> /tr/...
-  // Keeps parity with the existing English WP URLs for clean 301 redirects.
+  // en -> /, tr -> /tr/...
   localePrefix: "as-needed",
 });
 

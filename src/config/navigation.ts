@@ -4,20 +4,20 @@ import { Link } from "@/i18n/navigation";
 type AppHref = ComponentProps<typeof Link>["href"];
 
 export const mainNavItems = [
+  { href: "/solutions" as const, key: "solutions" as const },
+  { href: "/products" as const, key: "products" as const },
   { href: "/about" as const, key: "about" as const },
-  { href: "/services" as const, key: "services" as const },
-  { href: "/doctors" as const, key: "doctors" as const },
-  { href: "/health-tourism" as const, key: "healthTourism" as const },
-  { href: "/blog" as const, key: "blog" as const },
+  { href: "/blog" as const, key: "resources" as const },
   { href: "/contact" as const, key: "contact" as const },
 ] as const;
 
 /** Reserved top-level segments handled by dedicated routes, not CMS pages. */
 export const reservedSlugs = new Set([
-  "services",
-  "doctors",
+  "solutions",
+  "products",
+  "about",
+  "contact",
   "blog",
-  "departments",
   "admin",
   "api",
 ]);

@@ -1,56 +1,68 @@
+import { Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { Setting } from "@/payload-types";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionIntro } from "@/components/home/section-intro";
-import { ClinicLocationPanel } from "@/components/visual/clinic-location-panel";
-import { CLINIC_BANNERS } from "@/lib/visual-assets";
+import { PillButtonLink } from "@/components/ui/pill-button-link";
 
 type LocationSectionProps = {
   settings: Setting | null;
 };
 
-const EXTERIOR_IMAGE = CLINIC_BANNERS.reception;
-
 export async function LocationSection({ settings }: LocationSectionProps) {
   const t = await getTranslations("home.location");
-  const tFooter = await getTranslations("footer");
-  const tContact = await getTranslations("pages.contactVisual");
 
-  const address = settings?.contact?.address ?? tFooter("address");
-  const phone = settings?.contact?.phone ?? tFooter("phone");
-  const mobile = settings?.contact?.mobile ?? tFooter("mobile");
-  const email = settings?.contact?.email ?? tFooter("email");
-  const weekdays = settings?.workingHours?.weekdays ?? tFooter("hoursWeekdays");
-  const saturday = settings?.workingHours?.saturday ?? tFooter("hoursSaturday");
-  const mapsUrl =
-    settings?.contact?.googleMapsUrl ??
-    "https://maps.google.com/?q=See+Well+Eye+Clinic+Tirana";
+  const contactRows = [
+    settings?.contact?.address
+      ? { icon: MapPin, value: settings.contact.address, href: undefined }
+      : null,
+    settings?.contact?.phone
+      ? {
+          icon: Phone,
+          value: settings.contact.phone,
+          href: `tel:${settings.contact.phone.replace(/\s/g, "")}`,
+        }
+      : null,
+    settings?.contact?.email
+      ? { icon: Mail, value: settings.contact.email, href: `mailto:${settings.contact.email}` }
+      : null,
+  ].filter((row): row is { icon: typeof MapPin; value: string; href?: string } => row !== null);
 
   return (
-    <section id="location" className="scroll-mt-24 border-t border-cream-300/80 py-14 lg:py-20">
+    <section id="contact" className="scroll-mt-24 border-t border-cream-300/80 py-14 lg:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <SectionIntro eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
-        </Reveal>
+        <div className="flex flex-col gap-8 rounded-[1.5rem] bg-primary-900 px-7 py-10 shadow-lift lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-14">
+          <Reveal className="max-w-lg">
+            <p className="inline-flex rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+              {t("eyebrow")}
+            </p>
+            <h2 className="mt-4 font-display text-h1 font-semibold tracking-tight text-white">
+              {t("title")}
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75">{t("subtitle")}</p>
+          </Reveal>
 
-        <ClinicLocationPanel
-          address={address}
-          phone={phone}
-          mobile={mobile}
-          email={email}
-          weekdays={weekdays}
-          saturday={saturday}
-          mapsUrl={mapsUrl}
-          exteriorImageSrc={EXTERIOR_IMAGE}
-          labels={{
-            iframeTitle: tContact("map.iframeTitle"),
-            openMaps: tContact("map.openMaps"),
-            hoursTitle: tContact("hours.title"),
-            contactTitle: tContact("contact.title"),
-            exteriorAlt: tContact("photos.exteriorAlt"),
-            directions: t("directions"),
-          }}
-        />
+          <Reveal delay={0.05} className="flex flex-col items-start gap-5 lg:items-end">
+            {contactRows.length > 0 ? (
+              <ul className="flex flex-col gap-2.5">
+                {contactRows.map((row) => (
+                  <li key={row.value} className="flex items-center gap-2.5 text-sm text-white/85">
+                    <row.icon className="size-4 shrink-0 text-accent-400" aria-hidden />
+                    {row.href ? (
+                      <a href={row.href} className="hover:text-white">
+                        {row.value}
+                      </a>
+                    ) : (
+                      <span>{row.value}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <PillButtonLink href="/contact" variant="light" magnetic={false}>
+              {t("cta")}
+            </PillButtonLink>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

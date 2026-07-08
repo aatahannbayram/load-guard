@@ -167,7 +167,7 @@ function IntegrationsForm({ initialValues }: { initialValues: AnalyticsIntegrati
         <Field
           name="searchConsoleProperty"
           label="Search Console property URL"
-          placeholder="https://seewell.com.al/"
+          placeholder="https://loadguardsolutions.com/"
           defaultValue={initialValues.searchConsoleProperty}
           className="sm:col-span-2"
         />
@@ -176,7 +176,7 @@ function IntegrationsForm({ initialValues }: { initialValues: AnalyticsIntegrati
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-panel-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-panel-700 disabled:opacity-60"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-ink-950 hover:bg-accent-400 disabled:opacity-60"
           >
             {pending ? <Loader2 className="size-4 animate-spin" /> : null}
             Kaydet

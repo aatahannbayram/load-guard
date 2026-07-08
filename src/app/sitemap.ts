@@ -9,13 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayloadClient();
   const now = new Date();
 
-  const staticPaths = [
-    "",
-    "/services",
-    "/doctors",
-    "/departments",
-    "/blog",
-  ];
+  const staticPaths = ["", "/solutions", "/products", "/about", "/contact", "/blog"];
 
   const entries: MetadataRoute.Sitemap = [];
 
@@ -31,15 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   try {
-    const [services, doctors, departments, pages, posts] = await Promise.all([
-      payload.find({
-        collection: "services",
-        where: { _status: { equals: "published" } },
-        limit: 200,
-        depth: 0,
-      }),
-      payload.find({ collection: "doctors", limit: 50, depth: 0 }),
-      payload.find({ collection: "departments", limit: 50, depth: 0 }),
+    const [pages, posts] = await Promise.all([
       payload.find({
         collection: "pages",
         where: { _status: { equals: "published" } },
@@ -71,9 +57,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     };
 
-    slugEntries(services.docs, "/services", 0.85);
-    slugEntries(doctors.docs, "/doctors", 0.75);
-    slugEntries(departments.docs, "/departments", 0.75);
     slugEntries(pages.docs, "", 0.7);
     slugEntries(posts.docs, "/blog", 0.65);
   } catch {

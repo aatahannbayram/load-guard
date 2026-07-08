@@ -4,14 +4,9 @@ import { createLocalReq, executeAuthStrategies, getPayload } from "payload";
 import config from "@/payload.config";
 import type { Role } from "@/access/roles";
 import type { User } from "@/payload-types";
-import {
-  getPanelHomePath,
-  hasPanelPermission,
-  type PanelPermissionKey,
-} from "@/lib/panel/permissions";
+import { getPanelHomePath, hasPanelPermission, type PanelPermissionKey } from "@/lib/panel/permissions";
 
-const PANEL_ROLES: Role[] = ["admin", "reception", "editor", "doctor"];
-const PANEL_AI_ROLES: Role[] = ["admin", "editor"];
+const PANEL_ROLES: Role[] = ["admin", "sales"];
 
 async function getAuthenticatedUser(): Promise<User | null> {
   const payload = await getPayload({ config });
@@ -31,19 +26,12 @@ export async function getPanelUser(): Promise<User | null> {
 }
 
 export async function getPanelAiUser(): Promise<User | null> {
-  const user = await getAuthenticatedUser();
-  if (!user) return null;
-  if (!PANEL_AI_ROLES.includes(user.role)) return null;
-  return user;
+  return getPanelUser();
 }
 
 export async function requirePanelAiUser(): Promise<User> {
   const user = await getPanelAiUser();
   if (user) return user;
-
-  const authed = await getAuthenticatedUser();
-  if (authed) redirect("/panel");
-
   redirect("/panel/login");
 }
 
@@ -56,7 +44,7 @@ export async function requirePanelUser(): Promise<User> {
 export async function requirePanelPermission(permission: PanelPermissionKey): Promise<User> {
   const user = await requirePanelUser();
   if (!hasPanelPermission(user, permission)) {
-    redirect(getPanelHomePath(user));
+    redirect(getPanelHomePath());
   }
   return user;
 }

@@ -1,57 +1,51 @@
 import type { Locale } from "@/i18n/routing";
-import {
-  getDoctors,
-  getPublishedServices,
-  getSettings,
-} from "@/lib/payload";
+import { getPublishedProducts, getSettings } from "@/lib/payload";
 
-export async function buildClinicContext(locale: Locale): Promise<string> {
-  const [settings, services, doctors] = await Promise.all([
+export async function buildExportContext(locale: Locale): Promise<string> {
+  const [settings, products] = await Promise.all([
     getSettings(locale),
-    getPublishedServices(locale),
-    getDoctors(locale),
+    getPublishedProducts(locale),
   ]);
 
   const lines: string[] = [
-    "See Well Eye Clinic, Eye Clinic & Oculoplastic Surgery, Blloku, Tirana, Albania.",
-    "Address: Rruga Ibrahim Rugova, Bllok (next to Cioccolatitaliani), 1019 Tirana.",
-    "Phone: +355 42 337777 · Mobile: +355 67 600 8778 · Email: info@seewell.com.al",
-    "Hours: Mon–Fri 09:00–19:30, Sat 09:00–15:00.",
-    "Team: Turkish & Albanian ophthalmology specialists, 13+ years experience.",
-    "Lead surgeon: Dr. Rubin Topi (Ophthalmologist).",
+    "Load Guard Solutions — inflatable dunnage bag manufacturer & exporter (B2B).",
+    "Products: PP woven / kraft paper inflatable dunnage bags for container, truck, rail and vessel void-fill and cargo securing.",
   ];
 
-  if (settings?.contact?.address) {
-    lines.push(`Address (CMS): ${settings.contact.address}`);
+  if (settings?.contact?.email) lines.push(`Email: ${settings.contact.email}`);
+  if (settings?.contact?.phone) lines.push(`Phone: ${settings.contact.phone}`);
+  if (settings?.contact?.whatsapp) lines.push(`WhatsApp: ${settings.contact.whatsapp}`);
+  if (settings?.contact?.address) lines.push(`Address: ${settings.contact.address}`);
+
+  if (settings?.exportInfo?.productionCapacity) {
+    lines.push(`Production capacity: ${settings.exportInfo.productionCapacity}`);
   }
-  if (settings?.workingHours?.weekdays) {
-    lines.push(`Weekday hours: ${settings.workingHours.weekdays}`);
+  if (settings?.exportInfo?.moq) {
+    lines.push(`MOQ: ${settings.exportInfo.moq}`);
   }
-  if (settings?.workingHours?.saturday) {
-    lines.push(`Saturday hours: ${settings.workingHours.saturday}`);
+  if (settings?.exportInfo?.leadTime) {
+    lines.push(`Lead time: ${settings.exportInfo.leadTime}`);
+  }
+  if (settings?.exportInfo?.incoterms?.length) {
+    lines.push(`Incoterms offered: ${settings.exportInfo.incoterms.join(", ")}`);
+  }
+  if (settings?.exportInfo?.certifications?.length) {
+    lines.push(
+      `Certifications: ${settings.exportInfo.certifications.map((c) => c.name).join(", ")}`,
+    );
   }
 
-  if (services.docs.length) {
-    lines.push("\nServices:");
-    for (const service of services.docs.slice(0, 24)) {
+  if (products.docs.length) {
+    lines.push("\nProducts:");
+    for (const product of products.docs.slice(0, 24)) {
+      const modes = Array.isArray(product.mode) ? product.mode.join("/") : product.mode;
       lines.push(
-        `- [${service.category}] ${service.title}${service.excerpt ? `: ${service.excerpt}` : ""}`,
+        `- ${product.name}${product.size ? ` (${product.size})` : ""}${modes ? ` — mode: ${modes}` : ""}`,
       );
     }
   }
 
-  if (doctors.docs.length) {
-    lines.push("\nDoctors & team:");
-    for (const doctor of doctors.docs) {
-      lines.push(
-        `- ${doctor.name}, ${doctor.title}${doctor.specialty ? ` (${doctor.specialty})` : ""}`,
-      );
-    }
-  }
-
-  lines.push(
-    "\nPages: /services, /doctors, /health-tourism, /contact, /blog, /about",
-  );
+  lines.push("\nPages: /products, /solutions, /about, /contact, /blog");
 
   return lines.join("\n");
 }

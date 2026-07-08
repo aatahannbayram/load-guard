@@ -6,7 +6,7 @@ import { PanelLoginForm } from "@/components/panel/panel-login-form";
 import { PanelLanguageSwitcher } from "@/components/panel/panel-language-switcher";
 import { cn } from "@/lib/utils";
 
-const LOGIN_BG = "/assets/clinic-exam-huvitz.jpg";
+const LOGIN_BG = "/assets/photos/deployment-road.jpg";
 
 const featureIcons = [CalendarDays, Activity, BrainCircuit] as const;
 const featureKeys = ["appointments", "operations", "assistant"] as const;
@@ -21,10 +21,10 @@ function LoginLogo({ className, compact }: { className?: string; compact?: boole
       )}
     >
       <Image
-        src="/assets/logo.png"
-        alt="See Well Eye Clinic"
-        width={compact ? 128 : 148}
-        height={compact ? 36 : 42}
+        src="/assets/brand/logo-mark.png"
+        alt="Load Guard Solutions"
+        width={compact ? 40 : 46}
+        height={compact ? 27 : 31}
         className={cn("w-auto object-contain", compact ? "h-8" : "h-9 sm:h-10")}
         priority
       />
@@ -55,7 +55,7 @@ export async function PanelLoginLayout() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgb(232_85_78_/_0.18),transparent_42%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgb(254_187_1_/_0.18),transparent_42%)]"
         />
 
         <div className="relative z-10 flex flex-1 flex-col justify-between p-10 xl:p-12">

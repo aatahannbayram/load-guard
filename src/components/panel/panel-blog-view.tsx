@@ -21,7 +21,7 @@ export function PanelBlogView({ posts }: { posts: BlogPanelRow[] }) {
         </div>
         <Link
           href="/admin/collections/blog-posts/create"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-panel-600 px-4 py-2 text-sm font-semibold text-white hover:bg-panel-700"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-accent-500 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-accent-400"
         >
           Yeni yazı
         </Link>

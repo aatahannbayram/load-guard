@@ -1,206 +1,149 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { AlertCircle, Flame, Plus, Users } from "lucide-react";
-import { updateLeadStage } from "@/actions/panel-requests";
-import { RequestDetailDrawer } from "@/components/panel/request-detail-drawer";
-import { PanelContactActions } from "@/components/panel/panel-contact-actions";
-import { ManualLeadDrawer } from "@/components/panel/manual-lead-drawer";
-import type { LeadCard, LeadsPipeline } from "@/lib/panel/lead-pipeline";
-import { leadStageLabels, leadStageOrder, type LeadStage } from "@/lib/panel/finance";
-import { formatMoney } from "@/lib/panel/finance";
-import type { PanelFormOption } from "@/lib/panel/nav-counts";
-import type { RecentRequest } from "@/lib/panel/dashboard";
-import { usePanelMotion } from "@/components/panel/panel-motion";
-import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { PanelDrawer } from "@/components/panel/panel-drawer";
+import { updateDealStage } from "@/actions/crm";
+import type { DealRow } from "@/lib/panel/leads";
+import type { DealStage } from "@/lib/panel/crm-data";
 
-export function PanelLeadsView({
-  pipeline,
-  doctors,
-  services,
-}: {
-  pipeline: LeadsPipeline;
-  doctors: PanelFormOption[];
-  services: PanelFormOption[];
-}) {
-  const { fadeIn } = usePanelMotion();
-  const [selected, setSelected] = useState<RecentRequest | null>(null);
-  const [manualOpen, setManualOpen] = useState(false);
-  const [pending, startTransition] = useTransition();
+const ALL_STAGES: DealStage[] = [
+  "inquiry",
+  "qualified",
+  "sample_quote",
+  "negotiation",
+  "won",
+  "lost",
+];
 
-  const onMoveStage = (lead: LeadCard, stage: LeadStage) => {
-    const collection =
-      lead.type === "health-tourism" ? "health-tourism-requests" : "appointments";
+export function PanelLeadsView({ deals }: { deals: DealRow[] }) {
+  const t = useTranslations("panel.leads");
+  const tStage = useTranslations("panel.dashboard.stage");
+  const [active, setActive] = useState<DealRow | null>(null);
+  const [stage, setStage] = useState<DealStage>("inquiry");
+  const [isPending, startTransition] = useTransition();
+  const [rows, setRows] = useState(deals);
+
+  const openDeal = (deal: DealRow) => {
+    setActive(deal);
+    setStage(deal.stage);
+  };
+
+  const save = () => {
+    if (!active) return;
     startTransition(async () => {
-      await updateLeadStage({ collection, id: lead.collectionId, leadStage: stage });
+      const result = await updateDealStage(active.id, stage);
+      if (result.ok) {
+        setRows((prev) => prev.filter((d) => d.id !== active.id || stage === "inquiry"));
+        setActive(null);
+      }
     });
   };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-panel-ink sm:text-3xl">
-            Lead yönetimi
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-panel-muted">
-            Web formu otomatik kayıt · panelden manuel ekleme · ara / WhatsApp / e-posta
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setManualOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-panel-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-panel-700"
-          >
-            <Plus className="size-4" />
-            Yeni lead ekle
-          </button>
-          <Link
-            href="/panel/revenue"
-            className="inline-flex items-center gap-1 rounded-xl border border-panel-border px-4 py-2.5 text-sm font-semibold text-panel-ink hover:bg-panel-50"
-          >
-            Gelir özeti →
-          </Link>
-        </div>
+      <div>
+        <h1 className="font-display text-h1 font-medium text-ink-950">{t("title")}</h1>
+        <p className="mt-2 text-sm text-ink-500">{t("subtitle")}</p>
       </div>
 
-      {(pipeline.overdueFollowUps.length > 0 || pipeline.highPriority.length > 0) && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {pipeline.overdueFollowUps.length > 0 ? (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-              <AlertCircle className="mt-0.5 size-4 shrink-0" />
-              <div>
-                <p className="font-semibold">{pipeline.overdueFollowUps.length} gecikmiş takip</p>
-                <p className="text-xs opacity-80">Takip tarihi geçmiş lead&apos;ler</p>
-              </div>
-            </div>
-          ) : null}
-          {pipeline.highPriority.length > 0 ? (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900">
-              <Flame className="mt-0.5 size-4 shrink-0" />
-              <div>
-                <p className="font-semibold">{pipeline.highPriority.length} yüksek öncelik</p>
-                <p className="text-xs opacity-80">Hızlı geri dönüş gerektirir</p>
-              </div>
-            </div>
-          ) : null}
+      {rows.length > 0 ? (
+        <div className="overflow-hidden rounded-card border border-cream-300/90 bg-cream-50/95 shadow-soft">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-cream-300 bg-cream-100/70 text-left text-xs font-semibold uppercase tracking-wide text-ink-500">
+                <th className="px-4 py-3">{t("colCompany")}</th>
+                <th className="px-4 py-3">{t("colContact")}</th>
+                <th className="px-4 py-3 text-right">{t("colValue")}</th>
+                <th className="px-4 py-3 text-right">{t("colContainers")}</th>
+                <th className="px-4 py-3">{t("colSource")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((deal) => (
+                <tr
+                  key={deal.id}
+                  onClick={() => openDeal(deal)}
+                  className="cursor-pointer border-b border-cream-200 transition-colors last:border-0 hover:bg-primary-50/60"
+                >
+                  <td className="px-4 py-3 font-medium text-ink-950">{deal.companyLabel}</td>
+                  <td className="px-4 py-3 text-ink-600">{deal.contactLabel ?? "—"}</td>
+                  <td className="px-4 py-3 text-right tabular-nums text-ink-700">
+                    {deal.valueUsd != null ? `$${deal.valueUsd.toLocaleString()}` : "—"}
+                  </td>
+                  <td className="px-4 py-3 text-right tabular-nums text-ink-700">
+                    {deal.containerCount ?? "—"}
+                  </td>
+                  <td className="px-4 py-3 text-ink-500">{deal.source ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+      ) : (
+        <p className="rounded-card border border-cream-300/90 bg-cream-50/95 p-6 text-center text-sm text-ink-500 shadow-soft">
+          {t("empty")}
+        </p>
       )}
 
-      <motion.div
-        {...fadeIn}
-        className="flex gap-3 overflow-x-auto pb-2"
+      <PanelDrawer
+        open={active !== null}
+        onClose={() => setActive(null)}
+        title={active?.companyLabel ?? ""}
+        subtitle={active?.title}
       >
-        {leadStageOrder
-          .filter((s) => s !== "lost")
-          .map((stage) => (
-            <div
-              key={stage}
-              className="flex w-[min(100%,280px)] shrink-0 flex-col rounded-xl border border-panel-border bg-panel-surface"
-            >
-              <div className="border-b border-panel-border px-3 py-2.5">
-                <p className="text-xs font-bold uppercase tracking-wide text-panel-muted">
-                  {leadStageLabels[stage]}
-                </p>
-                <p className="text-lg font-semibold tabular-nums text-panel-ink">
-                  {pipeline.stages[stage]?.length ?? 0}
-                </p>
+        {active ? (
+          <div className="space-y-5">
+            <dl className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt className="font-medium text-panel-muted">{t("colContact")}</dt>
+                <dd className="mt-0.5 text-panel-ink">{active.contactLabel ?? "—"}</dd>
               </div>
-              <ul className="flex max-h-[28rem] flex-col gap-2 overflow-y-auto p-2">
-                {(pipeline.stages[stage] ?? []).map((lead) => (
-                  <li key={lead.id}>
-                    <LeadCardItem
-                      lead={lead}
-                      pending={pending}
-                      onOpen={() => setSelected(lead)}
-                      onMove={onMoveStage}
-                    />
-                  </li>
+              <div>
+                <dt className="font-medium text-panel-muted">{t("colValue")}</dt>
+                <dd className="mt-0.5 text-panel-ink">
+                  {active.valueUsd != null ? `$${active.valueUsd.toLocaleString()}` : "—"}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-panel-muted">{t("colContainers")}</dt>
+                <dd className="mt-0.5 text-panel-ink">{active.containerCount ?? "—"}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-panel-muted">{t("colSource")}</dt>
+                <dd className="mt-0.5 text-panel-ink">{active.source ?? "—"}</dd>
+              </div>
+            </dl>
+
+            <div>
+              <label className="text-sm font-medium text-panel-ink" htmlFor="stage-select">
+                {t("stageLabel")}
+              </label>
+              <select
+                id="stage-select"
+                value={stage}
+                onChange={(e) => setStage(e.target.value as DealStage)}
+                className="panel-input mt-1.5 w-full"
+              >
+                {ALL_STAGES.map((s) => (
+                  <option key={s} value={s}>
+                    {tStage(s)}
+                  </option>
                 ))}
-              </ul>
+              </select>
             </div>
-          ))}
-      </motion.div>
 
-      <div className="flex items-start gap-2 rounded-xl border border-panel-border bg-panel-50 p-4 text-xs text-panel-700">
-        <Users className="mt-0.5 size-4 shrink-0 text-panel-600" />
-        <p>
-          Sağlık turizmi lead&apos;leri için: teklif gönderildikten sonra transfer/otel maliyetini
-          &quot;Diğer giderler&quot; alanına girin; net marj otomatik hesaplanır.
-        </p>
-      </div>
-
-      <RequestDetailDrawer
-        request={selected}
-        doctors={doctors}
-        onClose={() => setSelected(null)}
-        showClinicalForm
-      />
-
-      <ManualLeadDrawer
-        open={manualOpen}
-        onClose={() => setManualOpen(false)}
-        services={services}
-      />
-    </div>
-  );
-}
-
-function LeadCardItem({
-  lead,
-  pending,
-  onOpen,
-  onMove,
-}: {
-  lead: LeadCard;
-  pending: boolean;
-  onOpen: () => void;
-  onMove: (lead: LeadCard, stage: LeadStage) => void;
-}) {
-  return (
-    <article className="rounded-lg border border-panel-border bg-white p-2.5 shadow-sm">
-      <button
-        type="button"
-        onClick={onOpen}
-        className="w-full cursor-pointer text-left"
-      >
-        <p className="text-sm font-semibold text-panel-ink">{lead.name}</p>
-        <p className="text-[11px] text-panel-muted">
-          {lead.type === "health-tourism" ? "🌍 Turizm" : "📅 Randevu"}
-          {lead.country ? ` · ${lead.country}` : ""}
-        </p>
-        {lead.quotedPrice ? (
-          <p className="mt-1 text-xs font-medium text-emerald-700">
-            {formatMoney(lead.clinicRevenue, lead.currency ?? "eur")} net
-          </p>
+            <button
+              type="button"
+              onClick={save}
+              disabled={isPending}
+              className="w-full rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-accent-400 disabled:opacity-60"
+            >
+              {isPending ? t("saving") : t("save")}
+            </button>
+          </div>
         ) : null}
-      </button>
-      <PanelContactActions
-        phone={lead.phone}
-        email={lead.email}
-        name={lead.name}
-        request={lead}
-        size="sm"
-        className="mt-2"
-      />
-      <select
-        disabled={pending}
-        value={lead.leadStage ?? "inquiry"}
-        onChange={(e) => onMove(lead, e.target.value as LeadStage)}
-        className={cn(
-          "panel-input mt-2 w-full py-1 text-[11px]",
-          lead.leadPriority === "high" && "border-rose-300",
-        )}
-      >
-        {leadStageOrder.map((s) => (
-          <option key={s} value={s}>
-            → {leadStageLabels[s]}
-          </option>
-        ))}
-      </select>
-    </article>
+      </PanelDrawer>
+    </div>
   );
 }

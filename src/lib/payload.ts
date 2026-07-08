@@ -1,14 +1,8 @@
 import { getPayload, type Payload } from "payload";
 import config from "@/payload.config";
 import type { Locale } from "@/i18n/routing";
-import {
-  mergeBlogLocale,
-  mergeDepartmentLocale,
-  mergeDoctorLocale,
-  mergePageLocale,
-  mergeServiceLocale,
-} from "@/lib/content/apply-locale";
-import type { Doctor, Service, Setting, Page, BlogPost, Department } from "@/payload-types";
+import { mergeBlogLocale, mergePageLocale } from "@/lib/content/apply-locale";
+import type { Setting, Page, BlogPost, Product } from "@/payload-types";
 
 let client: Promise<Payload> | null = null;
 
@@ -24,66 +18,16 @@ const localeOptions = (locale: Locale) => ({
   fallbackLocale: "en" as const,
 });
 
-export async function getPublishedServices(locale: Locale) {
+export async function getPublishedProducts(locale: Locale) {
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "services",
+  return payload.find({
+    collection: "products",
     ...localeOptions(locale),
     where: { _status: { equals: "published" } },
     sort: "order",
     limit: 100,
     depth: 1,
   });
-  return {
-    ...result,
-    docs: result.docs.map((doc) => mergeServiceLocale(doc, locale)),
-  };
-}
-
-export async function getDoctors(locale: Locale) {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "doctors",
-    ...localeOptions(locale),
-    sort: "order",
-    limit: 20,
-    depth: 1,
-  });
-  return {
-    ...result,
-    docs: result.docs.map((doc) => mergeDoctorLocale(doc, locale)),
-  };
-}
-
-export async function getServiceBySlug(locale: Locale, slug: string) {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "services",
-    ...localeOptions(locale),
-    where: {
-      and: [
-        { slug: { equals: slug } },
-        { _status: { equals: "published" } },
-      ],
-    },
-    limit: 1,
-    depth: 1,
-  });
-  const doc = result.docs[0];
-  return doc ? mergeServiceLocale(doc, locale) : null;
-}
-
-export async function getDoctorBySlug(locale: Locale, slug: string) {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "doctors",
-    ...localeOptions(locale),
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 2,
-  });
-  const doc = result.docs[0];
-  return doc ? mergeDoctorLocale(doc, locale) : null;
 }
 
 export async function getSettings(locale: Locale): Promise<Setting | null> {
@@ -96,20 +40,6 @@ export async function getSettings(locale: Locale): Promise<Setting | null> {
   } catch {
     return null;
   }
-}
-
-export type ServiceCategory = Service["category"];
-
-export function groupServicesByCategory(services: Service[]) {
-  const groups: Record<ServiceCategory, Service[]> = {
-    examination: [],
-    surgery: [],
-    oculofacial: [],
-  };
-  for (const service of services) {
-    groups[service.category].push(service);
-  }
-  return groups;
 }
 
 export async function getPublishedPages(locale: Locale) {
@@ -134,9 +64,7 @@ export async function getPageBySlug(locale: Locale, slug: string): Promise<Page 
     limit: 1,
     depth: 2,
   });
-  return result.docs[0]
-    ? mergePageLocale(result.docs[0], locale)
-    : null;
+  return result.docs[0] ? mergePageLocale(result.docs[0], locale) : null;
 }
 
 export async function getPublishedBlogPosts(locale: Locale) {
@@ -155,10 +83,7 @@ export async function getPublishedBlogPosts(locale: Locale) {
   };
 }
 
-export async function getBlogPostBySlug(
-  locale: Locale,
-  slug: string,
-): Promise<BlogPost | null> {
+export async function getBlogPostBySlug(locale: Locale, slug: string): Promise<BlogPost | null> {
   const payload = await getPayloadClient();
   const result = await payload.find({
     collection: "blog-posts",
@@ -169,80 +94,7 @@ export async function getBlogPostBySlug(
     limit: 1,
     depth: 2,
   });
-  return result.docs[0]
-    ? mergeBlogLocale(result.docs[0], locale)
-    : null;
-}
-
-export async function getDepartments(locale: Locale) {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "departments",
-    ...localeOptions(locale),
-    sort: "order",
-    limit: 20,
-    depth: 1,
-  });
-  return {
-    ...result,
-    docs: result.docs.map((doc) => mergeDepartmentLocale(doc, locale)),
-  };
-}
-
-export async function getDepartmentBySlug(
-  locale: Locale,
-  slug: string,
-): Promise<Department | null> {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "departments",
-    ...localeOptions(locale),
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 2,
-  });
-  return result.docs[0]
-    ? mergeDepartmentLocale(result.docs[0], locale)
-    : null;
-}
-
-export async function getRelatedServices(
-  locale: Locale,
-  category: Service["category"],
-  excludeId: number,
-  limit = 3,
-) {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "services",
-    ...localeOptions(locale),
-    where: {
-      and: [
-        { _status: { equals: "published" } },
-        { category: { equals: category } },
-        { id: { not_equals: excludeId } },
-      ],
-    },
-    limit,
-    depth: 0,
-  });
-  return result.docs.map((doc) => mergeServiceLocale(doc, locale));
-}
-
-export async function getRelatedDoctors(
-  locale: Locale,
-  excludeId: number,
-  limit = 3,
-) {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "doctors",
-    ...localeOptions(locale),
-    where: { id: { not_equals: excludeId } },
-    limit,
-    depth: 0,
-  });
-  return result.docs.map((doc) => mergeDoctorLocale(doc, locale));
+  return result.docs[0] ? mergeBlogLocale(result.docs[0], locale) : null;
 }
 
 export async function getRelatedBlogPosts(
@@ -268,3 +120,5 @@ export async function getRelatedBlogPosts(
   });
   return result.docs.map((doc) => mergeBlogLocale(doc, locale));
 }
+
+export type ProductMode = NonNullable<Product["mode"]>[number];

@@ -1,227 +1,104 @@
 {
   "common": {
-    "brand": "See Well",
-    "tagline": "Oculofacial, Face & Eye Aesthetic",
-    "bookAppointment": "Book an Appointment",
-    "bookShort": "Book visit",
-    "ourServices": "Our Services",
-    "learnMore": "Learn more",
-    "trustLine": "13+ years · 36,000+ eye procedures · Blloku, Tirana"
+    "brand": "Load Guard Solutions",
+    "tagline": "Inflatable dunnage bags that keep container and truck cargo from shifting in transit.",
+    "requestQuote": "Request a Quote",
+    "bookAppointment": "Request a Quote",
+    "learnMore": "Learn more"
   },
   "nav": {
     "home": "Home",
+    "solutions": "Solutions",
+    "products": "Products",
     "about": "About",
-    "services": "Services",
-    "doctors": "Doctors",
-    "healthTourism": "Health Tourism",
-    "blog": "Blog",
+    "resources": "Resources",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mobileMenu": "Main menu"
   },
   "hero": {
-    "titleStart": "Do you",
-    "titleAccent": "See Well",
-    "titleEnd": "?",
-    "subtitle": "Make sure you do. In the heart of Blloku, Tirana, our Turkish and Albanian specialists combine advanced diagnostics with ophthalmology, surgery, and oculofacial care."
+    "eyebrow": "Inflatable Dunnage Bags — Manufacturer & Exporter",
+    "titleStart": "Protecting Every",
+    "titleAccent": "Load.",
+    "subtitle": "Inflatable dunnage bags that fill void space and brace container and truck cargo against shifting, so shipments arrive the way they left.",
+    "ctaQuote": "Request a Quote",
+    "ctaCatalog": "Download Catalog"
   },
   "home": {
-    "metaTitle": "See Well | Oculofacial, Face & Eye Aesthetic in Tirana",
-    "metaDescription": "Advanced eye exams, surgery and oculofacial aesthetics in Blloku, Tirana. 13+ years, 36,000+ procedures, Turkish specialist team.",
-    "stats": {
-      "years": "Years of experience",
-      "yearsValue": "13+",
-      "yearsHint": "Trusted eye care in Tirana since 2011",
-      "doctors": "Eye doctors",
-      "doctorsHint": "Turkish and Albanian ophthalmology specialists",
-      "branches": "Locations",
-      "branchesValue": "2",
-      "branchesHint": "Tirana clinic and partner network in Turkey",
-      "operations": "Eye procedures",
-      "operationsValue": "36,000+",
-      "operationsHint": "Operations coordinated since founding"
-    },
-    "services": {
-      "eyebrow": "What we treat",
-      "title": "Complete eye care,",
-      "titleAccent": "one trusted clinic.",
-      "subtitle": "From routine exams to advanced surgery and oculofacial aesthetics, delivered with modern technology and a Turkish specialist team.",
-      "viewAll": "View all services",
-      "categoryCounts": "{examination} examinations · {surgery} surgeries · {oculofacial} aesthetic treatments",
-      "categories": {
-        "examination": "Examination & Tests",
-        "surgery": "Eye Surgeries",
-        "oculofacial": "Oculofacial & Aesthetics"
+    "metaTitle": "Load Guard Solutions | Inflatable Dunnage Bags for Container Cargo",
+    "metaDescription": "Inflatable dunnage bags that brace container and truck cargo against shifting and damage in transit. Request a quote or free sample today.",
+    "solutionsByMode": {
+      "eyebrow": "Solutions by mode",
+      "title": "Built for the risks of every transport mode",
+      "subtitle": "Road, sea, rail, and air each stress cargo differently. Our dunnage bags are matched to the risk.",
+      "road": {
+        "title": "Road",
+        "risk": "Hard braking and constant vibration let unsecured pallets shift and collide.",
+        "solution": "Fills the gap between pallets so the load stays braced through every stop and turn."
+      },
+      "sea": {
+        "title": "Sea",
+        "risk": "Weeks of rolling and pitching work cargo loose inside the container.",
+        "solution": "High-pressure, multi-ply bags hold their brace for the full length of the voyage."
+      },
+      "rail": {
+        "title": "Rail",
+        "risk": "Coupling impacts send a sudden shock through the entire load.",
+        "solution": "Absorbs the jolt at the point of impact instead of passing it on to the cargo."
+      },
+      "air": {
+        "title": "Air",
+        "risk": "Turbulence and rapid pressure changes can loosen even tightly packed loads.",
+        "solution": "Lightweight bags that hold cargo firm without adding meaningful payload weight."
       }
     },
-    "doctors": {
-      "eyebrow": "Our team",
-      "title": "Specialists who",
-      "titleAccent": "see the detail.",
-      "subtitle": "Led by Dr. Rubin Topi, our Turkish and Albanian team covers every stage of your care.",
-      "viewAll": "Meet the team",
-      "viewProfile": "View profile"
+    "trust": {
+      "eyebrow": "Why manufacturers trust us",
+      "title": "Built for export, backed by real certifications",
+      "subtitle": "Only production facts and certifications we actually hold are shown here.",
+      "capacityLabel": "Production capacity",
+      "certificationsLabel": "Certifications",
+      "sampleTitle": "Not sure a dunnage bag fits your load?",
+      "sampleSubtitle": "Request a free sample and test it against your own cargo before you order.",
+      "sampleCta": "Request a Free Sample"
     },
-    "testimonials": {
-      "eyebrow": "Patient stories",
-      "title": "Trusted in Tirana and",
-      "titleAccent": "beyond.",
-      "ratingValue": "4.9",
-      "ratingSuffix": "/ 5",
-      "ratingSummary": "Patients appreciate clear communication, modern facilities, and attentive follow-up.",
-      "googleRatingLabel": "Google rating",
-      "viewAll": "Book a consultation",
-      "carouselLabel": "Patient reviews",
-      "items": [
-        {
-          "quote": "Professional from the first call to follow-up. The team explained every step of my cataract procedure clearly.",
-          "author": "A.M.",
-          "detail": "Cataract surgery · Tirana · 2024"
-        },
-        {
-          "quote": "I traveled from abroad for a consultation. The clinic is modern, organised, and the staff made me feel at ease throughout.",
-          "author": "E.K.",
-          "detail": "Health tourism · 2024"
-        },
-        {
-          "quote": "Dr. Topi and the team were attentive and thorough. I appreciated the honest guidance without any pressure.",
-          "author": "L.P.",
-          "detail": "Eye examination · Albania · 2025"
-        }
-      ]
-    },
-    "healthTourism": {
-      "badge": "International patients",
-      "title": "Traveling to Albania for medical care?",
-      "subtitle": "Including ophthalmology and plastic surgery — we coordinate consultation, treatment planning, and follow-up for patients visiting Tirana, with English-speaking staff and a central Blloku location.",
-      "cta": "Contact our team",
-      "imageAlt": "See Well clinic reception in Tirana"
-    },
-    "location": {
-      "eyebrow": "Visit us",
-      "title": "In the heart of Blloku",
-      "subtitle": "Easy to reach on foot from central Tirana, next to Cioccolatitaliani on Ibrahim Rugova street.",
-      "directions": "Open in Google Maps",
-      "bloku": "Blloku · Tirana"
-    },
-    "video": {
-      "eyebrow": "Inside See Well",
-      "title": "A look at our clinic and care",
-      "subtitle": "See our examination rooms, specialist team, and the calm, modern environment patients experience in central Tirana.",
-      "play": "Watch clinic video",
-      "posterAlt": "See Well Eye Clinic video preview, examination and patient care in Tirana"
-    },
-    "galleryStrip": {
-      "ariaLabel": "Clinic gallery",
-      "photos": [
-        { "alt": "Patient eye examination at See Well clinic" },
-        { "alt": "Modern ophthalmology examination room" },
-        { "alt": "See Well specialist medical team" }
-      ]
-    },
-    "storyParallax": {
-      "slides": [
-        {
-          "subheading": "Expertise",
-          "heading": "Attentive care",
-          "headingAccent": "for every eye.",
-          "contentTitle": "Trusted ophthalmology in Tirana since 2011",
-          "contentP1": "Led by Dr. Rubin Topi, our Turkish and Albanian team manages your full journey, from routine exams to cataract, glaucoma, and refractive surgery under one roof.",
-          "contentP2": "Clear explanations, honest guidance, and decisions without pressure, the three things our patients mention most often.",
-          "cta": "Explore our services"
-        },
-        {
-          "subheading": "Technology",
-          "heading": "Modern diagnostics,",
-          "headingAccent": "safe surgery.",
-          "contentTitle": "Up-to-date equipment and evidence-based protocols",
-          "contentP1": "Excimer laser, advanced imaging, and theatre infrastructure support precision and safety from diagnosis through to operation.",
-          "contentP2": "Your plan is personalised, we do not recommend procedures you do not need, and the care you do need is delivered transparently and on time.",
-          "cta": "Book a consultation"
-        },
-        {
-          "subheading": "International",
-          "heading": "Dedicated support",
-          "headingAccent": "for global patients.",
-          "contentTitle": "Health tourism coordination",
-          "contentP1": "For patients traveling from abroad: English-speaking staff, travel planning, treatment scheduling, and post-operative support from our central Blloku clinic.",
-          "contentP2": "We coordinate patients from more than 20 countries each year, from the first message through to follow-up after discharge.",
-          "cta": "Health tourism"
-        }
-      ]
-    },
-    "process": {
-      "eyebrow": "Process",
-      "title": "From first message to follow-up",
-      "subtitle": "From your appointment request through consultation and post-treatment support, we're with you at every step.",
-      "steps": [
-        {
-          "title": "Share your needs",
-          "description": "Tell us your treatment interest, travel dates, and medical summary, our coordinators respond promptly."
-        },
-        {
-          "title": "Plan your visit",
-          "description": "We schedule your consultation and examination, and prepare pre-travel documents together."
-        },
-        {
-          "title": "Treatment in Tirana",
-          "description": "Our Turkish–Albanian specialist team and modern diagnostic equipment deliver your care at See Well."
-        },
-        {
-          "title": "Coordinated follow-up",
-          "description": "Post-discharge guidance and partner facility coordination when needed to complete your journey."
-        }
-      ]
-    },
-    "healthTourismProcess": {
-      "eyebrow": "Health tourism",
-      "title": "Health tourism process",
-      "subtitle": "From your initial assessment to a specialist second opinion and a personalised care plan, we support you at every step of your international patient journey.",
-      "cta": "Explore health tourism",
-      "imageAlt": "Modern clinical assessment and diagnostics at See Well",
-      "imageCaption": "Comprehensive evaluation and treatment planning form the foundation of your personalised health tourism package.",
-      "steps": [
-        {
-          "title": "Initial assessment at See Well",
-          "description": "Our specialist team conducts a thorough health evaluation: medical history, examination, and any required diagnostic tests."
-        },
-        {
-          "title": "Specialist second opinion",
-          "description": "Findings are reviewed with partner specialists for an international-standard second opinion before treatment decisions."
-        },
-        {
-          "title": "Treatment plan and offer",
-          "description": "Once diagnosis and the best treatment approach are confirmed, a detailed package covering travel, care, and follow-up is prepared for you."
-        }
-      ]
+    "exportInfo": {
+      "eyebrow": "Exporting made simple",
+      "title": "MOQ, lead time, and incoterms up front",
+      "subtitle": "No surprises once you've placed an order — the terms you'll ship under are clear from the first quote.",
+      "moqLabel": "MOQ",
+      "leadTimeLabel": "Lead time",
+      "incotermsLabel": "Incoterms",
+      "specsLabel": "Choosing the right size",
+      "specsCopy": "Match the bag to the void space between your cargo and container walls — full specs are on the Products page.",
+      "specsLink": "View product specs",
+      "catalogLink": "Download full catalog"
     },
     "faq": {
       "eyebrow": "FAQ",
       "title": "Frequently asked questions",
-      "subtitle": "Common questions about appointments, treatment, and the international patient journey.",
+      "subtitle": "Common questions about dunnage bags, samples, and placing an order.",
       "items": [
         {
-          "question": "How do I book an appointment?",
-          "answer": "Fill out the contact form or call +355 42 337777. Our team will reach out to find a suitable time."
+          "question": "What is a dunnage bag used for?",
+          "answer": "A dunnage bag is an inflatable airbag placed between cargo units inside a container or truck. It fills empty space so the load can't shift, slide, or collide during transit, preventing damage."
         },
         {
-          "question": "What happens at the first examination?",
-          "answer": "We take your eye health history, measure visual acuity, and run any necessary diagnostic tests. Results are explained clearly and treatment options are reviewed together."
+          "question": "Do you offer free samples?",
+          "answer": "Yes, contact us through the quote request form and our team will arrange a free sample for evaluation."
         },
         {
-          "question": "Do you support international patients?",
-          "answer": "Yes. We offer English communication, travel planning, treatment scheduling, and post-operative follow-up coordination."
-        },
-        {
-          "question": "Which languages do you serve?",
-          "answer": "Turkish, Albanian, and English. Our team regularly works with international patients."
-        },
-        {
-          "question": "What about insurance and payment options?",
-          "answer": "During consultation, your treatment plan and payment options are shared transparently. Contact us before your visit for details."
+          "question": "Which markets do you export to?",
+          "answer": "We primarily serve customers across Europe, MENA, and the United States, with worldwide shipping available."
         }
       ]
+    },
+    "location": {
+      "eyebrow": "Get in touch",
+      "title": "Ready to secure your next shipment?",
+      "subtitle": "Tell us about your cargo and route — our team will follow up with pricing and lead time.",
+      "cta": "Request a Quote"
     }
   },
   "pages": {
@@ -292,7 +169,7 @@
         },
         {
           "title": "Experienced specialist team",
-          "description": "13+ years of ophthalmology with Turkish surgeons and English-speaking coordinators for international patients."
+          "description": "7+ years of ophthalmology with Turkish surgeons and English-speaking coordinators for international patients."
         },
         {
           "title": "Coordinated surgical pathways",
@@ -303,39 +180,22 @@
       "cta": "Book a consultation"
     },
     "contactVisual": {
-      "map": {
-        "eyebrow": "Find us",
-        "title": "Central Blloku, easy to reach",
-        "subtitle": "See Well is on Ibrahim Rugova street, next to Cioccolatitaliani, a short walk from central Tirana.",
-        "iframeTitle": "See Well Eye Clinic location on Google Maps",
-        "openMaps": "Open directions in Google Maps"
-      },
-      "hours": {
-        "title": "Opening hours"
-      },
-      "contact": {
-        "title": "Contact"
-      },
-      "photos": {
-        "exteriorAlt": "See Well Eye Clinic exterior in Blloku, Tirana",
-        "interiorAlt": "See Well clinic reception and waiting area",
-        "examAlt": "Eye examination room at See Well clinic"
-      }
+      "eyebrow": "Contact",
+      "title": "Reach our team directly"
     },
     "blog": {
-      "metaTitle": "Blog",
-      "metaDescription": "Eye health articles, treatment guides, and clinic news from See Well in Tirana.",
-      "title": "Blog & insights",
-      "subtitle": "Practical guides on eye health, treatments, and visiting our clinic in Tirana.",
+      "metaTitle": "Resources",
+      "metaDescription": "Guides, case studies, and industry news on cargo securing and dunnage bags from Load Guard Solutions.",
+      "title": "Resources",
+      "subtitle": "Guides, case studies, and industry news on cargo securing.",
       "back": "All articles",
       "readArticle": "Read article",
       "empty": "No articles published yet.",
       "categories": {
-        "eye-health": "Eye Health",
-        "treatments": "Treatments",
-        "aesthetics": "Aesthetics",
-        "health-tourism": "Health Tourism",
-        "news": "Clinic News"
+        "industry-news": "Industry News",
+        "guides": "Guides",
+        "case-studies": "Case Studies",
+        "company-news": "Company News"
       }
     },
     "departments": {
@@ -346,95 +206,131 @@
       "relatedServices": "Related services"
     },
     "detail": {
-      "ctaTitle": "Ready to book?",
-      "ctaSubtitle": "Send a request and our team will confirm your appointment.",
-      "relatedServices": "Related services",
-      "relatedDoctors": "More specialists",
+      "ctaTitle": "Ready to request a quote?",
+      "ctaSubtitle": "Send us your cargo details and our team will follow up with pricing and lead time.",
+      "relatedServices": "Related solutions",
+      "relatedDoctors": "More resources",
       "relatedPosts": "Related articles",
       "readMore": "Read more"
+    },
+    "eyebrow": {
+      "default": "Load Guard Solutions",
+      "about": "About Us",
+      "contact": "Get in Touch"
+    },
+    "contact": {
+      "eyebrow": "Get in touch",
+      "title": "Request a Quote",
+      "subtitle": "Tell us about your cargo, route, and volume — our team will follow up with pricing, lead time, and incoterm options.",
+      "directTitle": "Prefer to reach us directly?",
+      "directSubtitle": "Our sales team is available for calls and email during business hours.",
+      "hoursTitle": "Business hours"
+    },
+    "about": {
+      "eyebrow": "About Load Guard Solutions",
+      "title": "Built to keep cargo exactly where you left it",
+      "subtitle": "We manufacture and export inflatable dunnage bags for road, sea, rail, and air freight — engineered to brace cargo against shifting, not just fill space.",
+      "photoAlt": "Inflatable dunnage bags securing palletized cargo inside a curtainside trailer",
+      "missionEyebrow": "Our focus",
+      "missionTitle": "Export-ready, from the first container to the last",
+      "missionBody": "Load Guard Solutions works with manufacturers, freight forwarders, and logistics teams across Europe, MENA, and the United States. Every bag is built to hold its brace for the full length of a shipment — whether that's a two-hour truck run or a three-week ocean voyage.",
+      "valuesEyebrow": "How we work",
+      "valuesTitle": "What you can expect from us",
+      "values": [
+        {
+          "title": "Real specs, no guesswork",
+          "body": "Every product listing shows the actual size, ply, and pressure rating — match the bag to your load before you order."
+        },
+        {
+          "title": "Responsive sales team",
+          "body": "Quote requests get a real reply with pricing, lead time, and incoterms — not a generic autoresponder."
+        },
+        {
+          "title": "Free samples on request",
+          "body": "Not sure a bag fits your cargo? Request a free sample and test it against your own load first."
+        }
+      ],
+      "ctaTitle": "Ready to talk about your shipment?",
+      "ctaButton": "Request a Quote"
+    },
+    "solutions": {
+      "eyebrow": "Solutions by mode",
+      "title": "Built for the risks of every transport mode",
+      "subtitle": "Road, sea, rail, and air each stress cargo differently. Here's how our dunnage bags are matched to each risk.",
+      "riskLabel": "The risk",
+      "solutionLabel": "How we solve it",
+      "road": {
+        "title": "Road",
+        "risk": "Hard braking, sudden turns, and constant road vibration let unsecured pallets shift and collide inside the trailer.",
+        "solution": "Bags fill the gap between pallets and trailer walls so the load stays braced through every stop, turn, and pothole."
+      },
+      "sea": {
+        "title": "Sea",
+        "risk": "Weeks of rolling and pitching on open water work cargo loose inside the container, especially on long-haul routes.",
+        "solution": "High-pressure, multi-ply bags hold their brace for the full length of the voyage, from port to port."
+      },
+      "rail": {
+        "title": "Rail",
+        "risk": "Coupling impacts during shunting send a sudden, sharp shock through the entire length of the wagon.",
+        "solution": "Bags absorb the jolt at the point of impact instead of passing it through to the cargo behind it."
+      },
+      "air": {
+        "title": "Air",
+        "risk": "Turbulence and rapid pressure changes during flight can loosen even tightly packed air freight pallets.",
+        "solution": "Lightweight bags hold cargo firm in the pallet or ULD without adding meaningful payload weight."
+      },
+      "galleryEyebrow": "In the field",
+      "galleryTitle": "Real shipments, real bags",
+      "galleryDeployment": "Dunnage bags bracing palletized cargo inside a curtainside trailer.",
+      "galleryVoidFill": "Bags filling the void space between mixed pallets to stop movement in transit.",
+      "galleryLineup": "A range of dunnage bag sizes staged inside an empty trailer.",
+      "galleryCloseup": "Block, pillow, and tube-style dunnage bags with color-coded inflation valves.",
+      "ctaTitle": "Not sure which bag fits your shipment?",
+      "ctaButton": "Request a Quote"
+    },
+    "products": {
+      "eyebrow": "Products & Specs",
+      "title": "Dunnage bags built to your load",
+      "subtitle": "Browse sizes, ply, and pressure ratings, then request a quote or a free sample to test against your own cargo.",
+      "filterAll": "All",
+      "mode": {
+        "road": "Road",
+        "sea": "Sea",
+        "rail": "Rail",
+        "air": "Air"
+      },
+      "sizeLabel": "Size",
+      "plyLabel": "Ply",
+      "pressureLabel": "Pressure",
+      "empty": "No products match this filter yet.",
+      "catalogLink": "Download full catalog"
     }
   },
   "forms": {
-    "appointment": {
-      "title": "Request an appointment",
-      "subtitle": "Fill in your details and our team will contact you to confirm a suitable time.",
-      "firstName": "First name",
-      "lastName": "Last name",
-      "phone": "Phone",
-      "phoneCountryCode": "Country code",
-      "phonePlaceholder": "67 600 8778",
-      "email": "Email (optional)",
-      "service": "Service of interest",
-      "servicePlaceholder": "Select a service (optional)",
-      "preferredDate": "Preferred date",
-      "message": "Message",
-      "messagePlaceholder": "Tell us about your symptoms or questions…",
-      "privacyNote": "Your information is stored securely and used only to respond to your request. It is not shared with third parties.",
-      "privacyConsent": "I agree to the processing of my personal data in accordance with the",
-      "privacyLink": "Privacy Policy",
+    "quote": {
+      "nameLabel": "Full name",
+      "companyLabel": "Company",
+      "countryLabel": "Country",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone / WhatsApp",
+      "phoneCountryLabel": "Country code",
+      "phonePlaceholder": "555 123 4567",
+      "productInterestLabel": "Product interest",
+      "productInterestPlaceholder": "Select a transport mode (optional)",
+      "productInterestRoad": "Road",
+      "productInterestSea": "Sea",
+      "productInterestRail": "Rail",
+      "productInterestAir": "Air",
+      "productInterestUnsure": "Not sure yet",
+      "containerVolumeLabel": "Container / shipment volume",
+      "containerVolumePlaceholder": "e.g. 2x 40ft containers per month",
+      "messageLabel": "Message",
+      "consentLabel": "I agree to the processing of my personal data to respond to this request.",
       "submit": "Send request",
       "submitting": "Sending…",
-      "stepContact": "Contact details",
-      "stepDetails": "Appointment details",
-      "stepConfirm": "Review & submit",
-      "stepOf": "Step {current} of {total}",
-      "next": "Continue",
-      "back": "Back",
-      "sidebarTitle": "Why See Well?",
-      "sidebar1": "Turkish and Albanian specialist ophthalmology team",
-      "sidebar2": "Central Blloku location, Tirana",
-      "sidebar3": "Clear communication, no-pressure guidance",
-      "callUs": "Call us now",
-      "responseTime": "We typically respond within one business day.",
-      "success": "Thank you, we received your request and will contact you shortly.",
-      "error": "Something went wrong. Please try again or call us directly.",
-      "rateLimit": "Too many requests. Please wait a few minutes and try again.",
-      "errors": {
-        "firstName": "Please enter your first name.",
-        "lastName": "Please enter your last name.",
-        "phone": "Please enter a valid phone number.",
-        "email": "Please enter a valid email address.",
-        "country": "Please enter your country.",
-        "service": "Please select a valid service.",
-        "preferredDate": "Please enter a valid date.",
-        "message": "Message is too long.",
-        "privacyConsent": "You must accept the privacy policy to continue."
-      }
-    },
-    "healthTourism": {
-      "title": "International patient inquiry",
-      "subtitle": "Tell us about your travel plans and treatment needs, our coordinators will reply with next steps.",
-      "firstName": "First name",
-      "lastName": "Last name",
-      "country": "Country of residence",
-      "phone": "Phone / WhatsApp",
-      "phoneCountryCode": "Country code",
-      "phonePlaceholder": "67 600 8778",
-      "email": "Email (optional)",
-      "service": "Treatment of interest",
-      "servicePlaceholder": "Select a service (optional)",
-      "preferredDate": "Preferred visit date",
-      "message": "Message",
-      "messagePlaceholder": "Share your travel dates, medical history summary, or questions…",
-      "privacyNote": "Your information is stored securely and used only to coordinate your care. It is not shared with third parties.",
-      "privacyConsent": "I agree to the processing of my personal data in accordance with the",
-      "privacyLink": "Privacy Policy",
-      "submit": "Send inquiry",
-      "submitting": "Sending…",
-      "success": "Thank you, our international patient team will contact you soon.",
-      "error": "Something went wrong. Please try again or email us at info@seewell.com.al.",
-      "rateLimit": "Too many requests. Please wait a few minutes and try again.",
-      "errors": {
-        "firstName": "Please enter your first name.",
-        "lastName": "Please enter your last name.",
-        "phone": "Please enter a valid phone number.",
-        "email": "Please enter a valid email address.",
-        "country": "Please enter your country.",
-        "service": "Please select a valid service.",
-        "preferredDate": "Please enter a valid date.",
-        "message": "Message is too long.",
-        "privacyConsent": "You must accept the privacy policy to continue."
-      }
+      "successMessage": "Thank you — our sales team will follow up with pricing and lead time shortly.",
+      "errorMessage": "Something went wrong. Please try again in a moment.",
+      "rateLimitMessage": "Too many requests. Please wait a few minutes and try again."
     }
   },
   "a11y": {
@@ -444,15 +340,9 @@
     "clinicStory": "Clinic story"
   },
   "footer": {
-    "address": "Rruga Ibrahim Rugova, Bllok (next to Cioccolatitaliani), 1019 Tirana, Albania",
-    "phone": "+355 42 337777",
-    "mobile": "+355 67 600 8778",
-    "email": "info@seewell.com.al",
-    "hoursTitle": "Opening hours",
-    "hoursWeekdays": "Monday – Friday: 09:00 – 19:30",
-    "hoursSaturday": "Saturday: 09:00 – 15:00",
+    "hoursTitle": "Business hours",
     "rights": "All rights reserved.",
-    "disclaimer": "Information on this site does not replace a medical consultation.",
+    "disclaimer": "For binding pricing and lead times, request a formal quote.",
     "socialFacebook": "Facebook",
     "socialInstagram": "Instagram"
   },
@@ -464,30 +354,30 @@
   },
   "panel": {
     "login": {
-      "metaTitle": "See Well | Panel login",
-      "metaDescription": "Secure sign-in for See Well clinic operations panel.",
-      "eyebrow": "Clinic management panel",
-      "heroTitle": "Manage See Well operations from one hub",
-      "heroSubtitle": "Appointments, health tourism requests, patient records, and finance with secure corporate access.",
+      "metaTitle": "Load Guard Solutions | Panel login",
+      "metaDescription": "Secure sign-in for the Load Guard Solutions CRM panel.",
+      "eyebrow": "CRM panel",
+      "heroTitle": "Manage your pipeline from one hub",
+      "heroSubtitle": "Leads, companies, deals, and activities with secure corporate access.",
       "features": {
         "appointments": {
-          "title": "Appointments & request tracking",
-          "text": "Web forms and phone records on one screen."
+          "title": "Lead & deal tracking",
+          "text": "Web quote requests and manual entries on one screen."
         },
         "operations": {
-          "title": "Operations overview",
-          "text": "Doctor capacity and daily clinic flow."
+          "title": "Pipeline overview",
+          "text": "Deal stages and follow-ups at a glance."
         },
         "assistant": {
-          "title": "AI clinic assistant",
+          "title": "AI sales assistant",
           "text": "Quick reply drafts and report suggestions."
         }
       },
       "title": "Sign in to panel",
-      "subtitle": "Sign in with your clinic account, admin or reception.",
+      "subtitle": "Sign in with your Load Guard Solutions account, admin or sales.",
       "email": "Email",
       "password": "Password",
-      "emailPlaceholder": "example@seewell.com.al",
+      "emailPlaceholder": "you@loadguardsolutions.com",
       "rememberMe": "Remember me",
       "rememberHintDefault": "Session expires after about 12 hours.",
       "rememberHintExtended": "Stay signed in on this device for the selected duration.",
@@ -501,8 +391,8 @@
       "submitting": "Signing in…",
       "cmsPrompt": "Need CMS access?",
       "cmsLink": "Payload admin",
-      "copyright": "© {year} See Well Eye Clinic",
-      "copyrightMobile": "© {year} See Well Eye Clinic · Tirana",
+      "copyright": "© {year} Load Guard Solutions",
+      "copyrightMobile": "© {year} Load Guard Solutions",
       "errors": {
         "missingCredentials": "Email and password are required.",
         "noPanelAccess": "Your account does not have panel access.",
@@ -512,45 +402,177 @@
     },
     "nav": {
       "general": "General",
-      "content": "Content",
       "tools": "Tools",
       "dashboard": "Dashboard",
-      "myDashboard": "My dashboard",
-      "doctorWorkspace": "Doctor workspace",
-      "booking": "Booking hub",
-      "leads": "Lead CRM",
-      "operations": "Operations",
-      "appointments": "Appointments",
-      "healthTourism": "Health tourism",
-      "requests": "Requests",
-      "patients": "Patient list",
-      "revenue": "Revenue",
-      "doctors": "Doctors",
+      "leads": "Lead Inbox",
+      "companies": "Companies",
+      "pipeline": "Pipeline",
+      "activities": "Activities",
       "blog": "Blog",
       "cms": "CMS",
       "ai": "AI tools",
       "seo": "SEO & AEO",
       "analytics": "Web analytics",
-      "settings": "Settings",
-      "pendingBadge": "{count} requests awaiting approval"
+      "settings": "Settings"
     },
     "shell": {
       "panel": "Panel",
-      "clinicManagement": "Clinic management",
-      "mobileTitle": "See Well Panel",
+      "clinicManagement": "CRM operations",
+      "mobileTitle": "Load Guard Panel",
       "logout": "Sign out",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "welcome": "Welcome, {name}",
       "roles": {
         "admin": "Admin",
-        "reception": "Reception",
-        "editor": "Editor",
-        "doctor": "Doctor"
+        "sales": "Sales"
       }
     },
     "analytics": {
       "previewBanner": "Sample traffic data is shown. Connect GA4 in Settings for live analytics."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Pipeline overview and follow-ups at a glance.",
+      "totalCompanies": "Companies",
+      "openDeals": "Open deals",
+      "openValue": "Open value",
+      "wonDeals": "Won deals",
+      "wonValue": "Won sales",
+      "wonCost": "Won cost",
+      "wonMargin": "Won margin",
+      "wonMarginPct": "Margin",
+      "overdueFollowUps": "Overdue follow-ups",
+      "funnelTitle": "Pipeline by stage",
+      "funnelValueLegend": "Sale value",
+      "funnelCostLegend": "Cost",
+      "topCompaniesTitle": "Top companies",
+      "noCompanies": "No company data yet.",
+      "dealCount": "Deals: {count}",
+      "recentDealsTitle": "Recent deals",
+      "viewPipeline": "View pipeline",
+      "colDeal": "Deal",
+      "colCompany": "Company",
+      "colStage": "Stage",
+      "colValue": "Sale",
+      "colCost": "Cost",
+      "colMargin": "Margin",
+      "noDeals": "No deals yet.",
+      "followUpsTitle": "Upcoming follow-ups",
+      "viewAll": "View all",
+      "noFollowUps": "Nothing due.",
+      "stage": {
+        "inquiry": "Inquiry",
+        "qualified": "Qualified",
+        "sample_quote": "Sample / Quote",
+        "negotiation": "Negotiation",
+        "won": "Won",
+        "lost": "Lost"
+      }
+    },
+    "leads": {
+      "title": "Lead Inbox",
+      "subtitle": "New quote requests waiting for a first response.",
+      "colCompany": "Company",
+      "colContact": "Contact",
+      "colValue": "Value",
+      "colContainers": "Containers",
+      "colSource": "Source",
+      "empty": "No new leads right now.",
+      "stageLabel": "Stage",
+      "saving": "Saving…",
+      "save": "Save"
+    },
+    "companies": {
+      "title": "Companies",
+      "subtitle": "Every company that has requested a quote or been added manually.",
+      "searchPlaceholder": "Search by name or country…",
+      "colName": "Name",
+      "colCountry": "Country",
+      "colIndustry": "Industry",
+      "colDeals": "Deals",
+      "empty": "No companies match this search.",
+      "newCompany": "New company",
+      "newCompanyTitle": "Add a new company",
+      "newContact": "New contact",
+      "newContactTitle": "Add a new contact",
+      "companyNamePlaceholder": "Company name",
+      "countryPlaceholder": "Country",
+      "industryPlaceholder": "Industry",
+      "websitePlaceholder": "Website",
+      "notesPlaceholder": "Notes…",
+      "selectCompany": "Select a company",
+      "create": "Create",
+      "creating": "Creating…",
+      "createCompanySuccess": "Company created.",
+      "createCompanyError": "Failed to create company.",
+      "createContactSuccess": "Contact created.",
+      "createContactError": "Failed to create contact.",
+      "noCompaniesYet": "Create a company first.",
+      "sendEmail": "Send email",
+      "sending": "Sending…",
+      "emailSubjectPlaceholder": "Subject",
+      "emailBodyPlaceholder": "Message…",
+      "emailSent": "Email sent and logged as an activity.",
+      "emailNotConfigured": "Email sending is not configured (RESEND_API_KEY missing).",
+      "emailNoAddress": "This contact has no email address.",
+      "emailFailed": "Failed to send email.",
+      "newQuote": "Create quote",
+      "quoteAmountPlaceholder": "Amount",
+      "quoteCreated": "Quote created: {quoteNo}",
+      "quoteFailed": "Failed to create quote.",
+      "generatePdf": "Generate PDF",
+      "viewPdf": "View PDF",
+      "website": "Website",
+      "notes": "Notes",
+      "contactsTitle": "Contacts",
+      "noContacts": "No contacts yet.",
+      "contactNamePlaceholder": "Name",
+      "contactRolePlaceholder": "Job title",
+      "contactPhonePlaceholder": "Phone",
+      "contactEmailPlaceholder": "Email",
+      "addContact": "Add contact",
+      "dealsTitle": "Deals",
+      "noDeals": "No deals yet.",
+      "activityTitle": "Activity",
+      "noActivity": "No activity yet.",
+      "activityPlaceholder": "Add a note…",
+      "addActivity": "Add"
+    },
+    "pipeline": {
+      "title": "Pipeline",
+      "subtitle": "Every deal, grouped by stage. Drag a card to move it.",
+      "empty": "No deals in this stage.",
+      "totalValue": "Total value",
+      "noValue": "No value entered",
+      "noContact": "No contact assigned",
+      "margin": "Margin",
+      "addedToday": "Added today",
+      "daysInStage": "{count} days in this stage",
+      "moving": "Moving…"
+    },
+    "activities": {
+      "title": "Activities",
+      "subtitle": "Notes, calls, emails, and meetings across every company.",
+      "noCompany": "No company",
+      "typeNote": "Note",
+      "typeCall": "Call",
+      "typeEmail": "Email",
+      "typeMeeting": "Meeting",
+      "typeShort": {
+        "note": "Note",
+        "call": "Call",
+        "email": "Email",
+        "meeting": "Meeting"
+      },
+      "contentPlaceholder": "What happened, or what needs following up?",
+      "add": "Add activity",
+      "filter": {
+        "pending": "Pending",
+        "done": "Done",
+        "all": "All"
+      },
+      "empty": "Nothing here."
     }
   },
   "chatbot": {
@@ -569,7 +591,7 @@
     "quickServicesPrompt": "What eye care services do you offer?",
     "quickTourism": "Health tourism",
     "quickTourismPrompt": "I am an international patient, how does health tourism work?",
-    "error": "Sorry, something went wrong. Please call +355 42 337777.",
+    "error": "Sorry, something went wrong. Please call +355 67 600 8778.",
     "rateLimit": "Too many messages, please wait a moment or call us directly."
   }
 }

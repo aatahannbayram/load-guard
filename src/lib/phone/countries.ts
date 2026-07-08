@@ -11,17 +11,17 @@ export function countryFlag(iso: string): string {
   ).join("");
 }
 
-/** Common dial codes for See Well patients — Albania first, then neighbours & health tourism markets */
+/** Dial codes for Load Guard Solutions' export markets — Europe, MENA, and North America */
 export const PHONE_COUNTRIES: PhoneCountry[] = [
-  { iso: "AL", name: "Albania", dialCode: "+355" },
+  { iso: "US", name: "United States", dialCode: "+1" },
   { iso: "TR", name: "Türkiye", dialCode: "+90" },
   { iso: "XK", name: "Kosovo", dialCode: "+383" },
   { iso: "MK", name: "North Macedonia", dialCode: "+389" },
+  { iso: "AL", name: "Albania", dialCode: "+355" },
   { iso: "GR", name: "Greece", dialCode: "+30" },
   { iso: "IT", name: "Italy", dialCode: "+39" },
   { iso: "DE", name: "Germany", dialCode: "+49" },
   { iso: "GB", name: "United Kingdom", dialCode: "+44" },
-  { iso: "US", name: "United States", dialCode: "+1" },
   { iso: "CA", name: "Canada", dialCode: "+1" },
   { iso: "FR", name: "France", dialCode: "+33" },
   { iso: "NL", name: "Netherlands", dialCode: "+31" },
@@ -61,12 +61,12 @@ export function getPhoneCountry(iso: string): PhoneCountry {
 
 export function defaultPhoneCountryIso(locale: string): string {
   if (locale === "tr") return "TR";
-  return "AL";
+  return "US";
 }
 
 export function parsePhoneNumber(
   full: string,
-  fallbackIso = "AL",
+  fallbackIso = "US",
 ): { iso: string; dialCode: string; local: string } {
   const trimmed = full.trim();
   const fallback = getPhoneCountry(fallbackIso);

@@ -15,8 +15,6 @@ import { RelatedContent } from "@/components/content/related-content";
 import { RichTextBody } from "@/components/content/rich-text-body";
 import { lexicalToBlocks } from "@/lib/richtext";
 import { getMediaAlt, getMediaUrl } from "@/lib/media";
-import { CLINIC_BANNERS } from "@/lib/visual-assets";
-import type { Doctor } from "@/payload-types";
 
 export const dynamicParams = true;
 export const revalidate = 3600;
@@ -35,7 +33,7 @@ export async function generateMetadata({
   if (!post) return {};
   const title = post.seo?.metaTitle ?? post.title;
   const description = post.seo?.metaDescription ?? undefined;
-  const image = getMediaUrl(post.cover, "card") ?? CLINIC_BANNERS.reception;
+  const image = getMediaUrl(post.cover, "card") ?? undefined;
   return buildLocaleMetadata({
     locale,
     path: `/blog/${slug}`,
@@ -43,6 +41,7 @@ export async function generateMetadata({
     description,
     image,
     type: "article",
+    titleMode: "template",
   });
 }
 
@@ -65,7 +64,6 @@ export default async function BlogPostPage({
     post.id,
   );
   const coverUrl = getMediaUrl(post.cover, "hero");
-  const author = typeof post.author === "object" ? (post.author as Doctor) : null;
   const date = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString(locale, {
         year: "numeric",
@@ -74,14 +72,14 @@ export default async function BlogPostPage({
       })
     : null;
 
-  const metaLine = [post.category ? tCategories(post.category) : null, date, author?.name]
+  const metaLine = [post.category ? tCategories(post.category) : null, date, post.authorName]
     .filter(Boolean)
     .join(" · ");
 
   return (
     <SiteShell locale={locale as Locale}>
       <DetailHero
-        imageSrc={coverUrl ?? CLINIC_BANNERS.examHuvitz}
+        imageSrc={coverUrl ?? undefined}
         imageAlt={getMediaAlt(post.cover, post.title)}
         eyebrow={metaLine || undefined}
         title={post.title}
@@ -92,7 +90,7 @@ export default async function BlogPostPage({
         <Breadcrumbs
           items={[
             { label: tNav("home"), href: "/" },
-            { label: tNav("blog"), href: "/blog" },
+            { label: tNav("resources"), href: "/blog" },
             { label: post.title },
           ]}
         />

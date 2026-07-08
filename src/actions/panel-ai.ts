@@ -43,7 +43,7 @@ async function guardPanelAi(): Promise<
   { ok: true } | { ok: false; errorKey: PanelAiState["errorKey"] }
 > {
   const user = await getPanelUser();
-  if (!user || (user.role !== "admin" && user.role !== "editor")) {
+  if (!user || (user.role !== "admin" && user.role !== "sales")) {
     return { ok: false, errorKey: "unauthorized" };
   }
   if (!isAiConfigured()) {

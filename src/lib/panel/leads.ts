@@ -1,108 +1,66 @@
-import { getPanelPayloadReq } from "@/lib/panel/auth";
-import { doctorAssignedWhere } from "@/lib/panel/query-scope";
-import type { Appointment, HealthTourismRequest } from "@/payload-types";
-import type { RecentRequest } from "@/lib/panel/dashboard";
-import {
-  extractCrm,
-  extractFinancial,
-  leadStageOrder,
-  type LeadStage,
-} from "@/lib/panel/finance";
-import type { LeadCard, LeadsPipeline } from "@/lib/panel/lead-pipeline";
+import { companyName, contactName, DEAL_STAGES, getAllDeals, type DealStage } from "@/lib/panel/crm-data";
+import type { Deal } from "@/payload-types";
 
-export type { LeadCard, LeadsPipeline } from "@/lib/panel/lead-pipeline";
+export type DealRow = {
+  id: number;
+  title: string;
+  companyId: number | null;
+  companyLabel: string;
+  contactLabel?: string;
+  stage: DealStage;
+  valueUsd: number | null;
+  costUsd: number | null;
+  marginUsd: number | null;
+  containerCount: number | null;
+  incoterm: string | null;
+  expectedCloseDate: string | null;
+  source: string | null;
+  createdAt: string;
+};
 
-function mapLead(
-  doc: Appointment | HealthTourismRequest,
-  type: RecentRequest["type"],
-): LeadCard {
-  const assignedDoctor = doc.assignedDoctor;
-  const doctorName =
-    assignedDoctor && typeof assignedDoctor !== "number" ? assignedDoctor.name : undefined;
-  const service = doc.service;
-  const serviceTitle =
-    service && typeof service !== "number" ? service.title : undefined;
-
+function toRow(deal: Deal): DealRow {
   return {
-    id: `${type}-${doc.id}`,
-    collectionId: doc.id,
-    type,
-    name: `${doc.firstName} ${doc.lastName}`,
-    phone: doc.phone,
-    status: doc.status,
-    source: doc.source ?? undefined,
-    createdAt: doc.createdAt,
-    preferredDate: doc.preferredDate,
-    country: type === "health-tourism" ? (doc as HealthTourismRequest).country : undefined,
-    serviceTitle,
-    doctorName,
-    assignedDoctorId:
-      typeof assignedDoctor === "number"
-        ? assignedDoctor
-        : assignedDoctor
-          ? assignedDoctor.id
-          : null,
-    ...extractFinancial(doc),
-    ...extractCrm(doc),
+    id: deal.id,
+    title: deal.title,
+    companyId:
+      deal.company && typeof deal.company !== "number"
+        ? deal.company.id
+        : ((deal.company as number) ?? null),
+    companyLabel: companyName(deal.company),
+    contactLabel: contactName(deal.contact),
+    stage: deal.stage as DealStage,
+    valueUsd: deal.valueUsd ?? null,
+    costUsd: deal.costUsd ?? null,
+    marginUsd:
+      deal.valueUsd != null && deal.costUsd != null ? deal.valueUsd - deal.costUsd : null,
+    containerCount: deal.containerCount ?? null,
+    incoterm: deal.incoterm ?? null,
+    expectedCloseDate: deal.expectedCloseDate ?? null,
+    source: deal.source ?? null,
+    createdAt: deal.createdAt,
   };
 }
 
-async function findAll<T>(
-  collection: "appointments" | "health-tourism-requests",
-) {
-  const { payload, req, user } = await getPanelPayloadReq();
-  const scopeWhere = doctorAssignedWhere(user);
-  const docs: T[] = [];
-  let page = 1;
-  let hasNextPage = true;
-  while (hasNextPage) {
-    const result = await payload.find({
-      collection,
-      req,
-      ...(scopeWhere ? { where: scopeWhere } : {}),
-      limit: 100,
-      page,
-      depth: 1,
-      sort: "-createdAt",
-    });
-    docs.push(...(result.docs as T[]));
-    hasNextPage = result.hasNextPage;
-    page += 1;
+/** Lead Inbox: deals still at the inquiry stage. */
+export async function getInquiryDeals(): Promise<DealRow[]> {
+  const deals = await getAllDeals({ stage: { equals: "inquiry" } });
+  return deals.map(toRow);
+}
+
+export type DealsPipeline = Record<DealStage, DealRow[]>;
+
+/** Pipeline / Kanban: every deal, grouped by stage. */
+export async function getDealsPipeline(): Promise<DealsPipeline> {
+  const deals = await getAllDeals();
+  const pipeline = DEAL_STAGES.reduce((acc, stage) => {
+    acc[stage] = [];
+    return acc;
+  }, {} as DealsPipeline);
+
+  for (const deal of deals) {
+    const row = toRow(deal);
+    if (row.stage in pipeline) pipeline[row.stage].push(row);
   }
-  return docs;
-}
 
-export async function getLeadsPipeline(): Promise<LeadsPipeline> {
-  const [appointments, healthTourism] = await Promise.all([
-    findAll<Appointment>("appointments"),
-    findAll<HealthTourismRequest>("health-tourism-requests"),
-  ]);
-
-  const all: LeadCard[] = [
-    ...appointments.map((d) => mapLead(d, "appointment")),
-    ...healthTourism.map((d) => mapLead(d, "health-tourism")),
-  ].filter((l) => l.status !== "cancelled" && l.leadStage !== "lost");
-
-  const stages = leadStageOrder.reduce(
-    (acc, stage) => {
-      acc[stage] = all
-        .filter((l) => l.leadStage === stage)
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      return acc;
-    },
-    {} as Record<LeadStage, LeadCard[]>,
-  );
-
-  const today = new Date().toISOString().slice(0, 10);
-  const overdueFollowUps = all.filter(
-    (l) => l.followUpDate && l.followUpDate.slice(0, 10) < today && l.leadStage !== "won",
-  );
-  const highPriority = all.filter((l) => l.leadPriority === "high" && l.leadStage !== "won");
-
-  return {
-    stages,
-    overdueFollowUps,
-    highPriority,
-    totalActive: all.length,
-  };
+  return pipeline;
 }

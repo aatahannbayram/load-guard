@@ -1,35 +1,28 @@
 type FaqItem = { question: string; answer: string };
 
-type MedicalBusinessJsonLdProps = {
+type OrganizationJsonLdProps = {
   name?: string;
   url?: string;
   description?: string;
   telephone?: string;
-  addressLocality?: string;
-  addressCountry?: string;
+  email?: string;
 };
 
-export function MedicalBusinessJsonLd({
-  name = "See Well Eye Clinic",
+export function OrganizationJsonLd({
+  name = "Load Guard Solutions",
   url,
-  description = "Advanced eye care, eye surgery and oculoplastic aesthetics in Tirana, Albania.",
-  telephone = "+35542337777",
-  addressLocality = "Tirana",
-  addressCountry = "AL",
-}: MedicalBusinessJsonLdProps) {
+  description,
+  telephone,
+  email,
+}: OrganizationJsonLdProps) {
   const data = {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": "Organization",
     name,
     url,
     description,
-    telephone,
-    medicalSpecialty: "Ophthalmology",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality,
-      addressCountry,
-    },
+    ...(telephone ? { telephone } : {}),
+    ...(email ? { email } : {}),
   };
 
   return (

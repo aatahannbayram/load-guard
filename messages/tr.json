@@ -1,227 +1,104 @@
 {
   "common": {
-    "brand": "See Well",
-    "tagline": "Okülofasiyal, Yüz & Göz Estetiği",
-    "bookAppointment": "Randevu Al",
-    "bookShort": "Randevu",
-    "ourServices": "Hizmetlerimiz",
-    "learnMore": "Daha fazla",
-    "trustLine": "13+ yıl · 36.000+ göz operasyonu · Blloku, Tiran"
+    "brand": "Load Guard Solutions",
+    "tagline": "Konteyner ve TIR yüklerini taşıma sırasında kaymaya karşı sabitleyen şişme hava yastıkları.",
+    "requestQuote": "Teklif İsteyin",
+    "bookAppointment": "Teklif İsteyin",
+    "learnMore": "Daha fazla bilgi"
   },
   "nav": {
     "home": "Ana Sayfa",
+    "solutions": "Çözümler",
+    "products": "Ürünler",
     "about": "Hakkımızda",
-    "services": "Hizmetler",
-    "doctors": "Doktorlar",
-    "healthTourism": "Sağlık Turizmi",
-    "blog": "Blog",
+    "resources": "Kaynaklar",
     "contact": "İletişim",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
     "mobileMenu": "Ana menü"
   },
   "hero": {
-    "titleStart": "İyi",
-    "titleAccent": "görüyor",
-    "titleEnd": "musunuz?",
-    "subtitle": "See Well'de emin olun. Blloku, Tiran'ın kalbinde deneyimli Türk ve Arnavut uzmanlarımız ileri tanı, göz cerrahisi ve okülofasiyal bakım sunar."
+    "eyebrow": "Şişme Yük Sabitleme Yastığı — Üretici ve İhracatçı",
+    "titleStart": "Her Yükü",
+    "titleAccent": "Koruyoruz.",
+    "subtitle": "Konteyner ve TIR yüklerindeki boşlukları dolduran, yükün taşıma sırasında kaymasını önleyen şişme hava yastıkları — gönderiniz yola çıktığı gibi varır.",
+    "ctaQuote": "Teklif İsteyin",
+    "ctaCatalog": "Katalog İndir"
   },
   "home": {
-    "metaTitle": "See Well | Okülofasiyal, Yüz & Göz Estetiği — Tiran",
-    "metaDescription": "Blloku, Tiran'da ileri göz muayenesi, cerrahi ve okülofasiyal estetik. 13+ yıl, 36.000+ operasyon, Türk uzman kadro.",
-    "stats": {
-      "years": "Yıllık deneyim",
-      "yearsValue": "13+",
-      "yearsHint": "2011'den beri Tiran'da güvenilir göz bakımı",
-      "doctors": "Göz doktoru",
-      "doctorsHint": "Türk ve Arnavut oftalmoloji uzmanları",
-      "branches": "Lokasyon",
-      "branchesValue": "2",
-      "branchesHint": "Tiran kliniği ve Türkiye partner ağı",
-      "operations": "Göz operasyonu",
-      "operationsValue": "36.000+",
-      "operationsHint": "Kuruluştan bu yana koordine edilen operasyonlar"
-    },
-    "services": {
-      "eyebrow": "Tedavi alanlarımız",
-      "title": "Eksiksiz göz sağlığı,",
-      "titleAccent": "tek güvenilir klinik.",
-      "subtitle": "Rutin muayeneden ileri cerrahiye ve okülofasiyal estetiğe, modern teknoloji ve Türk uzman ekibiyle.",
-      "viewAll": "Tüm hizmetleri gör",
-      "categoryCounts": "{examination} muayene · {surgery} cerrahi · {oculofacial} estetik tedavi",
-      "categories": {
-        "examination": "Muayene & Testler",
-        "surgery": "Göz Cerrahileri",
-        "oculofacial": "Okülofasiyal & Estetik"
+    "metaTitle": "Load Guard Solutions | Konteyner Yükleri için Şişme Hava Yastıkları",
+    "metaDescription": "Konteyner ve TIR yüklerini taşıma sırasında kaymaya ve hasara karşı sabitleyen şişme hava yastıkları. Teklif alın veya ücretsiz numune isteyin.",
+    "solutionsByMode": {
+      "eyebrow": "Taşıma moduna göre çözümler",
+      "title": "Her taşıma modunun riskine göre tasarlandı",
+      "subtitle": "Karayolu, deniz, demiryolu ve hava taşımacılığı yükü farklı şekillerde zorlar. Yastıklarımız her risk için ayrı tasarlandı.",
+      "road": {
+        "title": "Karayolu",
+        "risk": "Ani frenler ve sürekli titreşim, sabitlenmemiş paletlerin kaymasına ve çarpışmasına neden olur.",
+        "solution": "Paletler arasındaki boşluğu doldurarak yükün her duruş ve dönüşte sabit kalmasını sağlar."
+      },
+      "sea": {
+        "title": "Deniz",
+        "risk": "Haftalarca süren yalpalama ve dalgalanma, konteyner içindeki yükü gevşetir.",
+        "solution": "Yüksek basınçlı, çok katlı yastıklar sefer boyunca sabitleme gücünü korur."
+      },
+      "rail": {
+        "title": "Demiryolu",
+        "risk": "Vagon kenetlenme darbeleri tüm yüke ani bir şok iletir.",
+        "solution": "Darbeyi temas noktasında emer, yüke aktarmaz."
+      },
+      "air": {
+        "title": "Hava",
+        "risk": "Türbülans ve hızlı basınç değişimleri sıkı istiflenmiş yükleri bile gevşetebilir.",
+        "solution": "Anlamlı bir ağırlık eklemeden yükü sıkı tutan hafif yastıklar."
       }
     },
-    "doctors": {
-      "eyebrow": "Ekibimiz",
-      "title": "Detayı gören",
-      "titleAccent": "uzmanlar.",
-      "subtitle": "Dr. Rubin Topi liderliğinde Türk ve Arnavut ekibimiz, bakımınızın her aşamasını kapsar.",
-      "viewAll": "Ekibi tanıyın",
-      "viewProfile": "Profili görüntüle"
+    "trust": {
+      "eyebrow": "Üreticilerin bize güven nedeni",
+      "title": "İhracata hazır, gerçek sertifikalarla desteklenmiş",
+      "subtitle": "Burada yalnızca sahip olduğumuz üretim bilgileri ve sertifikalar gösterilir.",
+      "capacityLabel": "Üretim kapasitesi",
+      "certificationsLabel": "Sertifikalar",
+      "sampleTitle": "Yastığın yükünüze uygun olduğundan emin değil misiniz?",
+      "sampleSubtitle": "Sipariş vermeden önce ücretsiz numune isteyin ve kendi yükünüzde test edin.",
+      "sampleCta": "Ücretsiz Numune İsteyin"
     },
-    "testimonials": {
-      "eyebrow": "Hasta hikayeleri",
-      "title": "Tiran'da ve",
-      "titleAccent": "ötesinde güvenilen.",
-      "ratingValue": "4.9",
-      "ratingSuffix": "/ 5",
-      "ratingSummary": "Hastalar net iletişim, modern olanaklar ve ilgili takibi takdir ediyor.",
-      "googleRatingLabel": "Google puanı",
-      "viewAll": "Randevu alın",
-      "carouselLabel": "Hasta yorumları",
-      "items": [
-        {
-          "quote": "İlk aramadan kontrole kadar profesyonel bir süreç. Ekip katarakt ameliyatımın her adımını net bir şekilde anlattı.",
-          "author": "A.M.",
-          "detail": "Katarakt ameliyatı · Tiran · 2024"
-        },
-        {
-          "quote": "Konsültasyon için yurt dışından geldim. Klinik modern, düzenli ve ekip süreç boyunca kendimi güvende hissettirdi.",
-          "author": "E.K.",
-          "detail": "Sağlık turizmi · 2024"
-        },
-        {
-          "quote": "Dr. Topi ve ekibi ilgili ve titizdi. Baskı olmadan dürüst yönlendirme yapılmasını takdir ettim.",
-          "author": "L.P.",
-          "detail": "Göz muayenesi · Arnavutluk · 2025"
-        }
-      ]
-    },
-    "healthTourism": {
-      "badge": "Uluslararası hastalar",
-      "title": "Sağlık hizmetleri için Arnavutluk'a mı geliyorsunuz?",
-      "subtitle": "Göz sağlığı ve plastik cerrahi dahil; Tiran'a gelen hastalar için konsültasyon, tedavi planlaması ve takip koordinasyonu. İngilizce konuşan ekip, Blloku'da merkezi konum.",
-      "cta": "Ekibimizle iletişime geçin",
-      "imageAlt": "See Well kliniği resepsiyon alanı, Tiran"
-    },
-    "location": {
-      "eyebrow": "Bizi ziyaret edin",
-      "title": "Blloku'nun kalbinde",
-      "subtitle": "Tiran merkezinden yürüyerek kolayca ulaşılabilir, Ibrahim Rugova caddesinde Cioccolatitaliani yanı.",
-      "directions": "Google Maps'te aç",
-      "bloku": "Blloku · Tiran"
-    },
-    "video": {
-      "eyebrow": "See Well içinden",
-      "title": "Kliniğimize ve bakım anlayışımıza bir bakış",
-      "subtitle": "Muayene odalarımızı, uzman ekibimizi ve Tiran merkezinde hastaların deneyimlediği sakin, modern ortamı keşfedin.",
-      "play": "Klinik videosunu izle",
-      "posterAlt": "See Well Göz Kliniği video önizlemesi, Tiran'da muayene ve hasta bakımı"
-    },
-    "galleryStrip": {
-      "ariaLabel": "Klinik galerisi",
-      "photos": [
-        { "alt": "See Well'de hasta göz muayenesi" },
-        { "alt": "Modern oftalmoloji muayene odası" },
-        { "alt": "See Well uzman tıbbi ekibi" }
-      ]
-    },
-    "storyParallax": {
-      "slides": [
-        {
-          "subheading": "Uzmanlık",
-          "heading": "Her göz için",
-          "headingAccent": "özenli bakım.",
-          "contentTitle": "2011'den beri Tiran'da güvenilir oftalmoloji",
-          "contentP1": "Dr. Rubin Topi liderliğindeki Türk ve Arnavut ekibimiz; muayeneden katarakt, glokom ve refraktif cerrahiye kadar tüm tedavi yolculuğunuzu tek çatı altında yönetir.",
-          "contentP2": "Her konsültasyonda net açıklama, dürüst yönlendirme ve baskısız karar süreci, hastalarımızın en çok takdir ettiği üç şey.",
-          "cta": "Hizmetlerimizi keşfedin"
-        },
-        {
-          "subheading": "Teknoloji",
-          "heading": "Modern teşhis,",
-          "headingAccent": "güvenli cerrahi.",
-          "contentTitle": "Güncel cihazlar ve kanıta dayalı protokoller",
-          "contentP1": "Excimer lazer, ileri görüntüleme ve ameliyathane altyapımız; tanıdan operasyona kadar her adımda hassasiyet ve güvenlik sağlar.",
-          "contentP2": "Tedavi planınız kişiselleştirilir, gereksiz prosedür önerilmez, ihtiyacınız olan bakım zamanında ve şeffaf biçimde sunulur.",
-          "cta": "Randevu alın"
-        },
-        {
-          "subheading": "Uluslararası",
-          "heading": "Dünyadan gelen",
-          "headingAccent": "hastalara özel.",
-          "contentTitle": "Sağlık turizmi koordinasyonu",
-          "contentP1": "Yurt dışından gelen hastalar için İngilizce iletişim, seyahat planlaması, tedavi takvimi ve operasyon sonrası destek, Blloku'nun merkezindeki kliniğimizden.",
-          "contentP2": "Her yıl 20'den fazla ülkeden hastayı koordine ediyoruz; ilk mesajdan taburcu sonrası takibe kadar yanınızdayız.",
-          "cta": "Sağlık turizmi"
-        }
-      ]
-    },
-    "process": {
-      "eyebrow": "Süreç",
-      "title": "İlk mesajdan takibe kadar",
-      "subtitle": "Randevu talebinden konsültasyona ve tedavi sonrası desteğe, her adımda yanınızdayız.",
-      "steps": [
-        {
-          "title": "İhtiyaçlarınızı paylaşın",
-          "description": "Tedavi ilginizi, seyahat tarihlerinizi ve tıbbi özetinizi iletin, koordinatörlerimiz kısa sürede dönüş yapar."
-        },
-        {
-          "title": "Ziyaretinizi planlayın",
-          "description": "Konsültasyon ve muayene randevunuzu planlarız; seyahat öncesi belgeleri birlikte hazırlarız."
-        },
-        {
-          "title": "Tiran'da tedavi",
-          "description": "Türk–Arnavut uzman ekibimiz ve modern tanı cihazlarımızla See Well'de bakımınızı sürdürürüz."
-        },
-        {
-          "title": "Koordineli takip",
-          "description": "Taburcu sonrası rehberlik ve gerekirse partner tesis koordinasyonu ile süreci tamamlarız."
-        }
-      ]
-    },
-    "healthTourismProcess": {
-      "eyebrow": "Sağlık turizmi",
-      "title": "Sağlık turizmi süreci",
-      "subtitle": "İlk değerlendirmeden ikinci görüşe ve size özel tedavi planına kadar uluslararası hasta yolculuğunuzun her adımında yanınızdayız.",
-      "cta": "Sağlık turizmi hakkında",
-      "imageAlt": "See Well'de modern klinik değerlendirme ve tanı",
-      "imageCaption": "Kapsamlı değerlendirme ve tedavi planı, kişisel sağlık turizmi paketinizin temelini oluşturur.",
-      "steps": [
-        {
-          "title": "See Well'de ilk değerlendirme",
-          "description": "Uzman ekibimiz kapsamlı sağlık değerlendirmesi yapar; öykü alınır, gerekli muayene ve tanı testleri uygulanır."
-        },
-        {
-          "title": "Uzman ikinci görüş",
-          "description": "Bulgular, partner merkezlerimizdeki alanında uzman hekimlerle paylaşılır; uluslararası standartlarda ikinci görüş alınır."
-        },
-        {
-          "title": "Tedavi planı ve teklif",
-          "description": "Kesin tanı ve en uygun tedavi yöntemi belirlendikten sonra seyahat, konaklama ve takip adımlarını içeren detaylı paket hazırlanır."
-        }
-      ]
+    "exportInfo": {
+      "eyebrow": "İhracatı kolaylaştırıyoruz",
+      "title": "MOQ, teslim süresi ve teslim şekli baştan net",
+      "subtitle": "Sipariş verdikten sonra sürpriz yok — hangi şartlarla gönderim yapacağınız ilk teklifte netleşir.",
+      "moqLabel": "Minimum Sipariş Miktarı",
+      "leadTimeLabel": "Teslim Süresi",
+      "incotermsLabel": "Teslim Şekli",
+      "specsLabel": "Doğru boyutu seçmek",
+      "specsCopy": "Yastığı, yükünüz ile konteyner duvarları arasındaki boşlukla eşleştirin — tüm teknik özellikler Ürünler sayfasında.",
+      "specsLink": "Ürün özelliklerini görüntüle",
+      "catalogLink": "Tüm kataloğu indir"
     },
     "faq": {
       "eyebrow": "SSS",
-      "title": "Sık sorulan sorular",
-      "subtitle": "Randevu, tedavi ve uluslararası hasta süreci hakkında en çok merak edilenler.",
+      "title": "Sıkça sorulan sorular",
+      "subtitle": "Yük sabitleme yastıkları, numuneler ve sipariş süreci hakkında sık sorulan sorular.",
       "items": [
         {
-          "question": "Randevu almak için ne yapmalıyım?",
-          "answer": "İletişim formunu doldurmanız veya +355 42 337777 numarasını aramanız yeterli. Ekibimiz uygun saat için sizinle iletişime geçer."
+          "question": "Dunnage bag (yük sabitleme yastığı) ne işe yarar?",
+          "answer": "Konteyner veya TIR içindeki yük birimleri arasına yerleştirilen şişme bir hava yastığıdır. Boş alanı doldurarak yükün taşıma sırasında kaymasını veya çarpışmasını önler."
         },
         {
-          "question": "İlk muayenede neler olur?",
-          "answer": "Göz sağlığı öykünüz alınır, görme keskinliği ve gerekli tanı testleri uygulanır. Sonuçlar açık bir dille anlatılır ve tedavi seçenekleri birlikte değerlendirilir."
+          "question": "Ücretsiz numune sağlıyor musunuz?",
+          "answer": "Evet, teklif formu üzerinden bize ulaşın, ekibimiz değerlendirmeniz için ücretsiz numune ayarlasın."
         },
         {
-          "question": "Yurt dışından gelen hastalar için destek var mı?",
-          "answer": "Evet. İngilizce iletişim, seyahat planlaması, tedavi takvimi ve operasyon sonrası takip koordinasyonu sunuyoruz."
-        },
-        {
-          "question": "Hangi dillerde hizmet veriyorsunuz?",
-          "answer": "Türkçe, Arnavutça ve İngilizce. Ekibimiz uluslararası hastalarla düzenli çalışmaktadır."
-        },
-        {
-          "question": "Sigorta veya ödeme seçenekleri nelerdir?",
-          "answer": "Konsültasyon sırasında tedavi planınız ve ödeme seçenekleri şeffaf biçimde paylaşılır. Detaylar için randevu öncesinde bize ulaşabilirsiniz."
+          "question": "Hangi pazarlara ihracat yapıyorsunuz?",
+          "answer": "Öncelikli olarak Avrupa, MENA ve ABD'deki müşterilere hizmet veriyoruz; dünya çapında gönderim yapılabilir."
         }
       ]
+    },
+    "location": {
+      "eyebrow": "Bize ulaşın",
+      "title": "Bir sonraki sevkiyatınızı güvence altına almaya hazır mısınız?",
+      "subtitle": "Yükünüz ve güzergahınız hakkında bilgi verin — ekibimiz fiyat ve teslim süresiyle size dönsün.",
+      "cta": "Teklif İsteyin"
     }
   },
   "pages": {
@@ -292,7 +169,7 @@
         },
         {
           "title": "Deneyimli uzman ekip",
-          "description": "13+ yıllık oftalmoloji deneyimi, Türk cerrahlar ve uluslararası hastalar için İngilizce koordinatörler."
+          "description": "7+ yıllık oftalmoloji deneyimi, Türk cerrahlar ve uluslararası hastalar için İngilizce koordinatörler."
         },
         {
           "title": "Koordineli cerrahi yollar",
@@ -303,39 +180,22 @@
       "cta": "Konsültasyon randevusu alın"
     },
     "contactVisual": {
-      "map": {
-        "eyebrow": "Bizi bulun",
-        "title": "Merkezi Blloku, kolay ulaşım",
-        "subtitle": "See Well, Ibrahim Rugova caddesinde Cioccolatitaliani yanında, Tiran merkezinden kısa yürüyüş mesafesinde.",
-        "iframeTitle": "See Well Göz Kliniği konumu, Google Maps",
-        "openMaps": "Google Maps'te yol tarifi al"
-      },
-      "hours": {
-        "title": "Çalışma saatleri"
-      },
-      "contact": {
-        "title": "İletişim"
-      },
-      "photos": {
-        "exteriorAlt": "See Well Göz Kliniği dış cephe, Blloku, Tiran",
-        "interiorAlt": "See Well kliniği resepsiyon ve bekleme alanı",
-        "examAlt": "See Well kliniğinde göz muayene odası"
-      }
+      "eyebrow": "İletişim",
+      "title": "Ekibimize doğrudan ulaşın"
     },
     "blog": {
-      "metaTitle": "Blog",
-      "metaDescription": "See Well'den göz sağlığı makaleleri, tedavi rehberleri ve klinik haberleri.",
-      "title": "Blog & makaleler",
-      "subtitle": "Göz sağlığı, tedaviler ve Tiran'daki kliniğimizi ziyaret hakkında pratik rehberler.",
-      "back": "Tüm makaleler",
-      "readArticle": "Makaleyi oku",
-      "empty": "Henüz yayınlanmış makale yok.",
+      "metaTitle": "Kaynaklar",
+      "metaDescription": "Load Guard Solutions'tan yük sabitleme ve şişme yük sabitleme yastıkları üzerine rehberler, vaka çalışmaları ve sektör haberleri.",
+      "title": "Kaynaklar",
+      "subtitle": "Yük sabitleme üzerine rehberler, vaka çalışmaları ve sektör haberleri.",
+      "back": "Tüm yazılar",
+      "readArticle": "Yazıyı oku",
+      "empty": "Henüz yayınlanmış yazı yok.",
       "categories": {
-        "eye-health": "Göz Sağlığı",
-        "treatments": "Tedaviler",
-        "aesthetics": "Estetik",
-        "health-tourism": "Sağlık Turizmi",
-        "news": "Klinik Haberleri"
+        "industry-news": "Sektör Haberleri",
+        "guides": "Rehberler",
+        "case-studies": "Vaka Çalışmaları",
+        "company-news": "Şirket Haberleri"
       }
     },
     "departments": {
@@ -346,95 +206,131 @@
       "relatedServices": "İlgili hizmetler"
     },
     "detail": {
-      "ctaTitle": "Randevu almaya hazır mısınız?",
-      "ctaSubtitle": "Talep gönderin, ekibimiz randevunuzu onaylasın.",
-      "relatedServices": "İlgili hizmetler",
-      "relatedDoctors": "Diğer uzmanlar",
+      "ctaTitle": "Teklif almaya hazır mısınız?",
+      "ctaSubtitle": "Yük bilgilerinizi gönderin, ekibimiz fiyat ve teslim süresiyle size dönsün.",
+      "relatedServices": "İlgili çözümler",
+      "relatedDoctors": "Diğer kaynaklar",
       "relatedPosts": "İlgili yazılar",
       "readMore": "Devamını oku"
+    },
+    "eyebrow": {
+      "default": "Load Guard Solutions",
+      "about": "Hakkımızda",
+      "contact": "Bize Ulaşın"
+    },
+    "contact": {
+      "eyebrow": "Bize ulaşın",
+      "title": "Teklif İsteyin",
+      "subtitle": "Yükünüz, güzergahınız ve hacminiz hakkında bilgi verin — ekibimiz fiyat, teslim süresi ve teslim şekli seçenekleriyle size dönsün.",
+      "directTitle": "Doğrudan ulaşmak mı istiyorsunuz?",
+      "directSubtitle": "Satış ekibimiz mesai saatleri içinde telefon ve e-posta için müsait.",
+      "hoursTitle": "Çalışma saatleri"
+    },
+    "about": {
+      "eyebrow": "Load Guard Solutions Hakkında",
+      "title": "Yükünüz nasıl bıraktıysanız öyle varsın diye üretildi",
+      "subtitle": "Karayolu, deniz, demiryolu ve hava taşımacılığı için şişme yük sabitleme yastıkları üretiyor ve ihraç ediyoruz — sadece boşluk doldurmak için değil, yükü kaymaya karşı sabitlemek için tasarlandı.",
+      "photoAlt": "Perdeli bir TIR içinde paletli yükü sabitleyen şişme yük sabitleme yastıkları",
+      "missionEyebrow": "Odağımız",
+      "missionTitle": "İlk konteynerden sonuncusuna kadar ihracata hazır",
+      "missionBody": "Load Guard Solutions, Avrupa, MENA ve Amerika Birleşik Devletleri'ndeki üreticiler, forwarderlar ve lojistik ekipleriyle çalışır. Her yastık, ister iki saatlik bir TIR seferi ister üç haftalık bir deniz yolculuğu olsun, sevkiyatın tamamı boyunca sabitleme gücünü korumak üzere üretilir.",
+      "valuesEyebrow": "Nasıl çalışırız",
+      "valuesTitle": "Bizden ne bekleyebilirsiniz",
+      "values": [
+        {
+          "title": "Gerçek teknik özellikler, tahmin yok",
+          "body": "Her ürün listesinde gerçek ebat, kat sayısı ve basınç dayanımı yer alır — sipariş vermeden önce yastığı yükünüzle eşleştirin."
+        },
+        {
+          "title": "Hızlı yanıt veren satış ekibi",
+          "body": "Teklif talepleri gerçek bir yanıtla, fiyat, teslim süresi ve teslim şekli bilgisiyle karşılanır — otomatik jenerik yanıt değil."
+        },
+        {
+          "title": "Talep üzerine ücretsiz numune",
+          "body": "Yastığın yükünüze uygun olduğundan emin değil misiniz? Ücretsiz numune isteyin ve önce kendi yükünüzde test edin."
+        }
+      ],
+      "ctaTitle": "Sevkiyatınızı konuşmaya hazır mısınız?",
+      "ctaButton": "Teklif İsteyin"
+    },
+    "solutions": {
+      "eyebrow": "Taşıma moduna göre çözümler",
+      "title": "Her taşıma modunun riskine göre tasarlandı",
+      "subtitle": "Karayolu, deniz, demiryolu ve hava taşımacılığı yükü farklı şekillerde zorlar. İşte yastıklarımızın her risk için nasıl eşleştirildiği.",
+      "riskLabel": "Risk",
+      "solutionLabel": "Çözümümüz",
+      "road": {
+        "title": "Karayolu",
+        "risk": "Ani frenler, keskin dönüşler ve sürekli yol titreşimi, sabitlenmemiş paletlerin TIR içinde kaymasına ve çarpışmasına neden olur.",
+        "solution": "Yastıklar paletler ile TIR duvarları arasındaki boşluğu doldurarak yükün her duruş, dönüş ve çukurda sabit kalmasını sağlar."
+      },
+      "sea": {
+        "title": "Deniz",
+        "risk": "Açık denizde haftalarca süren yalpalama ve dalgalanma, özellikle uzun rotalarda konteyner içindeki yükü gevşetir.",
+        "solution": "Yüksek basınçlı, çok katlı yastıklar limandan limana tüm sefer boyunca sabitleme gücünü korur."
+      },
+      "rail": {
+        "title": "Demiryolu",
+        "risk": "Manevra sırasındaki vagon kenetlenme darbeleri, vagonun tüm uzunluğuna ani ve keskin bir şok iletir.",
+        "solution": "Yastıklar darbeyi temas noktasında emer, arkasındaki yüke aktarmaz."
+      },
+      "air": {
+        "title": "Hava",
+        "risk": "Uçuş sırasındaki türbülans ve hızlı basınç değişimleri, sıkı istiflenmiş hava kargo palletlerini bile gevşetebilir.",
+        "solution": "Hafif yastıklar, anlamlı bir ağırlık eklemeden yükü palet veya ULD içinde sabit tutar."
+      },
+      "galleryEyebrow": "Sahadan",
+      "galleryTitle": "Gerçek sevkiyatlar, gerçek yastıklar",
+      "galleryDeployment": "Perdeli bir TIR içinde paletli yükü sabitleyen yük sabitleme yastıkları.",
+      "galleryVoidFill": "Karışık paletler arasındaki boşluğu doldurarak taşıma sırasında hareketi durduran yastıklar.",
+      "galleryLineup": "Boş bir TIR içinde çeşitli boyutlarda yük sabitleme yastıkları.",
+      "galleryCloseup": "Renkli şişirme valfli blok, yastık ve tüp tipi yük sabitleme yastıkları.",
+      "ctaTitle": "Sevkiyatınıza hangi yastığın uygun olduğundan emin değil misiniz?",
+      "ctaButton": "Teklif İsteyin"
+    },
+    "products": {
+      "eyebrow": "Ürünler ve Teknik Özellikler",
+      "title": "Yükünüze uygun yük sabitleme yastıkları",
+      "subtitle": "Ebat, kat sayısı ve basınç dayanımlarını inceleyin, ardından teklif isteyin veya kendi yükünüzde test etmek için ücretsiz numune talep edin.",
+      "filterAll": "Tümü",
+      "mode": {
+        "road": "Karayolu",
+        "sea": "Deniz",
+        "rail": "Demiryolu",
+        "air": "Hava"
+      },
+      "sizeLabel": "Ebat",
+      "plyLabel": "Kat",
+      "pressureLabel": "Basınç",
+      "empty": "Bu filtreye uygun ürün henüz yok.",
+      "catalogLink": "Tüm kataloğu indir"
     }
   },
   "forms": {
-    "appointment": {
-      "title": "Randevu talebi",
-      "subtitle": "Bilgilerinizi doldurun; ekibimiz uygun bir saat için sizinle iletişime geçecek.",
-      "firstName": "Ad",
-      "lastName": "Soyad",
-      "phone": "Telefon",
-      "phoneCountryCode": "Ülke kodu",
-      "phonePlaceholder": "67 600 8778",
-      "email": "E-posta (isteğe bağlı)",
-      "service": "İlgilendiğiniz hizmet",
-      "servicePlaceholder": "Hizmet seçin (isteğe bağlı)",
-      "preferredDate": "Tercih edilen tarih",
-      "message": "Mesaj",
-      "messagePlaceholder": "Belirtileriniz veya sorularınız hakkında bilgi verin…",
-      "privacyNote": "Bilgileriniz güvenle saklanır ve yalnızca talebinize yanıt vermek için kullanılır.",
-      "privacyConsent": "Kişisel verilerimin işlenmesini kabul ediyorum:",
-      "privacyLink": "Gizlilik Politikası",
+    "quote": {
+      "nameLabel": "Ad Soyad",
+      "companyLabel": "Firma",
+      "countryLabel": "Ülke",
+      "emailLabel": "E-posta",
+      "phoneLabel": "Telefon / WhatsApp",
+      "phoneCountryLabel": "Ülke kodu",
+      "phonePlaceholder": "555 123 4567",
+      "productInterestLabel": "İlgilendiğiniz ürün",
+      "productInterestPlaceholder": "Taşıma modu seçin (opsiyonel)",
+      "productInterestRoad": "Karayolu",
+      "productInterestSea": "Deniz",
+      "productInterestRail": "Demiryolu",
+      "productInterestAir": "Hava",
+      "productInterestUnsure": "Henüz emin değilim",
+      "containerVolumeLabel": "Konteyner / sevkiyat hacmi",
+      "containerVolumePlaceholder": "örn. Ayda 2x 40ft konteyner",
+      "messageLabel": "Mesaj",
+      "consentLabel": "Kişisel verilerimin bu talebi yanıtlamak amacıyla işlenmesini kabul ediyorum.",
       "submit": "Talebi gönder",
       "submitting": "Gönderiliyor…",
-      "stepContact": "İletişim bilgileri",
-      "stepDetails": "Randevu detayları",
-      "stepConfirm": "Onay ve gönder",
-      "stepOf": "Adım {current} / {total}",
-      "next": "Devam",
-      "back": "Geri",
-      "sidebarTitle": "Neden See Well?",
-      "sidebar1": "Türk ve Arnavut uzman oftalmolog ekibi",
-      "sidebar2": "Merkezi Blloku konumu, Tiran",
-      "sidebar3": "Net iletişim, baskısız yönlendirme",
-      "callUs": "Hemen arayın",
-      "responseTime": "Taleplere genellikle 1 iş günü içinde dönüş yapılır.",
-      "success": "Teşekkürler, talebinizi aldık, en kısa sürede sizinle iletişime geçeceğiz.",
-      "error": "Bir sorun oluştu. Lütfen tekrar deneyin veya doğrudan arayın.",
-      "rateLimit": "Çok fazla istek gönderildi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
-      "errors": {
-        "firstName": "Lütfen adınızı girin.",
-        "lastName": "Lütfen soyadınızı girin.",
-        "phone": "Lütfen geçerli bir telefon numarası girin.",
-        "email": "Lütfen geçerli bir e-posta adresi girin.",
-        "country": "Lütfen ülkenizi girin.",
-        "service": "Lütfen geçerli bir hizmet seçin.",
-        "preferredDate": "Lütfen geçerli bir tarih girin.",
-        "message": "Mesaj çok uzun.",
-        "privacyConsent": "Devam etmek için gizlilik politikasını kabul etmelisiniz."
-      }
-    },
-    "healthTourism": {
-      "title": "Uluslararası hasta başvurusu",
-      "subtitle": "Seyahat planlarınızı ve tedavi ihtiyaçlarınızı paylaşın, koordinatörlerimiz sonraki adımlarla dönüş yapacak.",
-      "firstName": "Ad",
-      "lastName": "Soyad",
-      "country": "İkamet ülkesi",
-      "phone": "Telefon / WhatsApp",
-      "phoneCountryCode": "Ülke kodu",
-      "phonePlaceholder": "67 600 8778",
-      "email": "E-posta (isteğe bağlı)",
-      "service": "İlgilendiğiniz tedavi",
-      "servicePlaceholder": "Hizmet seçin (isteğe bağlı)",
-      "preferredDate": "Tercih edilen ziyaret tarihi",
-      "message": "Mesaj",
-      "messagePlaceholder": "Seyahat tarihleri, tıbbi özet veya sorularınız…",
-      "privacyNote": "Bilgileriniz güvenle saklanır ve yalnızca bakım koordinasyonu için kullanılır.",
-      "privacyConsent": "Kişisel verilerimin işlenmesini kabul ediyorum:",
-      "privacyLink": "Gizlilik Politikası",
-      "submit": "Başvuruyu gönder",
-      "submitting": "Gönderiliyor…",
-      "success": "Teşekkürler, uluslararası hasta ekibimiz en kısa sürede sizinle iletişime geçecek.",
-      "error": "Bir sorun oluştu. Tekrar deneyin veya info@seewell.com.al adresine yazın.",
-      "rateLimit": "Çok fazla istek gönderildi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
-      "errors": {
-        "firstName": "Lütfen adınızı girin.",
-        "lastName": "Lütfen soyadınızı girin.",
-        "phone": "Lütfen geçerli bir telefon numarası girin.",
-        "email": "Lütfen geçerli bir e-posta adresi girin.",
-        "country": "Lütfen ülkenizi girin.",
-        "service": "Lütfen geçerli bir hizmet seçin.",
-        "preferredDate": "Lütfen geçerli bir tarih girin.",
-        "message": "Mesaj çok uzun.",
-        "privacyConsent": "Devam etmek için gizlilik politikasını kabul etmelisiniz."
-      }
+      "successMessage": "Teşekkürler — satış ekibimiz kısa süre içinde fiyat ve teslim süresiyle size dönecek.",
+      "errorMessage": "Bir şeyler ters gitti. Lütfen birazdan tekrar deneyin.",
+      "rateLimitMessage": "Çok fazla istek gönderildi. Lütfen birkaç dakika bekleyip tekrar deneyin."
     }
   },
   "a11y": {
@@ -444,15 +340,9 @@
     "clinicStory": "Klinik hikayesi"
   },
   "footer": {
-    "address": "Rruga Ibrahim Rugova, Bllok (Cioccolatitaliani yanı), 1019 Tiran, Arnavutluk",
-    "phone": "+355 42 337777",
-    "mobile": "+355 67 600 8778",
-    "email": "info@seewell.com.al",
     "hoursTitle": "Çalışma saatleri",
-    "hoursWeekdays": "Pazartesi – Cuma: 09:00 – 19:30",
-    "hoursSaturday": "Cumartesi: 09:00 – 15:00",
     "rights": "Tüm hakları saklıdır.",
-    "disclaimer": "Bu sitedeki bilgiler tıbbi konsültasyonun yerini almaz.",
+    "disclaimer": "Bağlayıcı fiyat ve teslim süresi için resmi teklif isteyin.",
     "socialFacebook": "Facebook",
     "socialInstagram": "Instagram"
   },
@@ -464,93 +354,225 @@
   },
   "panel": {
     "login": {
-      "metaTitle": "See Well | Panel girişi",
-      "metaDescription": "See Well klinik operasyon paneli güvenli giriş.",
-      "eyebrow": "Klinik yönetim paneli",
-      "heroTitle": "See Well operasyonlarını tek merkezden yönetin",
-      "heroSubtitle": "Randevular, sağlık turizmi talepleri, hasta kayıtları ve finans — güvenli kurumsal erişim.",
+      "metaTitle": "Load Guard Solutions | Panel girişi",
+      "metaDescription": "Load Guard Solutions CRM paneli için güvenli giriş.",
+      "eyebrow": "CRM paneli",
+      "heroTitle": "Satış hattınızı tek bir yerden yönetin",
+      "heroSubtitle": "Lead'ler, firmalar, fırsatlar ve aktiviteler güvenli kurumsal erişimle.",
       "features": {
         "appointments": {
-          "title": "Randevu & talep takibi",
-          "text": "Web formu ve telefon kayıtları tek ekranda."
+          "title": "Lead ve fırsat takibi",
+          "text": "Web teklif talepleri ve manuel kayıtlar tek ekranda."
         },
         "operations": {
-          "title": "Operasyon özeti",
-          "text": "Doktor kapasitesi ve günlük klinik akışı."
+          "title": "Satış hattı özeti",
+          "text": "Fırsat aşamaları ve takipler bir bakışta."
         },
         "assistant": {
-          "title": "AI klinik asistan",
-          "text": "Hızlı yanıt taslağı ve rapor önerileri."
+          "title": "AI satış asistanı",
+          "text": "Hızlı yanıt taslakları ve rapor önerileri."
         }
       },
-      "title": "Panele giriş",
-      "subtitle": "Klinik hesabınızla giriş yapın, yönetici veya resepsiyon.",
+      "title": "Panele giriş yap",
+      "subtitle": "Load Guard Solutions hesabınızla giriş yapın, yönetici veya satış.",
       "email": "E-posta",
       "password": "Şifre",
-      "emailPlaceholder": "ornek@seewell.com.al",
+      "emailPlaceholder": "sen@loadguardsolutions.com",
       "rememberMe": "Beni hatırla",
       "rememberHintDefault": "Oturum yaklaşık 12 saat sonra sona erer.",
-      "rememberHintExtended": "Seçtiğiniz süre boyunca bu cihazda oturum açık kalır.",
+      "rememberHintExtended": "Bu cihazda seçilen süre boyunca oturum açık kalsın.",
       "sessionDuration": "Oturum süresi",
       "sessionDurationOptions": {
         "1d": "1 gün",
         "7d": "7 gün",
         "30d": "30 gün"
       },
-      "submit": "Panele giriş",
+      "submit": "Panele giriş yap",
       "submitting": "Giriş yapılıyor…",
-      "cmsPrompt": "CMS erişimi mi?",
+      "cmsPrompt": "CMS erişimi mi gerekiyor?",
       "cmsLink": "Payload admin",
-      "copyright": "© {year} See Well Eye Clinic",
-      "copyrightMobile": "© {year} See Well Eye Clinic · Tiran",
+      "copyright": "© {year} Load Guard Solutions",
+      "copyrightMobile": "© {year} Load Guard Solutions",
       "errors": {
         "missingCredentials": "E-posta ve şifre gereklidir.",
-        "noPanelAccess": "Hesabınızın panel erişimi bulunmuyor.",
+        "noPanelAccess": "Hesabınızın panel erişimi yok.",
         "invalidCredentials": "E-posta veya şifre hatalı.",
         "rateLimited": "Çok fazla giriş denemesi. Lütfen birkaç dakika bekleyin."
       }
     },
     "nav": {
       "general": "Genel",
-      "content": "İçerik",
       "tools": "Araçlar",
       "dashboard": "Dashboard",
-      "myDashboard": "Doktor panelim",
-      "doctorWorkspace": "Doktor alanı",
-      "booking": "Randevu Merkezi",
-      "leads": "Lead CRM",
-      "operations": "Operasyonlar",
-      "appointments": "Randevular",
-      "healthTourism": "Sağlık Turizmi",
-      "requests": "Talepler",
-      "patients": "Hasta listesi",
-      "revenue": "Gelir",
-      "doctors": "Doktorlar",
+      "leads": "Lead Kutusu",
+      "companies": "Firmalar",
+      "pipeline": "Satış Hattı",
+      "activities": "Aktiviteler",
       "blog": "Blog",
       "cms": "CMS",
       "ai": "AI Araçları",
       "seo": "SEO & AEO",
       "analytics": "Web Analitik",
-      "settings": "Ayarlar",
-      "pendingBadge": "{count} talep onay bekliyor"
+      "settings": "Ayarlar"
     },
     "shell": {
       "panel": "Panel",
-      "clinicManagement": "Klinik yönetimi",
-      "mobileTitle": "See Well Panel",
-      "logout": "Çıkış",
+      "clinicManagement": "CRM operasyonları",
+      "mobileTitle": "Load Guard Paneli",
+      "logout": "Çıkış yap",
       "openMenu": "Menüyü aç",
       "closeMenu": "Menüyü kapat",
-      "welcome": "Hoş geldiniz, {name}",
+      "welcome": "Hoş geldin, {name}",
       "roles": {
         "admin": "Yönetici",
-        "reception": "Resepsiyon",
-        "editor": "Editör",
-        "doctor": "Doktor"
+        "sales": "Satış"
       }
     },
     "analytics": {
       "previewBanner": "Örnek trafik verisi gösteriliyor. Canlı analitik için Ayarlar'dan GA4 bağlayın."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Satış hattı özeti ve takip edilecekler bir bakışta.",
+      "totalCompanies": "Firmalar",
+      "openDeals": "Açık fırsatlar",
+      "openValue": "Açık değer",
+      "wonDeals": "Kazanılan fırsatlar",
+      "wonValue": "Kazanılan satış",
+      "wonCost": "Kazanılan alış maliyeti",
+      "wonMargin": "Kazanılan kâr",
+      "wonMarginPct": "Kâr marjı",
+      "overdueFollowUps": "Süresi geçen takipler",
+      "funnelTitle": "Aşama bazlı satış hattı",
+      "funnelValueLegend": "Satış değeri",
+      "funnelCostLegend": "Alış maliyeti",
+      "topCompaniesTitle": "En değerli firmalar",
+      "noCompanies": "Henüz firma verisi yok.",
+      "dealCount": "Fırsat sayısı: {count}",
+      "recentDealsTitle": "Son fırsatlar",
+      "viewPipeline": "Satış hattını gör",
+      "colDeal": "Fırsat",
+      "colCompany": "Firma",
+      "colStage": "Aşama",
+      "colValue": "Satış",
+      "colCost": "Alış",
+      "colMargin": "Kâr",
+      "noDeals": "Henüz fırsat yok.",
+      "followUpsTitle": "Yaklaşan takipler",
+      "viewAll": "Tümünü gör",
+      "noFollowUps": "Bekleyen takip yok.",
+      "stage": {
+        "inquiry": "Talep",
+        "qualified": "Nitelikli",
+        "sample_quote": "Numune / Teklif",
+        "negotiation": "Görüşme",
+        "won": "Kazanıldı",
+        "lost": "Kaybedildi"
+      }
+    },
+    "leads": {
+      "title": "Lead Kutusu",
+      "subtitle": "İlk yanıtı bekleyen yeni teklif talepleri.",
+      "colCompany": "Firma",
+      "colContact": "Kişi",
+      "colValue": "Değer",
+      "colContainers": "Konteyner",
+      "colSource": "Kaynak",
+      "empty": "Şu anda yeni lead yok.",
+      "stageLabel": "Aşama",
+      "saving": "Kaydediliyor…",
+      "save": "Kaydet"
+    },
+    "companies": {
+      "title": "Firmalar",
+      "subtitle": "Teklif talebinde bulunmuş veya manuel eklenmiş tüm firmalar.",
+      "searchPlaceholder": "İsim veya ülkeye göre ara…",
+      "colName": "İsim",
+      "colCountry": "Ülke",
+      "colIndustry": "Sektör",
+      "colDeals": "Fırsatlar",
+      "empty": "Bu aramaya uyan firma yok.",
+      "newCompany": "Yeni firma",
+      "newCompanyTitle": "Yeni firma ekle",
+      "newContact": "Yeni kişi",
+      "newContactTitle": "Yeni kişi ekle",
+      "companyNamePlaceholder": "Firma adı",
+      "countryPlaceholder": "Ülke",
+      "industryPlaceholder": "Sektör",
+      "websitePlaceholder": "Web sitesi",
+      "notesPlaceholder": "Notlar…",
+      "selectCompany": "Firma seçin",
+      "create": "Oluştur",
+      "creating": "Oluşturuluyor…",
+      "createCompanySuccess": "Firma oluşturuldu.",
+      "createCompanyError": "Firma oluşturulamadı.",
+      "createContactSuccess": "Kişi oluşturuldu.",
+      "createContactError": "Kişi oluşturulamadı.",
+      "noCompaniesYet": "Önce bir firma oluşturun.",
+      "sendEmail": "E-posta gönder",
+      "sending": "Gönderiliyor…",
+      "emailSubjectPlaceholder": "Konu",
+      "emailBodyPlaceholder": "Mesaj…",
+      "emailSent": "E-posta gönderildi ve aktivite olarak kaydedildi.",
+      "emailNotConfigured": "E-posta gönderimi yapılandırılmamış (RESEND_API_KEY eksik).",
+      "emailNoAddress": "Bu kişinin e-posta adresi yok.",
+      "emailFailed": "E-posta gönderilemedi.",
+      "newQuote": "Teklif oluştur",
+      "quoteAmountPlaceholder": "Tutar",
+      "quoteCreated": "Teklif oluşturuldu: {quoteNo}",
+      "quoteFailed": "Teklif oluşturulamadı.",
+      "generatePdf": "PDF oluştur",
+      "viewPdf": "PDF görüntüle",
+      "website": "Web sitesi",
+      "notes": "Notlar",
+      "contactsTitle": "Kişiler",
+      "noContacts": "Henüz kişi yok.",
+      "contactNamePlaceholder": "İsim",
+      "contactRolePlaceholder": "Ünvan",
+      "contactPhonePlaceholder": "Telefon",
+      "contactEmailPlaceholder": "E-posta",
+      "addContact": "Kişi ekle",
+      "dealsTitle": "Fırsatlar",
+      "noDeals": "Henüz fırsat yok.",
+      "activityTitle": "Aktivite",
+      "noActivity": "Henüz aktivite yok.",
+      "activityPlaceholder": "Not ekle…",
+      "addActivity": "Ekle"
+    },
+    "pipeline": {
+      "title": "Satış Hattı",
+      "subtitle": "Tüm fırsatlar aşamalarına göre gruplandı. Bir kartı sürükleyip başka aşamaya bırakın.",
+      "empty": "Bu aşamada fırsat yok.",
+      "totalValue": "Toplam değer",
+      "noValue": "Değer girilmedi",
+      "noContact": "Kişi atanmadı",
+      "margin": "Kâr",
+      "addedToday": "Bugün eklendi",
+      "daysInStage": "{count} gündür bu aşamada",
+      "moving": "Taşınıyor…"
+    },
+    "activities": {
+      "title": "Aktiviteler",
+      "subtitle": "Tüm firmalardaki notlar, aramalar, e-postalar ve toplantılar.",
+      "noCompany": "Firma yok",
+      "typeNote": "Not",
+      "typeCall": "Arama",
+      "typeEmail": "E-posta",
+      "typeMeeting": "Toplantı",
+      "typeShort": {
+        "note": "Not",
+        "call": "Arama",
+        "email": "E-posta",
+        "meeting": "Toplantı"
+      },
+      "contentPlaceholder": "Ne oldu ya da ne takip edilmeli?",
+      "add": "Aktivite ekle",
+      "filter": {
+        "pending": "Bekleyen",
+        "done": "Tamamlanan",
+        "all": "Tümü"
+      },
+      "empty": "Burada bir şey yok."
     }
   },
   "chatbot": {
@@ -569,7 +591,7 @@
     "quickServicesPrompt": "Hangi göz bakım hizmetlerini sunuyorsunuz?",
     "quickTourism": "Sağlık turizmi",
     "quickTourismPrompt": "Yurt dışından geliyorum, sağlık turizmi süreci nasıl işliyor?",
-    "error": "Üzgünüz, bir sorun oluştu. Lütfen +355 42 337777 numarasını arayın.",
+    "error": "Üzgünüz, bir sorun oluştu. Lütfen +355 67 600 8778 numarasını arayın.",
     "rateLimit": "Çok fazla mesaj, lütfen kısa süre bekleyin veya bizi arayın."
   }
 }

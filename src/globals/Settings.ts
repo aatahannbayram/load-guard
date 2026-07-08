@@ -17,16 +17,14 @@ export const Settings: GlobalConfig = {
       name: "contact",
       type: "group",
       fields: [
-        { name: "phone", type: "text", defaultValue: "+355 42 337777" },
-        { name: "mobile", type: "text", defaultValue: "+355 67 600 8778" },
+        { name: "phone", type: "text" },
+        { name: "mobile", type: "text" },
         { name: "whatsapp", type: "text" },
-        { name: "email", type: "email", defaultValue: "info@seewell.com.al" },
+        { name: "email", type: "email" },
         {
           name: "address",
           type: "textarea",
           localized: true,
-          defaultValue:
-            "Rruga Ibrahim Rugova, Bllok (next to Cioccolatitaliani), 1019 Tirana, Albania",
         },
         { name: "googleMapsUrl", type: "text" },
       ],
@@ -35,16 +33,9 @@ export const Settings: GlobalConfig = {
       name: "social",
       type: "group",
       fields: [
-        {
-          name: "facebook",
-          type: "text",
-          defaultValue: "https://www.facebook.com/seewell.eyeclinic",
-        },
-        {
-          name: "instagram",
-          type: "text",
-          defaultValue: "https://www.instagram.com/seewell_eyeclinic",
-        },
+        { name: "facebook", type: "text" },
+        { name: "instagram", type: "text" },
+        { name: "linkedin", type: "text" },
       ],
     },
     {
@@ -55,14 +46,39 @@ export const Settings: GlobalConfig = {
           name: "weekdays",
           type: "text",
           localized: true,
-          defaultValue: "Monday – Friday: 09:00 – 19:30",
         },
         {
           name: "saturday",
           type: "text",
           localized: true,
-          defaultValue: "Saturday: 09:00 – 15:00",
         },
+      ],
+    },
+    {
+      name: "exportInfo",
+      type: "group",
+      label: "Export info",
+      admin: {
+        description:
+          "Real production/export facts only — leave a field blank rather than estimate. Rendered on the public site only when filled in.",
+      },
+      fields: [
+        { name: "productionCapacity", type: "text", localized: true },
+        { name: "moq", type: "text", localized: true, label: "MOQ" },
+        { name: "leadTime", type: "text", localized: true },
+        {
+          name: "incoterms",
+          type: "select",
+          hasMany: true,
+          options: ["EXW", "FOB", "CIF", "CFR", "DAP", "DDP"],
+        },
+        {
+          name: "certifications",
+          type: "array",
+          admin: { description: "Only list certifications actually held." },
+          fields: [{ name: "name", type: "text", required: true }],
+        },
+        { name: "catalog", type: "relationship", relationTo: "documents" },
       ],
     },
     {

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isAdminOrEditor, isAdmin } from "@/access/roles";
+import { anyone, isAdmin, isStaff } from "@/access/roles";
 import { CMS_GROUPS, COLLECTION_LABELS } from "@/lib/cms-admin";
 
 export const Media: CollectionConfig = {
@@ -10,8 +10,8 @@ export const Media: CollectionConfig = {
   },
   access: {
     read: anyone,
-    create: isAdminOrEditor,
-    update: isAdminOrEditor,
+    create: isStaff,
+    update: isStaff,
     delete: isAdmin,
   },
   upload: {

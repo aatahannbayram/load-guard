@@ -8,50 +8,50 @@ export function adminLabel(en: string, tr: string): Record<string, string> {
 /** Payload admin sidebar group labels. */
 export const CMS_GROUPS = {
   content: adminLabel("Content", "İçerik"),
-  requests: adminLabel("Patients & Requests", "Hasta ve Talepler"),
+  crm: adminLabel("CRM", "CRM"),
   system: adminLabel("System", "Sistem"),
 } as const satisfies Record<string, Record<string, string>>;
 
 export const COLLECTION_LABELS = {
-  services: {
-    singular: adminLabel("Service", "Hizmet"),
-    plural: adminLabel("Services", "Hizmetler"),
-  },
-  doctors: {
-    singular: adminLabel("Doctor", "Doktor"),
-    plural: adminLabel("Doctors", "Doktorlar"),
-  },
-  departments: {
-    singular: adminLabel("Department", "Bölüm"),
-    plural: adminLabel("Departments", "Bölümler"),
+  products: {
+    singular: adminLabel("Product", "Ürün"),
+    plural: adminLabel("Products", "Ürünler"),
   },
   blogPosts: {
-    singular: adminLabel("Blog post", "Blog yazısı"),
-    plural: adminLabel("Blog posts", "Blog yazıları"),
+    singular: adminLabel("Resource", "Kaynak"),
+    plural: adminLabel("Resources", "Kaynaklar"),
   },
   pages: {
     singular: adminLabel("Page", "Sayfa"),
     plural: adminLabel("Pages", "Sayfalar"),
   },
-  gallery: {
-    singular: adminLabel("Gallery item", "Galeri öğesi"),
-    plural: adminLabel("Gallery", "Galeri"),
-  },
   media: {
     singular: adminLabel("Media", "Medya"),
     plural: adminLabel("Media", "Medya"),
   },
-  teamSchedule: {
-    singular: adminLabel("Team schedule", "Ekip programı"),
-    plural: adminLabel("Team schedules", "Ekip programları"),
+  documents: {
+    singular: adminLabel("Document", "Belge"),
+    plural: adminLabel("Documents", "Belgeler"),
   },
-  appointments: {
-    singular: adminLabel("Appointment", "Randevu"),
-    plural: adminLabel("Appointments", "Randevular"),
+  companies: {
+    singular: adminLabel("Company", "Firma"),
+    plural: adminLabel("Companies", "Firmalar"),
   },
-  healthTourismRequests: {
-    singular: adminLabel("Health tourism request", "Sağlık turizmi talebi"),
-    plural: adminLabel("Health tourism requests", "Sağlık turizmi talepleri"),
+  contacts: {
+    singular: adminLabel("Contact", "Kişi"),
+    plural: adminLabel("Contacts", "Kişiler"),
+  },
+  deals: {
+    singular: adminLabel("Deal", "Fırsat"),
+    plural: adminLabel("Deals", "Fırsatlar"),
+  },
+  quotes: {
+    singular: adminLabel("Quote", "Teklif"),
+    plural: adminLabel("Quotes", "Teklifler"),
+  },
+  activities: {
+    singular: adminLabel("Activity", "Aktivite"),
+    plural: adminLabel("Activities", "Aktiviteler"),
   },
   users: {
     singular: adminLabel("User", "Kullanıcı"),
@@ -71,31 +71,29 @@ export const GLOBAL_LABELS = {
 export const ADMIN_UI_COPY = {
   en: {
     brandSubtitle: "Content management",
-    backToPanel: "← Back to clinic panel",
+    backToPanel: "← Back to CRM panel",
     dashboardEyebrow: "Content hub",
     dashboardTitle: "Manage website content here",
     dashboardDesc:
-      "Doctor profiles, blog, services, and pages are edited in Payload CMS, separate from the clinic panel. For appointments and leads, go to the",
-    dashboardDescLink: "clinic panel",
-    quickDoctors: "Doctors",
-    quickBlog: "Blog posts",
-    quickServices: "Services",
+      "Products, resources, and pages are edited in Payload CMS, separate from the CRM panel. For leads and deals, go to the",
+    dashboardDescLink: "CRM panel",
+    quickBlog: "Resources",
+    quickServices: "Products",
     quickMedia: "Media library",
-    quickPanel: "Clinic panel",
+    quickPanel: "CRM panel",
   },
   tr: {
     brandSubtitle: "İçerik yönetimi",
-    backToPanel: "← Klinik paneline dön",
+    backToPanel: "← CRM paneline dön",
     dashboardEyebrow: "İçerik merkezi",
     dashboardTitle: "Web sitesi içeriğini buradan yönetin",
     dashboardDesc:
-      "Doktor profilleri, blog, hizmetler ve sayfalar panelden bağımsız Payload CMS üzerinde düzenlenir. Randevu ve lead işlemleri için",
-    dashboardDescLink: "klinik paneline",
-    quickDoctors: "Doktorlar",
-    quickBlog: "Blog yazıları",
-    quickServices: "Hizmetler",
+      "Ürünler, kaynaklar ve sayfalar panelden bağımsız Payload CMS üzerinde düzenlenir. Lead ve fırsat işlemleri için",
+    dashboardDescLink: "CRM paneline",
+    quickBlog: "Kaynaklar",
+    quickServices: "Ürünler",
     quickMedia: "Medya kütüphanesi",
-    quickPanel: "Klinik paneli",
+    quickPanel: "CRM paneli",
   },
 } as const;
 
@@ -107,13 +105,9 @@ export function pickAdminCopy(language: string | undefined) {
 
 /** Field / group descriptions that should follow admin UI language. */
 export const ADMIN_DESCRIPTIONS = {
-  healthTourismPrivacy: adminLabel(
-    "Patient data; access is logged under GDPR/KVKK.",
-    "Hasta verisi, KVKK/GDPR kapsamında erişim kayıt altına alınır.",
-  ),
   slug: adminLabel(
-    "URL segment, e.g. “cataract-surgery”. Same for all languages.",
-    "URL parçası, örn. “cataract-surgery”. Tüm dillerde aynı.",
+    "URL segment, e.g. “container-dunnage-bag”. Same for all languages.",
+    "URL parçası, örn. “container-dunnage-bag”. Tüm dillerde aynı.",
   ),
   seoGroup: adminLabel(
     "Search engine settings. Leave empty to fall back to the document title/excerpt.",

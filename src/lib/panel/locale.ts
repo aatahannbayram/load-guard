@@ -7,12 +7,11 @@ import {
   isValidLocale,
 } from "@/lib/i18n/detect-locale";
 import en from "../../../messages/en.json";
-import sq from "../../../messages/sq.json";
 import tr from "../../../messages/tr.json";
 
 export const PANEL_LOCALE_COOKIE = "NEXT_LOCALE";
 
-const PANEL_MESSAGES = { en, sq, tr } as const;
+const PANEL_MESSAGES = { en, tr } as const;
 
 export async function resolvePanelLocale(): Promise<Locale> {
   const cookieStore = await cookies();

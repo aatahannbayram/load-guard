@@ -1,20 +1,10 @@
-import { getLeadsPipeline } from "@/lib/panel/leads";
-import { getPanelFormOptions } from "@/lib/panel/nav-counts";
+import { getInquiryDeals } from "@/lib/panel/leads";
 import { PanelLeadsView } from "@/components/panel/panel-leads-view";
 import { requirePanelPermission } from "@/lib/panel/auth";
 
 export default async function PanelLeadsPage() {
   await requirePanelPermission("leads");
-  const [pipeline, formOptions] = await Promise.all([
-    getLeadsPipeline(),
-    getPanelFormOptions(),
-  ]);
+  const deals = await getInquiryDeals();
 
-  return (
-    <PanelLeadsView
-      pipeline={pipeline}
-      doctors={formOptions.doctors}
-      services={formOptions.services}
-    />
-  );
+  return <PanelLeadsView deals={deals} />;
 }

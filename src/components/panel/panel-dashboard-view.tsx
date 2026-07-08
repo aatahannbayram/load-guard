@@ -1,175 +1,320 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Stethoscope, TrendingUp } from "lucide-react";
-import { PanelTopBar } from "@/components/panel/panel-top-bar";
-import { MetricCards } from "@/components/panel/metric-cards";
-import { PanelQuickActions } from "@/components/panel/panel-quick-actions";
-import { PanelChartSection } from "@/components/panel/panel-chart-section";
-import { PanelInsightsColumn } from "@/components/panel/panel-insights-column";
-import { AppointmentsCalendar } from "@/components/panel/appointments-calendar";
-import { RecentRequestsTable } from "@/components/panel/recent-requests-table";
-import { PanelDashboardHero } from "@/components/panel/panel-dashboard-hero";
-import { PanelDashboardChartExtras } from "@/components/panel/panel-dashboard-chart-extras";
-import { DoctorWorkloadBoard } from "@/components/panel/doctor-workload-board";
+import { useTranslations } from "next-intl";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { Building2, TrendingUp } from "lucide-react";
+import { CountUp } from "@/components/panel/count-up";
 import type { DashboardData } from "@/lib/panel/dashboard";
-import type { DoctorWorkload } from "@/lib/panel/clinical-cycle";
-import { usePanelMotion } from "@/components/panel/panel-motion";
+import { cn } from "@/lib/utils";
 
-function TopBarFallback() {
-  return <div className="h-11 animate-pulse rounded-xl bg-panel-100" />;
-}
-
-type PanelDashboardViewProps = {
-  data: DashboardData;
-  operationsPreview?: {
-    doctorWorkload: DoctorWorkload[];
-    todayCount: number;
-    healthTourismActive: number;
-  };
+const STAGE_COLORS: Record<string, string> = {
+  inquiry: "bg-panel-100 text-panel-700",
+  qualified: "bg-blue-100 text-blue-700",
+  sample_quote: "bg-amber-100 text-amber-700",
+  negotiation: "bg-purple-100 text-purple-700",
+  won: "bg-emerald-100 text-emerald-700",
+  lost: "bg-red-100 text-red-700",
 };
 
-export function PanelDashboardView({ data, operationsPreview }: PanelDashboardViewProps) {
-  const { reduced } = usePanelMotion();
-  const pageKey = `${data.period}-${data.search}`;
+function formatUsd(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
 
-  const pendingCount = data.metrics.pendingApproval.value;
-  const todayAppointments = operationsPreview?.todayCount ?? 0;
-  const healthTourismActive = operationsPreview?.healthTourismActive ?? data.metrics.healthTourism.value;
+function FunnelChart({
+  data,
+  valueLabel,
+  costLabel,
+  stageLabels,
+}: {
+  data: DashboardData["stageFunnel"];
+  valueLabel: string;
+  costLabel: string;
+  stageLabels: Record<string, string>;
+}) {
+  const chartData = data.map((d) => ({
+    stage: stageLabels[d.stage] ?? d.stage,
+    [valueLabel]: d.valueUsd,
+    [costLabel]: d.costUsd,
+    count: d.count,
+  }));
+
+  return (
+    <div className="h-64 w-full sm:h-72">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={chartData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+          <CartesianGrid strokeDasharray="4 6" stroke="#e2e2e0" vertical={false} />
+          <XAxis
+            dataKey="stage"
+            tick={{ fill: "#6b6b6b", fontSize: 11 }}
+            axisLine={{ stroke: "#e2e2e0" }}
+            tickLine={false}
+          />
+          <YAxis
+            tick={{ fill: "#6b6b6b", fontSize: 11 }}
+            axisLine={false}
+            tickLine={false}
+            width={48}
+            tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
+          />
+          <Tooltip
+            formatter={(value) => formatUsd(Number(value))}
+            contentStyle={{
+              borderRadius: 12,
+              border: "1px solid #e2e2e0",
+              background: "#ffffff",
+              boxShadow: "0 8px 24px rgb(15 23 42 / 0.08)",
+              fontSize: 12,
+            }}
+          />
+          <Bar dataKey={valueLabel} fill="#febc05" radius={[6, 6, 0, 0]} maxBarSize={28} />
+          <Bar dataKey={costLabel} fill="#1a1a1a" radius={[6, 6, 0, 0]} maxBarSize={28} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+export function PanelDashboardView({ data }: { data: DashboardData }) {
+  const t = useTranslations("panel.dashboard");
+
+  const stageLabels = Object.fromEntries(
+    (["inquiry", "qualified", "sample_quote", "negotiation", "won", "lost"] as const).map((s) => [
+      s,
+      t(`stage.${s}`),
+    ]),
+  );
+
+  const metricCards: { label: string; value: number; prefix?: string }[] = [
+    { label: t("totalCompanies"), value: data.metrics.totalCompanies },
+    { label: t("openDeals"), value: data.metrics.openDeals },
+    { label: t("openValue"), value: data.metrics.openValueUsd, prefix: "$" },
+    { label: t("overdueFollowUps"), value: data.metrics.overdueFollowUps },
+  ];
+
+  const revenueCards: { label: string; value: number; prefix?: string; suffix?: string; tone?: "positive" | "neutral" }[] = [
+    { label: t("wonDeals"), value: data.metrics.wonDeals },
+    { label: t("wonValue"), value: data.metrics.wonValueUsd, prefix: "$" },
+    { label: t("wonCost"), value: data.metrics.wonCostUsd, prefix: "$" },
+    {
+      label: t("wonMargin"),
+      value: data.metrics.wonMarginUsd,
+      prefix: "$",
+      tone: data.metrics.wonMarginUsd >= 0 ? "positive" : "neutral",
+    },
+  ];
+
+  const maxCompanyValue = Math.max(1, ...data.topCompanies.map((c) => c.valueUsd));
 
   return (
     <div className="space-y-6 lg:space-y-8">
-      <PanelDashboardHero
-        pendingCount={pendingCount}
-        todayAppointments={todayAppointments}
-        healthTourismActive={healthTourismActive}
-      />
+      <div>
+        <h1 className="text-2xl font-semibold text-panel-ink">{t("title")}</h1>
+        <p className="mt-1 text-sm text-panel-muted">{t("subtitle")}</p>
+      </div>
 
-      <PanelQuickActions />
-
-      <Suspense fallback={<TopBarFallback />}>
-        <PanelTopBar period={data.period} search={data.search} />
-      </Suspense>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={pageKey}
-          layout
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduced ? undefined : { opacity: 0 }}
-          transition={{ duration: 0.28 }}
-          className="space-y-6 lg:space-y-8"
-        >
-          <MetricCards metrics={data.metrics} period={data.period} />
-
-          <Link
-            href="/panel/revenue"
-            className="panel-card flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-emerald-50/90 to-panel-50/80 p-4 transition-colors hover:border-panel-300 sm:p-5"
-          >
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                <TrendingUp className="size-5" aria-hidden />
-              </span>
-              <div>
-                <p className="font-semibold text-panel-ink">Gelir & finans</p>
-                <p className="text-sm text-panel-muted">
-                  Özet, tahsilat, pipeline ve vaka bazlı gelir tablosu
-                </p>
-              </div>
-            </div>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-panel-600">
-              Gelir sayfasına git
-              <ArrowRight className="size-4" />
-            </span>
-          </Link>
-
-          <div className="grid gap-4 lg:grid-cols-3 lg:gap-6 lg:items-start">
-            <div className="flex flex-col gap-4 lg:col-span-2 lg:gap-5">
-              <PanelChartSection
-                data={data.chartData}
-                period={data.period}
-                search={data.search}
-              />
-              <PanelDashboardChartExtras
-                metrics={data.metrics}
-                insights={data.insights}
-                recentRequests={data.recentRequests}
-                todayAppointments={todayAppointments}
-              />
-            </div>
-            <PanelInsightsColumn
-              insights={data.insights}
-              doctors={data.formOptions.doctors}
-            />
-          </div>
-
-          {operationsPreview ? (
-            <section className="panel-card-lg p-4 sm:p-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <Stethoscope className="size-5 text-panel-600" aria-hidden />
-                  <div>
-                    <h2 className="text-lg font-semibold text-panel-ink">Operasyon özeti</h2>
-                    <p className="text-sm text-panel-muted">Doktor kapasitesi ve aktif vakalar</p>
-                  </div>
-                </div>
-                <Link
-                  href="/panel/operations"
-                  className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-panel-600 hover:text-panel-800"
-                >
-                  Tümünü gör
-                  <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </div>
-              <DoctorWorkloadBoard workload={operationsPreview.doctorWorkload.slice(0, 3)} />
-            </section>
-          ) : null}
-
-          <div id="calendar" className="scroll-mt-4">
-            <section className="panel-card-lg p-4 sm:p-6">
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-panel-ink">Randevu takvimi</h2>
-                  <p className="mt-1 text-sm text-panel-muted">
-                    Güne tıklayın — hastalar ve operasyon aşamaları listelenir
-                  </p>
-                </div>
-                <Link
-                  href="/panel/booking"
-                  className="text-sm font-semibold text-panel-600 hover:text-panel-800"
-                >
-                  Randevu merkezi →
-                </Link>
-              </div>
-              <AppointmentsCalendar
-                days={data.calendarDays}
-                month={data.calendarMonth.month}
-                year={data.calendarMonth.year}
-                requestsByPreferredDate={data.requestsByPreferredDate}
-                doctors={data.formOptions.doctors}
-                services={data.formOptions.services}
-                openBookingOnDayClick={false}
-              />
-            </section>
-          </div>
-
-          <section>
-            <h2 className="text-lg font-semibold text-panel-ink">Son talepler</h2>
-            <p className="mt-1 text-sm text-panel-muted">
-              Satıra tıklayarak hasta döngüsünü ve klinik kaydı düzenleyin.
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {metricCards.map((card) => (
+          <div key={card.label} className="panel-card p-4">
+            <p className="text-xs font-medium text-panel-muted">{card.label}</p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums text-panel-ink">
+              {card.prefix}
+              <CountUp value={card.value} />
             </p>
-            <div className="mt-4">
-              <RecentRequestsTable
-                requests={data.recentRequests}
-                doctors={data.formOptions.doctors}
-              />
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-panel-800 bg-gradient-to-br from-panel-900 via-panel-800 to-black p-4 shadow-panel-lg sm:p-6">
+        <div className="mb-4 flex items-center gap-2">
+          <TrendingUp className="size-4 text-accent-400" aria-hidden />
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-white/80">
+            {t("wonDeals")} · {t("wonValue")} / {t("wonCost")} / {t("wonMargin")}
+          </h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {revenueCards.map((card) => (
+            <div key={card.label} className="rounded-xl bg-white/5 p-4">
+              <p className="text-xs font-medium text-white/60">{card.label}</p>
+              <p
+                className={cn(
+                  "mt-2 text-2xl font-semibold tabular-nums",
+                  card.tone === "positive" ? "text-accent-400" : "text-white",
+                )}
+              >
+                {card.prefix}
+                <CountUp value={card.value} />
+              </p>
             </div>
-          </section>
-        </motion.div>
-      </AnimatePresence>
+          ))}
+          <div className="rounded-xl bg-white/5 p-4">
+            <p className="text-xs font-medium text-white/60">{t("wonMarginPct")}</p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums text-accent-400">
+              {data.metrics.wonMarginPct != null ? `${data.metrics.wonMarginPct.toFixed(1)}%` : "—"}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="panel-card-lg p-4 sm:p-6 lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-panel-ink">{t("funnelTitle")}</h2>
+            <div className="flex items-center gap-3 text-xs text-panel-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-accent-500" />
+                {t("funnelValueLegend")}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-panel-900" />
+                {t("funnelCostLegend")}
+              </span>
+            </div>
+          </div>
+          <FunnelChart
+            data={data.stageFunnel}
+            valueLabel={t("funnelValueLegend")}
+            costLabel={t("funnelCostLegend")}
+            stageLabels={stageLabels}
+          />
+        </div>
+
+        <div className="panel-card-lg p-4 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold text-panel-ink">{t("topCompaniesTitle")}</h2>
+          {data.topCompanies.length > 0 ? (
+            <ul className="space-y-3">
+              {data.topCompanies.map((company) => (
+                <li key={company.id}>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="flex min-w-0 items-center gap-1.5 truncate text-sm font-medium text-panel-ink">
+                      <Building2 className="size-3.5 shrink-0 text-panel-400" aria-hidden />
+                      <span className="truncate">{company.name}</span>
+                    </p>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-panel-ink">
+                      {formatUsd(company.valueUsd)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-panel-100">
+                    <div
+                      className="h-full rounded-full bg-accent-500"
+                      style={{ width: `${Math.max(4, (company.valueUsd / maxCompanyValue) * 100)}%` }}
+                    />
+                  </div>
+                  <p className="mt-1 text-xs text-panel-muted">{t("dealCount", { count: company.dealCount })}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-panel-muted">{t("noCompanies")}</p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="panel-card-lg p-4 sm:p-6 lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-panel-ink">{t("recentDealsTitle")}</h2>
+            <Link
+              href="/panel/pipeline"
+              className="text-sm font-semibold text-panel-600 hover:text-panel-800"
+            >
+              {t("viewPipeline")} →
+            </Link>
+          </div>
+          {data.recentDeals.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-panel-border text-left text-xs font-semibold uppercase tracking-wide text-panel-muted">
+                    <th className="pb-2 pr-3">{t("colDeal")}</th>
+                    <th className="pb-2 pr-3">{t("colCompany")}</th>
+                    <th className="pb-2 pr-3">{t("colStage")}</th>
+                    <th className="pb-2 pr-3 text-right">{t("colValue")}</th>
+                    <th className="pb-2 pr-3 text-right">{t("colCost")}</th>
+                    <th className="pb-2 pr-3 text-right">{t("colMargin")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.recentDeals.map((deal) => (
+                    <tr key={deal.id} className="border-b border-panel-border/60 last:border-0">
+                      <td className="py-2.5 pr-3 font-medium text-panel-ink">{deal.title}</td>
+                      <td className="py-2.5 pr-3 text-panel-muted">{deal.companyLabel}</td>
+                      <td className="py-2.5 pr-3">
+                        <span
+                          className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                            STAGE_COLORS[deal.stage] ?? "bg-panel-100 text-panel-700"
+                          }`}
+                        >
+                          {t(`stage.${deal.stage}`)}
+                        </span>
+                      </td>
+                      <td className="py-2.5 pr-3 text-right tabular-nums text-panel-ink">
+                        {deal.valueUsd != null ? formatUsd(deal.valueUsd) : "—"}
+                      </td>
+                      <td className="py-2.5 pr-3 text-right tabular-nums text-panel-muted">
+                        {deal.costUsd != null ? formatUsd(deal.costUsd) : "—"}
+                      </td>
+                      <td
+                        className={cn(
+                          "py-2.5 pr-3 text-right tabular-nums font-medium",
+                          deal.marginUsd == null
+                            ? "text-panel-muted"
+                            : deal.marginUsd >= 0
+                              ? "text-emerald-700"
+                              : "text-red-700",
+                        )}
+                      >
+                        {deal.marginUsd != null ? formatUsd(deal.marginUsd) : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="text-sm text-panel-muted">{t("noDeals")}</p>
+          )}
+        </div>
+
+        <div className="panel-card-lg p-4 sm:p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-panel-ink">{t("followUpsTitle")}</h2>
+            <Link
+              href="/panel/activities"
+              className="text-sm font-semibold text-panel-600 hover:text-panel-800"
+            >
+              {t("viewAll")} →
+            </Link>
+          </div>
+          {data.upcomingFollowUps.length > 0 ? (
+            <ul className="space-y-3">
+              {data.upcomingFollowUps.map((item) => (
+                <li key={item.id} className="text-sm">
+                  <p className="font-medium text-panel-ink">{item.companyLabel}</p>
+                  <p className="text-panel-muted">{item.content}</p>
+                  <p className="mt-0.5 text-xs text-panel-muted">
+                    {new Date(item.followUpDate).toLocaleDateString()}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-panel-muted">{t("noFollowUps")}</p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

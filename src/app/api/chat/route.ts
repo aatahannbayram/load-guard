@@ -2,7 +2,7 @@ import { streamText, type ModelMessage } from "ai";
 import { z } from "zod";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
-import { buildClinicContext } from "@/lib/ai/knowledge";
+import { buildExportContext } from "@/lib/ai/knowledge";
 import { getChatModel, isAiConfigured } from "@/lib/ai/model";
 import { buildChatSystemPrompt } from "@/lib/ai/prompts";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -48,8 +48,8 @@ export async function POST(req: Request) {
   }
 
   const { locale, messages } = parsed.data;
-  const clinicContext = await buildClinicContext(locale as Locale);
-  const system = buildChatSystemPrompt(locale as Locale, clinicContext);
+  const exportContext = await buildExportContext(locale as Locale);
+  const system = buildChatSystemPrompt(locale as Locale, exportContext);
 
   const modelMessages: ModelMessage[] = messages.map((message) => ({
     role: message.role,

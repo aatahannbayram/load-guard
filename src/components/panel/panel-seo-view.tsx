@@ -74,8 +74,8 @@ export function PanelSeoView({ report }: { report: SeoAuditReport }) {
               </a>
               {" "},  panel ve admin engelli
             </li>
-            <li>JSON-LD: MedicalBusiness + FAQ schema site sayfalarında</li>
-            <li>Çok dilli: en / sq / tr href alternates</li>
+            <li>JSON-LD: Organization + FAQ schema site sayfalarında</li>
+            <li>Çok dilli: en / tr href alternates</li>
           </ul>
           <Link
             href="/admin"

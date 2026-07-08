@@ -31,7 +31,7 @@ export function PhoneInput({
   value,
   onChange,
   onBlur,
-  defaultCountryIso = "AL",
+  defaultCountryIso = "US",
   countryCodeLabel,
   placeholder,
   invalid,
@@ -58,12 +58,20 @@ export function PhoneInput({
   return (
     <div className={cn("flex gap-2", className)}>
       <div className="relative shrink-0">
-        <span
+        {/* Visual display — flag + dial code only */}
+        <div
           aria-hidden
-          className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-base leading-none"
+          className={cn(
+            controlClassName,
+            "pointer-events-none flex h-[42px] w-[7.5rem] items-center gap-1.5 px-3",
+            invalid && "border-red-400",
+          )}
         >
-          {countryFlag(country.iso)}
-        </span>
+          <span className="text-base leading-none">{countryFlag(country.iso)}</span>
+          <span className="text-sm">{country.dialCode}</span>
+          <ChevronDown className="ml-auto size-4 text-ink-400" />
+        </div>
+        {/* Native select overlay — fully transparent, opens native dropdown */}
         <select
           id={selectId}
           value={iso}
@@ -74,11 +82,7 @@ export function PhoneInput({
             emitChange(nextIso, local);
           }}
           onBlur={onBlur}
-          className={cn(
-            controlClassName,
-            "h-[42px] w-[8.75rem] appearance-none py-2.5 pl-9 pr-8",
-            invalid && "border-red-400 focus:border-red-500 focus:ring-red-500/20",
-          )}
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
         >
           {PHONE_COUNTRIES.map((item) => (
             <option key={item.iso} value={item.iso}>
@@ -86,10 +90,6 @@ export function PhoneInput({
             </option>
           ))}
         </select>
-        <ChevronDown
-          aria-hidden
-          className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-400"
-        />
       </div>
 
       <input

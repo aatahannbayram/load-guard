@@ -9,17 +9,15 @@ import sharp from "sharp";
 
 import { Users } from "@/collections/Users";
 import { Media } from "@/collections/Media";
-import { Doctors } from "@/collections/Doctors";
-import { Services } from "@/collections/Services";
-import { Departments } from "@/collections/Departments";
-import { Gallery } from "@/collections/Gallery";
+import { Documents } from "@/collections/Documents";
+import { Products } from "@/collections/Products";
 import { BlogPosts } from "@/collections/BlogPosts";
 import { Pages } from "@/collections/Pages";
-import { Appointments } from "@/collections/Appointments";
-import { HealthTourismRequests } from "@/collections/HealthTourismRequests";
-import { Patients } from "@/collections/Patients";
-import { PatientFiles } from "@/collections/PatientFiles";
-import { TeamSchedule } from "@/collections/TeamSchedule";
+import { Companies } from "@/collections/Companies";
+import { Contacts } from "@/collections/Contacts";
+import { Deals } from "@/collections/Deals";
+import { Quotes } from "@/collections/Quotes";
+import { Activities } from "@/collections/Activities";
 import { AuditLogs } from "@/collections/AuditLogs";
 import { Settings } from "@/globals/Settings";
 
@@ -32,7 +30,7 @@ export default buildConfig({
     // Next.js 16 dev streaming can mismatch Payload's inline @layer style in <head>.
     suppressHydrationWarning: true,
     meta: {
-      titleSuffix: " | See Well CMS",
+      titleSuffix: " | Load Guard Solutions CMS",
     },
     avatar: "default",
     components: {
@@ -48,7 +46,6 @@ export default buildConfig({
   localization: {
     locales: [
       { code: "en", label: "English" },
-      { code: "sq", label: "Shqip" },
       { code: "tr", label: "Türkçe" },
     ],
     defaultLocale: "en",
@@ -60,19 +57,17 @@ export default buildConfig({
   },
   collections: [
     // Content
-    Services,
-    Doctors,
-    Departments,
+    Products,
     BlogPosts,
     Pages,
-    Gallery,
     Media,
-    TeamSchedule,
-    // Requests (patient data)
-    Patients,
-    PatientFiles,
-    Appointments,
-    HealthTourismRequests,
+    Documents,
+    // CRM
+    Companies,
+    Contacts,
+    Deals,
+    Quotes,
+    Activities,
     // System
     Users,
     AuditLogs,
@@ -86,7 +81,7 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || "",
-      max: 1,
+      max: 5,
       idleTimeoutMillis: 10_000,
     },
     // Schema changes are applied via migrations (npm run migrate),

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, LogOut, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -31,24 +31,16 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
   const t = useTranslations("panel.shell");
   if (collapsed) {
     return (
-      <Image
-        src="/assets/logo.png"
-        alt="See Well"
-        width={40}
-        height={40}
-        className="size-10 rounded-lg object-contain"
-      />
+      <div className="flex size-10 items-center justify-center rounded-lg bg-white p-1.5">
+        <Image src="/assets/brand/logo-mark.png" alt="Load Guard Solutions" width={28} height={19} className="h-auto w-full" />
+      </div>
     );
   }
   return (
     <div className="flex items-center gap-3">
-      <Image
-        src="/assets/logo.png"
-        alt="See Well Eye Clinic"
-        width={132}
-        height={38}
-        className="h-9 w-auto shrink-0"
-      />
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
+        <Image src="/assets/brand/logo-mark.png" alt="Load Guard Solutions" width={26} height={17} className="h-auto w-full" />
+      </div>
       <div className="min-w-0">
         <p className="truncate text-xs font-semibold uppercase tracking-wide text-panel-muted">
           {t("panel")}
@@ -89,7 +81,7 @@ function SidebarFooter({
         {user.name} · {t(`roles.${user.role}`)}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        {(user.role === "admin" || user.role === "editor") && (
+        {user.role === "admin" && (
           <Link
             href="/admin"
             className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-panel-border px-2.5 py-1.5 text-xs font-medium text-panel-ink hover:bg-panel-50"
@@ -225,8 +217,8 @@ function PanelShellInner({
             <Menu className="size-5" />
           </button>
           <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-panel-600 text-xs font-bold text-white">
-              SW
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white p-1">
+              <Image src="/assets/brand/logo-mark.png" alt="Load Guard Solutions" width={24} height={16} className="h-auto w-full" />
             </div>
             <span className="truncate text-sm font-semibold">{t("mobileTitle")}</span>
           </div>
@@ -268,7 +260,7 @@ function PanelShellInner({
               </p>
               <div className="flex items-center gap-2">
                 <PanelLanguageSwitcher label={tLang("label")} />
-                {(user.role === "admin" || user.role === "editor") && (
+                {user.role === "admin" && (
                   <Link
                     href="/admin"
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-panel-border px-3 py-2 text-sm text-panel-ink hover:bg-panel-50"
@@ -297,7 +289,7 @@ function PanelShellInner({
         </div>
       </div>
 
-      {aiContext && user.role !== "doctor" ? <PanelAiAssistant context={aiContext} /> : null}
+      {aiContext ? <PanelAiAssistant context={aiContext} /> : null}
     </div>
   );
 }

@@ -85,16 +85,7 @@ export async function getSeoAuditReport(): Promise<SeoAuditReport> {
   const payload = await getPayloadClient();
   const locale = "en" as const;
 
-  const [services, doctors, departments, pages, posts] = await Promise.all([
-    payload.find({
-      collection: "services",
-      locale,
-      where: { _status: { equals: "published" } },
-      limit: 200,
-      depth: 0,
-    }),
-    payload.find({ collection: "doctors", locale, limit: 50, depth: 0 }),
-    payload.find({ collection: "departments", locale, limit: 50, depth: 0 }),
+  const [pages, posts] = await Promise.all([
     payload.find({
       collection: "pages",
       locale,
@@ -112,9 +103,6 @@ export async function getSeoAuditReport(): Promise<SeoAuditReport> {
   ]);
 
   const buckets: [string, DocWithSeo[]][] = [
-    ["services", services.docs as DocWithSeo[]],
-    ["doctors", doctors.docs as DocWithSeo[]],
-    ["departments", departments.docs as DocWithSeo[]],
     ["pages", pages.docs as DocWithSeo[]],
     ["blog-posts", posts.docs as DocWithSeo[]],
   ];
@@ -157,7 +145,9 @@ export async function getSeoAuditReport(): Promise<SeoAuditReport> {
     );
   }
   recommendations.push("Sitemap: /sitemap.xml · Robots: /robots.txt aktif.");
-  recommendations.push("Odak anahtar kelime: Tirana göz kliniği, sağlık turizmi göz ameliyatı vb.");
+  recommendations.push(
+    "Odak anahtar kelime önerisi: inflatable dunnage bags, container dunnage bags, dunnage bag exporter.",
+  );
 
   return {
     totalPages,

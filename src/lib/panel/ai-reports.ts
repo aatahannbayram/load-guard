@@ -1,64 +1,44 @@
-import { getFinanceSummaryFromDb } from "@/lib/panel/finance-server";
-import type { FinanceSummary } from "@/lib/panel/finance";
-import { getLeadsPipeline, type LeadsPipeline } from "@/lib/panel/leads";
+import { getDashboardData } from "@/lib/panel/dashboard";
 
 export type AiReportContext = {
-  finance: FinanceSummary;
-  leads: LeadsPipeline;
+  totalCompanies: number;
+  openDeals: number;
+  openValueUsd: number;
+  wonDeals: number;
+  wonValueUsd: number;
+  overdueFollowUps: number;
   insights: string[];
 };
 
-export async function getFinanceSummary(): Promise<FinanceSummary> {
-  return getFinanceSummaryFromDb();
-}
-
-function buildRuleBasedInsights(finance: FinanceSummary, leads: LeadsPipeline): string[] {
+function buildInsights(data: Awaited<ReturnType<typeof getDashboardData>>): string[] {
   const lines: string[] = [];
 
-  if (finance.dealCount === 0) {
-    lines.push("Henüz fiyat girilmiş aktif vaka yok. Lead kayıtlarına teklif tutarı ekleyin.");
-  } else {
+  if (data.metrics.overdueFollowUps > 0) {
     lines.push(
-      `${finance.dealCount} aktif vakada toplam ${finance.totalClinicRevenue.toLocaleString("tr-TR")} € net klinik geliri (marj %${finance.marginPercent}).`,
-    );
-    if (finance.unpaidCount > 0) {
-      lines.push(`${finance.unpaidCount} vakada ödeme bekleniyor, tahsilat takibini önceliklendirin.`);
-    }
-  }
-
-  if (leads.overdueFollowUps.length > 0) {
-    lines.push(
-      `${leads.overdueFollowUps.length} lead'in takip tarihi geçmiş. CRM'den hemen arama planlayın.`,
+      `${data.metrics.overdueFollowUps} activity follow-up(s) are overdue — check the Activities screen.`,
     );
   }
-
-  if (leads.highPriority.length > 0) {
-    lines.push(`${leads.highPriority.length} yüksek öncelikli lead bekliyor.`);
+  if (data.stageCounts.inquiry > 0) {
+    lines.push(`${data.stageCounts.inquiry} new inquiry deal(s) waiting in the Lead Inbox.`);
   }
-
-  const proposalCount = leads.stages.proposal?.length ?? 0;
-  if (proposalCount >= 3) {
-    lines.push(
-      `${proposalCount} teklif aşamasında lead var, kapanış oranını artırmak için 48 saat içinde geri dönüş önerilir.`,
-    );
+  if (data.metrics.openDeals === 0) {
+    lines.push("No open deals in the pipeline right now.");
   }
+  lines.push("Draft a follow-up email for a stalled deal (panel/ai)");
+  lines.push("Summarize this week's pipeline movement");
 
-  const won = leads.stages.won?.length ?? 0;
-  const inquiry = leads.stages.inquiry?.length ?? 0;
-  if (inquiry > won * 2 && inquiry > 5) {
-    lines.push("Yeni talep hacmi yüksek; nitelikli lead oranını artırmak için ilk arama script'ini standartlaştırın.");
-  }
-
-  lines.push("Sağlık turizmi: transfer + otel giderlerini 'Diğer giderler' alanına işleyerek net marjı doğru takip edin.");
-
-  return lines.slice(0, 5);
+  return lines;
 }
 
 export async function getAiReportContext(): Promise<AiReportContext> {
-  const [finance, leads] = await Promise.all([getFinanceSummary(), getLeadsPipeline()]);
+  const data = await getDashboardData();
   return {
-    finance,
-    leads,
-    insights: buildRuleBasedInsights(finance, leads),
+    totalCompanies: data.metrics.totalCompanies,
+    openDeals: data.metrics.openDeals,
+    openValueUsd: data.metrics.openValueUsd,
+    wonDeals: data.metrics.wonDeals,
+    wonValueUsd: data.metrics.wonValueUsd,
+    overdueFollowUps: data.metrics.overdueFollowUps,
+    insights: buildInsights(data),
   };
 }
