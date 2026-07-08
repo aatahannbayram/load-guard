@@ -1,98 +1,93 @@
-# See Well — Göz Kliniği Web Sitesi & Admin Panel
+# Load Guard Solutions — Public Site & Admin CRM
 
-Tiran/Arnavutluk'taki **See Well** oküloplastik & göz sağlığı kliniği için çok dilli
-(EN/SQ/TR), SEO odaklı modern web sitesi ve entegre AI destekli yönetim paneli.
+B2B site and admin CRM for **Load Guard Solutions**, an inflatable dunnage bag
+(cargo airbag) manufacturer and exporter serving customers across Europe, MENA,
+and the United States.
 
-> Mevcut site: [seewell.com.al](https://seewell.com.al) — içerik ve görseller bu
-> siteden taşınıp iyileştirilmektedir (site müşteriye aittir).
+## Tech Stack
 
-## Teknoloji Yığını
-
-| Katman | Teknoloji |
+| Layer | Technology |
 |---|---|
 | Framework | Next.js 16 (App Router, Turbopack) + TypeScript strict |
-| Stil | Tailwind CSS v4 + shadcn/ui + lucide-react |
+| Style | Tailwind CSS v4 + shadcn/ui + lucide-react |
 | CMS | Payload CMS 3 (`/admin`) |
-| Veritabanı | PostgreSQL (Supabase) |
-| i18n | next-intl — `en` (varsayılan, `/`), `sq` (`/sq`), `tr` (`/tr`) |
-| E-posta | Resend (randevu / sağlık turizmi bildirimleri) |
+| Database | PostgreSQL (Supabase) |
+| i18n | next-intl — `en` (default, `/`), `tr` (`/tr`) |
+| Email | Resend (quote-request notifications) |
 | Form | react-hook-form + zod |
-| Animasyon | Framer Motion (ölçülü) |
-| Grafik | recharts (özel `/panel` dashboard) |
-| AI | Anthropic API (içerik, çeviri, SEO asistanları — insan onaylı) |
-| Dağıtım | Vercel |
+| Animation | Framer Motion |
+| Charts | recharts (`/panel` dashboard) |
+| PDF | pdfkit (quote PDF generation) |
+| AI | Anthropic API (content/translation/SEO assistants — human-approved output only) |
+| Deployment | Hostinger |
 
-## Kurulum
+## Setup
 
 ```bash
-# 1) Bağımlılıklar
+# 1) Install dependencies
 npm install
 
-# 2) Ortam değişkenleri — .env.example'ı kopyala ve değerleri doldur
+# 2) Environment variables — copy .env.example and fill in real values
 cp .env.example .env
-#    DATABASE_URI  -> Supabase Postgres bağlantı dizesi
-#    PAYLOAD_SECRET -> uzun rastgele dize (örn. `openssl rand -hex 32`)
-#    RESEND_API_KEY / ADMIN_NOTIFICATION_EMAIL -> e-posta bildirimleri (opsiyonel)
+#    DATABASE_URI  -> Supabase Postgres connection string (own dedicated project)
+#    PAYLOAD_SECRET -> long random string (e.g. `openssl rand -hex 32`)
+#    RESEND_API_KEY / ADMIN_NOTIFICATION_EMAIL -> email notifications (optional)
 
-# 3) Veritabanı şemasını kur (migration)
+# 3) Apply the database schema (migrations)
 npm run migrate
 
-# 4) Geliştirme sunucusu
+# 4) Dev server
 npm run dev
-#    Site:  http://localhost:3000  (/, /sq, /tr)
-#    Admin: http://localhost:3000/admin  (ilk girişte admin kullanıcısı oluşturulur)
-#    Panel: http://localhost:3000/panel  (admin/resepsiyon — operasyon dashboard)
+#    Site:  http://localhost:3000  (/, /tr)
+#    Admin: http://localhost:3000/admin  (creates the first admin user on login)
+#    Panel: http://localhost:3000/panel  (admin/sales — CRM operations dashboard)
 
-# 5) Örnek içerik (19 hizmet + 5 ekip üyesi + haftalık program)
+# 5) Sample content (generic industry blog posts)
 npm run seed
 ```
 
-## Komutlar
+## Commands
 
-| Komut | Açıklama |
+| Command | Description |
 |---|---|
-| `npm run dev` | Geliştirme sunucusu (`--no-server-fast-refresh`: Payload HMR uyumu) |
-| `npm run build` | Üretim derlemesi |
-| `npm run seed` | Temizlenmiş örnek içeriği yükler (idempotent — var olanı atlar) |
-| `npm run migrate` | Bekleyen migration'ları veritabanına uygular |
-| `npm run migrate:create` | Şema değişikliği sonrası yeni migration üretir |
-| `npm run generate:types` | Payload koleksiyonlarından TS tipleri üretir (`src/payload-types.ts`) |
-| `npm run generate:importmap` | Payload admin import map'ini günceller |
+| `npm run dev` | Dev server (`--no-server-fast-refresh`: Payload HMR compatibility) |
+| `npm run build` | Production build |
+| `npm run seed` | Loads sample blog content (idempotent — skips existing) |
+| `npm run migrate` | Applies pending migrations to the database |
+| `npm run migrate:create` | Generates a new migration after a schema change |
+| `npm run generate:types` | Generates TS types from Payload collections (`src/payload-types.ts`) |
+| `npm run generate:importmap` | Refreshes the Payload admin import map |
 | `npm run lint` | ESLint |
 
-## Proje Yapısı
+## Project Structure
 
 ```
 src/
 ├── app/
-│   ├── [locale]/          # Public site (en/sq/tr)
-│   ├── (panel)/           # Operations dashboard (/panel)
+│   ├── [locale]/          # Public site (en/tr)
+│   ├── (panel)/           # CRM operations dashboard (/panel)
 │   └── (payload)/         # Payload admin (/admin) + REST/GraphQL API (/api)
-│       └── custom.scss    # Admin paneli marka teması (teal/krem)
-├── collections/           # Payload koleksiyonları
-├── globals/               # Settings global'i (iletişim, saatler, sosyal)
-├── access/                # Rol bazlı erişim yardımcıları
-├── fields/                # Paylaşılan alanlar (SEO grubu, slug)
-├── hooks/                 # Resend bildirimi, KVKK/GDPR audit log
+├── collections/           # Payload collections (Companies/Contacts/Deals/Quotes/
+│                           # Activities/Products/Documents/BlogPosts/Pages/Media/Users)
+├── globals/               # Settings global (contact info, export info, analytics)
+├── access/                # Role-based access helpers (admin/sales)
+├── fields/                # Shared fields (SEO group, slug)
+├── hooks/                 # Resend notifications, audit log
 ├── i18n/                  # next-intl routing/request/navigation
-├── seed/                  # Örnek içerik script'i
-├── payload.config.ts      # Payload ana konfigürasyonu
-└── proxy.ts               # Locale yönlendirme (middleware)
-messages/                  # en.json, sq.json, tr.json çeviri dosyaları
+├── lib/quotes/             # Quote PDF generation
+├── seed/                  # Sample content script
+├── payload.config.ts      # Payload configuration
+└── proxy.ts               # Locale routing (middleware)
+messages/                  # en.json, tr.json translation files
 ```
 
-Ayrıntılı mimari, tasarım sistemi kuralları, roller ve yol haritası için:
-**[docs/PROJECT.md](docs/PROJECT.md)**
+## Important Notes
 
-## Önemli Notlar
-
-- **Hasta verisi (KVKK/GDPR):** `appointments` ve `health-tourism-requests`
-  koleksiyonlarına public erişim yalnızca *create* (form gönderimi) ile sınırlıdır;
-  okuma/güncelleme admin + resepsiyon rollerine açıktır ve her erişim
-  `audit-logs`'a kaydedilir.
-- **`.env` asla commit edilmez.** Şablon: `.env.example`.
-- **Medya:** Yüklenen tüm görseller otomatik WebP'ye çevrilir (4 boyut);
-  alt-text zorunludur. Eski sitedeki düşük çözünürlüklü görseller "değiştir"
-  işaretiyle placeholder olarak kullanılır.
-- **Sağlık içeriği:** "Garantili sonuç" benzeri iddialar kullanılmaz
-  (Google Ads sağlık politikası uyumu).
+- **`.env` is never committed.** Template: `.env.example`.
+- **Media:** uploaded images are converted to WebP automatically (multiple sizes);
+  alt text is required.
+- **Products & blog content:** the seeded products and blog posts use generic,
+  industry-standard specs and educational content — review against real product
+  data/certifications before public launch.
+- **No fabricated claims:** production capacity, certifications, and testimonials
+  are only ever shown when a real value is entered in the CMS — never invented.
