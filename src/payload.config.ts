@@ -83,6 +83,12 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URI || "",
       max: 5,
       idleTimeoutMillis: 10_000,
+      // Supabase requires SSL; without it pg reports a misleading "password
+      // authentication failed" instead of the real SSL negotiation failure.
+      // Skip for local (non-Supabase) Postgres, which has no SSL configured.
+      ...(/localhost|127\.0\.0\.1/.test(process.env.DATABASE_URI || "")
+        ? {}
+        : { ssl: { rejectUnauthorized: false } }),
     },
     // Schema changes are applied via migrations (npm run migrate),
     // never via interactive dev push, predictable for Supabase/Vercel.
